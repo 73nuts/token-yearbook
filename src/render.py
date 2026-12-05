@@ -26,7 +26,7 @@ def chrome():
     sys.exit('需要 Google Chrome 或 Chromium 来出图。')
 
 
-def share(png, folder, pages):
+def share(png, folder, pages, card):
     try:
         from PIL import Image
     except ImportError:
@@ -39,8 +39,17 @@ def share(png, folder, pages):
         im.save(folder / 'long.jpg', quality=q, optimize=True, progressive=True)
         if (folder / 'long.jpg').stat().st_size < 1_000_000:
             break
-    for i in range(pages):
-        im.crop((0, i * PAGE_H, 1080, (i + 1) * PAGE_H)).save(folder / f'{i + 1:02d}.jpg', quality=92, optimize=True)
+    Image.open(card).convert('RGB').resize((1080, 1080), Image.LANCZOS).save(folder / 'card.jpg', quality=92, optimize=True)
+    for i in range(pages):  # a tenth page (the comparison) stays out of the nine-grid
+        name = f'{i + 1:02d}.jpg' if i < 9 else 'vs.jpg'
+        im.crop((0, i * PAGE_H, 1080, (i + 1) * PAGE_H)).save(folder / name, quality=92, optimize=True)
+
+
+def shot(html, png, height, scale):
+    subprocess.run([chrome(), '--headless=new', '--disable-gpu', '--hide-scrollbars', '--no-first-run',
+                    f'--force-device-scale-factor={scale}', f'--window-size=1080,{height}',
+                    '--virtual-time-budget=20000', f'--screenshot={png}', html.resolve().as_uri()],
+                   check=True, capture_output=True)
 
 
 def render(summary, year, themes, out, scale=2, friend=None):
@@ -50,14 +59,13 @@ def render(summary, year, themes, out, scale=2, friend=None):
     pages = (9 if data['latest'] else 8) + bool(friend)
     template = (HERE / 'template.html').read_text(encoding='utf-8').replace('/*FONTS*/', fonts.local_css())
     for theme in themes:
-        html = out / f'yearbook-{year}-{theme}.html'
-        html.write_text(template.replace('/*DATA*/null', json.dumps(data, ensure_ascii=False))
-                        .replace("/*THEME*/'noir'", json.dumps(theme)), encoding='utf-8')
-        png = out / f'yearbook-{year}-{theme}.png'
-        subprocess.run([chrome(), '--headless=new', '--disable-gpu', '--hide-scrollbars', '--no-first-run',
-                        f'--force-device-scale-factor={scale}', f'--window-size=1080,{pages * PAGE_H}',
-                        '--virtual-time-budget=20000', f'--screenshot={png}', html.resolve().as_uri()],
-                       check=True, capture_output=True)
+        filled = template.replace('/*DATA*/null', json.dumps(data, ensure_ascii=False)).replace("/*THEME*/'noir'", json.dumps(theme))
+        html, card_html = out / f'yearbook-{year}-{theme}.html', out / f'card-{year}-{theme}.html'
+        html.write_text(filled, encoding='utf-8')
+        card_html.write_text(filled.replace('/*CARD*/false', 'true'), encoding='utf-8')
+        png, card = html.with_suffix('.png'), card_html.with_suffix('.png')
+        shot(html, png, pages * PAGE_H, scale)
+        shot(card_html, card, 1080, scale)
         print(f'  {theme} 画好了')
-        share(png, out / 'share' / theme, pages)
+        share(png, out / 'share' / theme, pages, card)
     return out / 'share'

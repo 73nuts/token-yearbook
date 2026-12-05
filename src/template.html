@@ -68,6 +68,17 @@ body{background:var(--bg);color:var(--fg);font-family:var(--latin),'Noto Serif S
 .vs span{color:var(--muted)}
 .vs b{font-family:var(--display);font-weight:var(--hero-w);font-size:44px;color:var(--muted)}
 .vs b.w{color:var(--fg)}
+.p.card{height:1080px}
+.cardtop{display:flex;align-items:center;gap:56px}
+.card .swatch{width:300px;height:300px;margin:0;flex:none}
+.card .title{font-size:128px}
+.card .en{font-size:48px;margin-top:8px}
+.card .sub{margin-top:44px}
+.card .body{justify-content:center}
+.cardnums{display:grid;grid-template-columns:repeat(3,auto);justify-content:start;gap:72px;margin-top:52px}
+.cardnums div{display:flex;flex-direction:column;gap:10px}
+.cardnums span{font:var(--zh-w) 26px/1 'Noto Serif SC',serif;color:var(--muted)}
+.cardnums .gv{font-size:84px}
 .gt .dot{display:inline-block;width:.62em;height:.62em;border-radius:50%;margin-right:.3em;vertical-align:.02em}
 
 /* ---------- Noir: keynote black, Didone numerals, champagne light ---------- */
@@ -150,6 +161,7 @@ body{background:var(--bg);color:var(--fg);font-family:var(--latin),'Noto Serif S
 {
 const D = /*DATA*/null;
 const THEME = /*THEME*/'noir';
+const CARD = /*CARD*/false;
 document.body.dataset.theme = THEME;
 document.documentElement.dataset.theme = THEME;
 if (!D) {
@@ -210,8 +222,6 @@ const pages = [
       : `<div class="label">${md(D.latest.date)}</div><div class="hero">${clock(D.latest.time)}</div><div class="line">这一年，你最晚<br>停在这个时刻。</div><div class="sub">之后的夜，你都留给了自己。</div>`) : '',
   page('Companions', `<div class="label">这一年陪你最久的</div><div class="hero" style="font-size:180px">${lead[0].name}</div><div class="sub">${lead[0].share >= .5 ? `全年 ${pct(lead[0].share)} 的时间都是它。你很专一。` : `它占了全年的 ${pct(lead[0].share)}。别的你也都试过，不挑。`}</div><div class="models">${lead.map(m => `<div class="m"><span>${m.name}</span><span class="pct">${pct(m.share)}</span><div class="bar"><i style="width:${Math.max(.6, m.share / leadShare * 100)}%"></i></div></div>`).join('')}</div>`,
     `<span>${D.tools.map(t => `${t.name} ${pct(t.share)}`).join(' · ')}</span>`),
-  page('Your Colour', `<div class="label">你的 ${D.year} 年度颜色${C.rule ? ' · 稀有' : ''}</div><div class="swatch" style="--c:${C.hex}"></div><div class="title">${C.name}</div><div class="en">${C.en}</div><div class="sub">${C.line.replace('。', '。<br>')}</div>${C.rule ? `<div class="rarity">稀有色，要${C.rule}才会出现。</div>` : ''}<div class="tags">${C.tags.map(t => `<span>${t}</span>`).join('')}</div><div class="legend">${C.palette.map(c => `<div class="${c.id === C.id ? 'on' : ''}"><i style="background:${c.hex}"></i><b>${c.name}</b></div>`).join('')}</div>`,
-    `<span>${C.prophecy}</span><span class="cta">你是什么颜色？${REPO}</span>`, 'colour-page'),
   page('At a Glance', `<div class="label">${D.year}，一页看完</div><div class="glance">${[
       [`${tv}<span class="u">${tu}</span>`, 'Token'],
       [usd(D.cost), '按 API 价折算'],
@@ -221,6 +231,8 @@ const pages = [
       D.latest ? [clock(D.latest.time), '最晚的一次'] : [lead[0].name, '陪你最久'],
     ].map(([v, k]) => `<div><div class="gv">${v}</div><div class="gk">${k}</div></div>`).join('')}</div><div class="gt"><i class="dot" style="background:${C.hex}"></i>${C.name}<span class="it">&nbsp;&nbsp;${C.en}</span></div>`,
     `<span>只读用量，不读聊天内容</span><span class="cta">生成你的：${REPO}</span>`, 'glance-page'),
+  page('Your Colour', `<div class="label">你的 ${D.year} 年度颜色${C.rule ? ' · 稀有' : ''}</div><div class="swatch" style="--c:${C.hex}"></div><div class="title">${C.name}</div><div class="en">${C.en}</div><div class="sub">${C.line.replace('。', '。<br>')}</div>${C.rule ? `<div class="rarity">稀有色，要${C.rule}才会出现。</div>` : ''}<div class="tags">${C.tags.map(t => `<span>${t}</span>`).join('')}</div><div class="legend">${C.palette.map(c => `<div class="${c.id === C.id ? 'on' : ''}"><i style="background:${c.hex}"></i><b>${c.name}</b></div>`).join('')}</div>`,
+    `<span>${C.prophecy}</span><span class="cta">你是什么颜色？${REPO}</span>`, 'colour-page'),
   D.friend ? versus(D.friend) : '',
 ].filter(Boolean);
 
@@ -280,7 +292,11 @@ const deco = (q, i) => {
   if (/glance|vs-page|Companions/.test(q.cls + q.title)) return '';
   return at('right:0;bottom:0', i % 2 ? opart(1080, 250, i) : opart(470, 330, i));
 };
-document.getElementById('book').innerHTML = pages.map((q, i) => `<section class="p ${q.cls}">${deco(q, i)}<header class="run"><span>Token Annual · ${D.year}</span><span><i>${q.title}</i>&nbsp;&nbsp;${two(i + 1)} / ${two(pages.length)}</span></header><div class="body">${q.body}</div><footer class="foot">${q.foot}</footer></section>`).join('');
+if (CARD) {
+  const nums = [[`${tv}<span class="u">${tu}</span>`, 'Token'], [`${D.active_days}<span class="u">天</span>`, '打开过它'],
+    D.latest ? [clock(D.latest.time), '最晚的一次'] : [`${D.streak.days}<span class="u">天</span>`, '最长连着用']];
+  document.getElementById('book').innerHTML = `<section class="p card"><header class="run"><span>Token Annual · ${D.year}</span><span><i>My Colour</i></span></header><div class="body"><div class="label">我的 ${D.year} 年度颜色${C.rule ? ' · 稀有' : ''}</div><div class="cardtop"><div class="swatch" style="--c:${C.hex}"></div><div><div class="title">${C.name}</div><div class="en">${C.en}</div></div></div><div class="sub">${C.line.replace('。', '。<br>')}</div><div class="cardnums">${nums.map(([v, k]) => `<div><b class="gv">${v}</b><span>${k}</span></div>`).join('')}</div></div><footer class="foot"><span class="cta">你是什么颜色？${REPO}</span></footer></section>`;
+} else document.getElementById('book').innerHTML = pages.map((q, i) => `<section class="p ${q.cls}">${deco(q, i)}<header class="run"><span>Token Annual · ${D.year}</span><span><i>${q.title}</i>&nbsp;&nbsp;${two(i + 1)} / ${two(pages.length)}</span></header><div class="body">${q.body}</div><footer class="foot">${q.foot}</footer></section>`).join('');
 }
 </script>
 </body>
