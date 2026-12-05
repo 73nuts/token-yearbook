@@ -1,0 +1,243 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>Token Annual</title>
+<style>/*FONTS*/</style>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:1080px;-webkit-font-smoothing:antialiased;text-rendering:geometricPrecision}
+body{background:var(--bg);color:var(--fg);font-family:var(--latin),'Noto Serif SC',serif}
+.p{position:relative;width:1080px;height:1350px;overflow:hidden;padding:88px 96px;display:flex;flex-direction:column;background:var(--bg);color:var(--fg)}
+.run{display:flex;justify-content:space-between;font:400 24px/1 var(--latin);letter-spacing:.22em;text-transform:uppercase;color:var(--muted);position:relative;z-index:2}
+.run i{font-style:italic;letter-spacing:.04em;text-transform:none}
+.body{flex:1;display:flex;flex-direction:column;justify-content:center;position:relative;z-index:2}
+.foot{position:relative;z-index:2;display:flex;justify-content:space-between;align-items:flex-end;font:400 26px/1.5 'Noto Serif SC',serif;color:var(--muted)}
+.label{font:var(--zh-w) 34px/1.4 'Noto Serif SC',serif;letter-spacing:.12em;color:var(--muted);margin-bottom:28px}
+.hero{font-family:var(--display);font-weight:var(--hero-w);font-size:var(--hero-size);line-height:.84;letter-spacing:var(--hero-track);font-variant-numeric:lining-nums;white-space:nowrap}
+.hero .u{font-family:'Noto Serif SC',serif;font-weight:var(--zh-w);font-size:.28em;letter-spacing:0;margin-left:.08em}
+.hero em{font-style:italic}
+.line{font:var(--zh-head-w) 58px/1.35 'Noto Serif SC',serif;letter-spacing:.02em;margin-top:56px}
+.sub{font:var(--zh-w) 34px/1.6 'Noto Serif SC',serif;color:var(--muted);margin-top:28px}
+.num{font-family:var(--display);font-weight:var(--hero-w);font-variant-numeric:lining-nums}
+.it{font-family:var(--latin);font-style:italic}
+.rule{height:1px;background:var(--rule);margin:48px 0}
+.cal{display:grid;grid-template-columns:72px repeat(31,1fr);gap:7px 6px;margin-top:64px;align-items:center}
+.cal b{font:400 20px/1 var(--latin);letter-spacing:.1em;color:var(--muted);text-transform:uppercase}
+.cal span{aspect-ratio:1;border-radius:var(--cell-r);background:var(--cell-off)}
+.cal span.x{background:transparent}
+.models{margin-top:56px;display:flex;flex-direction:column;gap:30px}
+.m{display:grid;grid-template-columns:1fr auto;row-gap:12px;font:400 34px/1 var(--latin)}
+.m .pct{font-family:var(--display);font-variant-numeric:lining-nums tabular-nums}
+.m .bar{grid-column:1/-1;height:var(--bar-h);background:var(--bar-off);border-radius:var(--bar-r);overflow:hidden}
+.m .bar i{display:block;height:100%;background:var(--accent);border-radius:var(--bar-r)}
+.title{font:var(--zh-head-w) 150px/1.1 'Noto Serif SC',serif;letter-spacing:.02em;white-space:nowrap}
+.glance{display:grid;grid-template-columns:1fr 1fr;border-top:1px solid var(--rule);margin-top:8px}
+.glance>div{padding:40px 0 36px;border-bottom:1px solid var(--rule)}
+.glance>div:nth-child(odd){padding-right:32px;border-right:1px solid var(--rule)}
+.glance>div:nth-child(even){padding-left:40px}
+.gv{font-family:var(--display);font-weight:var(--hero-w);font-size:108px;line-height:1;letter-spacing:var(--hero-track);white-space:nowrap}
+.gv .u{font-family:'Noto Serif SC',serif;font-weight:var(--zh-w);font-size:.34em;margin-left:.08em}
+.gk{font:var(--zh-w) 28px/1.4 'Noto Serif SC',serif;color:var(--muted);margin-top:18px;letter-spacing:.08em}
+.gt{font:var(--zh-head-w) 56px/1.3 'Noto Serif SC',serif;margin-top:56px}
+.gt .it{font-size:.6em;color:var(--muted)}
+.en{font:italic 400 56px/1.2 var(--latin);margin-top:24px;color:var(--muted)}
+.mark{font:400 22px/1.6 var(--latin);letter-spacing:.2em;text-transform:uppercase}
+.money{font-size:150px;margin-top:20px}
+.swatch{width:300px;height:300px;border-radius:50%;background:radial-gradient(circle at 34% 30%,color-mix(in srgb,var(--c) 55%,#fff),var(--c) 58%,color-mix(in srgb,var(--c) 70%,#000));margin:8px 0 56px}
+.tags{display:flex;flex-wrap:wrap;gap:16px;margin-top:44px}
+.tags span{font:var(--zh-w) 30px/1 'Noto Serif SC',serif;padding:16px 26px;border:1.5px solid var(--rule);border-radius:999px}
+.colour-page .foot span{font-size:30px;color:var(--fg)}
+.gt .dot{display:inline-block;width:.62em;height:.62em;border-radius:50%;margin-right:.3em;vertical-align:.02em}
+
+/* ---------- Noir: keynote black, Didone numerals, champagne light ---------- */
+[data-theme=noir]{--bg:#050505;--fg:#F3EEE4;--muted:rgba(243,238,228,.52);--rule:rgba(243,238,228,.16);--accent:#D8B98C;
+  --latin:'Bodoni Moda';--display:'Bodoni Moda';--hero-w:400;--hero-size:300px;--hero-track:-.03em;--zh-w:300;--zh-head-w:200;
+  --cell-off:rgba(243,238,228,.06);--cell-on:#D8B98C;--cell-r:50%;--bar-h:2px;--bar-off:rgba(243,238,228,.12);--bar-r:0}
+[data-theme=noir] .p::before{content:'';position:absolute;inset:0;background:radial-gradient(60% 38% at 50% 46%,rgba(216,185,140,.20),transparent 70%);z-index:1}
+[data-theme=noir] .p:nth-child(even)::before{background:radial-gradient(55% 35% at 30% 40%,rgba(216,185,140,.16),transparent 70%)}
+[data-theme=noir] .hero{background:linear-gradient(180deg,#FFF9EE 20%,#D8B98C 100%);-webkit-background-clip:text;color:transparent}
+[data-theme=noir] .hero .u{color:#D8B98C;-webkit-text-fill-color:#D8B98C}
+[data-theme=noir] .body{align-items:center;text-align:center}
+[data-theme=noir] .label{letter-spacing:.4em}
+[data-theme=noir] .cal,[data-theme=noir] .models{width:100%;text-align:left}
+
+/* ---------- Folio: magazine paper, Instrument Serif, cropped giant numerals ---------- */
+[data-theme=folio]{--bg:#ECE7DD;--fg:#151311;--muted:rgba(21,19,17,.56);--rule:rgba(21,19,17,.22);--accent:#151311;
+  --latin:'Instrument Serif';--display:'Instrument Serif';--hero-w:400;--hero-size:430px;--hero-track:-.035em;--zh-w:400;--zh-head-w:500;
+  --cell-off:rgba(21,19,17,.07);--cell-r:1px;--bar-h:10px;--bar-off:rgba(21,19,17,.08);--bar-r:0}
+[data-theme=folio] .p::after{content:'';position:absolute;inset:0;opacity:.35;mix-blend-mode:multiply;z-index:1;
+  background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='300' height='300'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 .18 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>")}
+[data-theme=folio] .run{border-bottom:1px solid var(--rule);padding-bottom:22px}
+[data-theme=folio] .body{justify-content:flex-end;padding-bottom:40px}
+[data-theme=folio] .hero{margin-left:-16px;font-size:480px}
+[data-theme=folio] .glance-page .body{justify-content:center}
+[data-theme=folio] .p:nth-child(4) .hero,[data-theme=folio] .p:nth-child(7) .hero{font-size:340px}
+[data-theme=folio] .p:nth-child(4) .body,[data-theme=folio] .p:nth-child(7) .body{justify-content:center}
+[data-theme=folio] .hero .u{font-family:'Instrument Serif';font-style:italic;font-size:.3em}
+[data-theme=folio] .foot{border-top:1px solid var(--rule);padding-top:22px}
+
+
+/* ---------- Cloth: clothbound book, olive weave, gold foil ---------- */
+[data-theme=cloth]{--bg:#2C3124;--fg:#D9C08A;--muted:rgba(217,192,138,.62);--rule:rgba(217,192,138,.28);--accent:#D9C08A;
+  --latin:'Cormorant Garamond';--display:'Cormorant Garamond';--hero-w:500;--hero-size:330px;--hero-track:-.02em;--zh-w:400;--zh-head-w:400;
+  --cell-off:rgba(217,192,138,.10);--cell-on:#E8CF8E;--cell-r:1px;--bar-h:3px;--bar-off:rgba(217,192,138,.14);--bar-r:0;--foil:linear-gradient(172deg,#8E6B2C 0%,#F3DF9F 28%,#B48C3C 46%,#F8EBC0 62%,#9A7633 84%,#D8B866 100%)}
+[data-theme=cloth] .p{padding:118px 126px}
+[data-theme=cloth] .p::before{content:'';position:absolute;inset:0;z-index:1;opacity:.55;mix-blend-mode:overlay;
+  background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='240' height='240'><filter id='a'><feTurbulence type='fractalNoise' baseFrequency='.02 1.4' numOctaves='2' seed='3'/><feColorMatrix values='0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 .5 0'/></filter><filter id='b'><feTurbulence type='fractalNoise' baseFrequency='1.4 .02' numOctaves='2' seed='7'/><feColorMatrix values='0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 .55 0'/></filter><rect width='100%' height='100%' filter='url(%23a)'/><rect width='100%' height='100%' filter='url(%23b)'/></svg>"),radial-gradient(120% 90% at 50% 40%,transparent 55%,rgba(0,0,0,.55))}
+[data-theme=cloth] .p::after{content:'';position:absolute;inset:52px;z-index:1;border:1.5px solid rgba(217,192,138,.45);box-shadow:inset 0 0 0 8px transparent,inset 0 0 0 9.5px rgba(217,192,138,.28)}
+[data-theme=cloth] .body{align-items:center;text-align:center}
+[data-theme=cloth] .hero,[data-theme=cloth] .gv,[data-theme=cloth] .title{background:var(--foil);-webkit-background-clip:text;color:transparent}
+[data-theme=cloth] .hero .u,[data-theme=cloth] .gv .u{-webkit-text-fill-color:#D9C08A}
+[data-theme=cloth] .label{letter-spacing:.36em}
+[data-theme=cloth] .run{letter-spacing:.3em}
+[data-theme=cloth] .cal,[data-theme=cloth] .models,[data-theme=cloth] .glance{width:100%;text-align:left}
+[data-theme=cloth] .m .bar i{background:var(--foil)}
+
+/* ---------- Zine: grain paper, black ink, one acid green, op-art drawn from the twelve months ---------- */
+[data-theme=zine]{--bg:#ECEAE1;--fg:#111;--muted:rgba(17,17,17,.62);--rule:#111;--accent:#C7F03A;
+  --latin:'Bodoni Moda';--display:'Gloock';--hero-w:400;--hero-size:280px;--hero-track:-.02em;--zh-w:500;--zh-head-w:900;
+  --cell-off:rgba(17,17,17,.08);--cell-on:#111;--cell-r:2px;--bar-h:18px;--bar-off:rgba(17,17,17,.07);--bar-r:0}
+[data-theme=zine] .p::after{content:'';position:absolute;inset:0;z-index:4;pointer-events:none;mix-blend-mode:multiply;opacity:.55;
+  background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='320' height='320'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .1  0 0 0 0 .08  0 0 0 0 .05  0 0 0 .28 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>")}
+[data-theme=zine] .body{justify-content:flex-start;padding-top:72px}
+[data-theme=zine] .glance-page .body,[data-theme=zine] .colour-page .body{padding-top:40px}
+[data-theme=zine] .run{color:var(--fg)}
+[data-theme=zine] .label{align-self:flex-start;background:#111;color:var(--bg);font-weight:700;font-size:30px;letter-spacing:.08em;padding:10px 18px 12px;margin-bottom:40px}
+[data-theme=zine] .hero,[data-theme=zine] .gv{color:var(--accent);-webkit-text-stroke:5px #111;paint-order:stroke fill;text-shadow:9px 9px 0 #111}
+[data-theme=zine] .gv{-webkit-text-stroke:3px #111;text-shadow:5px 5px 0 #111}
+[data-theme=zine] .hero .u,[data-theme=zine] .gv .u{color:#111;-webkit-text-stroke:0;text-shadow:none;font-weight:900}
+[data-theme=zine] .money{font-size:160px}
+[data-theme=zine] .sub{color:#111}
+[data-theme=zine] .en{color:#111}
+[data-theme=zine] .rule{height:3px}
+[data-theme=zine] .m .bar{outline:2.5px solid #111;outline-offset:0}
+[data-theme=zine] .m .bar i{background:var(--accent);border-right:2.5px solid #111}
+[data-theme=zine] .tags span{border:2.5px solid #111;font-weight:700}
+[data-theme=zine] .tags span:first-child{background:var(--accent)}
+[data-theme=zine] .swatch{border:5px solid #111;box-shadow:9px 9px 0 #111}
+[data-theme=zine] .glance,[data-theme=zine] .glance>div{border-color:#111}
+[data-theme=zine] .foot{color:#111}
+[data-theme=zine] .foot span:not(:empty){background:var(--bg);padding:6px 12px;margin:0 -12px}
+[data-theme=zine] .deco{position:absolute;z-index:1;pointer-events:none}
+[data-theme=zine] .deco svg{display:block;overflow:visible}
+</style>
+</head>
+<body>
+<main id="book"></main>
+<script>
+{
+const D = /*DATA*/null;
+const THEME = /*THEME*/'noir';
+document.body.dataset.theme = THEME;
+document.documentElement.dataset.theme = THEME;
+if (!D) {
+  document.getElementById('book').innerHTML = '<section class="p"><div class="body"><div class="line">这是模板，没有数据。</div><div class="sub">运行 python3 src/render.py 汇总.json，打开 out/ 里生成的页面。</div></div></section>';
+  throw new Error('template has no data');
+}
+
+const yi = n => n >= 1e8 ? [(n / 1e8).toFixed(n >= 1e9 ? 1 : 2).replace(/\.0+$/, ''), '亿'] : [(n / 1e4).toFixed(1).replace(/\.0$/, ''), '万'];
+const usd = n => '$' + Math.round(n).toLocaleString('en-US');
+const md = iso => `${+iso.slice(5, 7)} 月 ${+iso.slice(8, 10)} 日`;
+const dot = iso => `${+iso.slice(5, 7)}.${+iso.slice(8, 10)}`;
+const pct = x => (x * 100).toFixed(x >= .1 ? 0 : 1) + '%';
+const two = n => String(n).padStart(2, '0');
+const page = (title, body, foot = '', cls = '') => ({ title, body, foot, cls });
+
+function calendar() {
+  const max = Math.max(...Object.values(D.daily));
+  const MON = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+  let html = '';
+  for (let m = 0; m < 12; m++) {
+    html += `<b>${MON[m]}</b>`;
+    const days = new Date(D.year, m + 1, 0).getDate();
+    for (let d = 1; d <= 31; d++) {
+      if (d > days) { html += '<span class="x"></span>'; continue; }
+      const iso = `${D.year}-${String(m + 1).padStart(2, '0')}-${String(d).padStart(2, '0')}`;
+      const v = D.daily[iso] || 0;
+      const a = v ? .18 + .82 * Math.log1p(v) / Math.log1p(max) : 0;
+      html += `<span style="${v ? `background:color-mix(in srgb,var(--cell-on,var(--fg)) ${Math.round(a * 100)}%,var(--cell-off))` : ''}"></span>`;
+    }
+  }
+  return `<div class="cal">${html}</div>`;
+}
+
+const [tv, tu] = yi(D.total);
+const out = yi(D.parts.output_tokens);
+const [pv, pu] = yi(D.peak.tokens);
+const lead = D.models.slice(0, 5), leadShare = lead[0].share;
+const C = D.colour;
+const clock = t => `${+t.slice(0, 2)}:${t.slice(3)}`;
+const late = D.latest && +D.latest.time.slice(0, 2) < 6;
+const span = Math.round((new Date(D.last) - new Date(D.first)) / 864e5) + 1;
+const streakToNow = D.streak.end === D.last;
+
+const pages = [
+  page('Cover', `<div class="label">${D.year} · 你和 AI 的一年</div><div class="hero">${D.year}</div><div class="line">${md(D.first)}，你们第一次见面。<br>到今天，一起走了 ${span} 天。</div>`,
+    `<span>${md(D.first)} — ${md(D.last)}</span><span class="mark">Your year in tokens</span>`, 'cover'),
+  page('The Total', `<div class="label">这一年，你们一共说了</div><div class="hero">${tv}<span class="u">${tu}</span></div><div class="en" style="margin-top:8px">tokens.</div><div class="rule"></div><div class="sub" style="margin-top:0">按 API 公开价算，这些对话值</div><div class="hero money">${usd(D.cost)}</div><div class="sub">差不多每个用它的日子，花掉 ${usd(D.cost / D.active_days)}。</div>`,
+    `<span>${D.total.toLocaleString('en-US')} 个 Token</span><span>${D.unpriced.length ? '金额不含 ' + D.unpriced.join('、') : ''}</span>`),
+  page('Memory', `<div class="label">其中有</div><div class="hero">${(D.cache_share * 100).toFixed(1)}<span class="u">%</span></div><div class="line">是 AI 在重读<br>你们聊过的东西。</div><div class="sub">它记性不好，但从不嫌你啰嗦。<br>真正新写下的回答，只有 ${out[0]} ${out[1]}。</div>`,
+    `<span>重读 ${yi(D.parts.cache_read_tokens).join(' ')} · 新输入 ${yi(D.parts.input_tokens).join(' ')} · 新写下 ${out.join(' ')}</span>`),
+  page('Rhythm', `<div class="label">这一年，你有</div><div class="hero">${D.active_days}<span class="u">天</span></div><div class="sub" style="margin-top:12px">打开过它。</div>${calendar()}<div class="sub">最长一次连着 <span class="num">${D.streak.days}</span> 天，从 ${md(D.streak.start)} 到 ${md(D.streak.end)}，${streakToNow ? '到今天还没断。' : '一天都没落下。'}</div>`),
+  page('Peak Day', `<div class="label">大概是很特别的一天</div><div class="hero">${dot(D.peak.date)}</div><div class="line">那天你们说了 ${pv} ${pu} Token，<br>是平时的 ${C.burst.toFixed(1)} 倍。</div><div class="sub">那天发生了什么，只有你知道。</div>`,
+    `<span>当天按 API 价折合 ${usd(D.peak.cost)}</span>`),
+  D.latest ? page('Last Light', late
+      ? `<div class="label">${md(D.latest.date)}，凌晨</div><div class="hero">${clock(D.latest.time)}</div><div class="line">天快亮了，<br>你还没睡。</div><div class="sub">${D.latest.tool} 也陪你醒着。</div>`
+      : `<div class="label">${md(D.latest.date)}</div><div class="hero">${clock(D.latest.time)}</div><div class="line">这一年，你最晚<br>停在这个时刻。</div><div class="sub">之后的夜，你都留给了自己。</div>`) : '',
+  page('Companions', `<div class="label">这一年陪你最久的</div><div class="hero" style="font-size:180px">${lead[0].name}</div><div class="sub">${lead[0].share >= .5 ? `全年 ${pct(lead[0].share)} 的时间都是它。你很专一。` : `它占了全年的 ${pct(lead[0].share)}。别的你也都试过，不挑。`}</div><div class="models">${lead.map(m => `<div class="m"><span>${m.name}</span><span class="pct">${pct(m.share)}</span><div class="bar"><i style="width:${Math.max(.6, m.share / leadShare * 100)}%"></i></div></div>`).join('')}</div>`,
+    `<span>${D.tools.map(t => `${t.name} ${pct(t.share)}`).join(' · ')}</span>`),
+  page('Your Colour', `<div class="label">你的 ${D.year} 年度颜色</div><div class="swatch" style="--c:${C.hex}"></div><div class="title">${C.name}</div><div class="en">${C.en}</div><div class="sub">${C.line.replace('。', '。<br>')}</div><div class="tags">${C.tags.map(t => `<span>${t}</span>`).join('')}</div>`,
+    `<span>${C.prophecy}</span>`, 'colour-page'),
+  page('At a Glance', `<div class="label">${D.year}，一页看完</div><div class="glance">${[
+      [`${tv}<span class="u">${tu}</span>`, 'Token'],
+      [usd(D.cost), '按 API 价折算'],
+      [`${D.active_days}<span class="u">天</span>`, '打开过它'],
+      [`${D.streak.days}<span class="u">天</span>`, '最长连着用'],
+      [dot(D.peak.date), '很特别的一天'],
+      D.latest ? [clock(D.latest.time), '最晚的一次'] : [lead[0].name, '陪你最久'],
+    ].map(([v, k]) => `<div><div class="gv">${v}</div><div class="gk">${k}</div></div>`).join('')}</div><div class="gt"><i class="dot" style="background:${C.hex}"></i>${C.name}<span class="it">&nbsp;&nbsp;${C.en}</span></div>`,
+    `<span>在本机生成 · 只读用量，不读聊天内容</span><span class="mark">Token Annual</span>`, 'glance-page'),
+].filter(Boolean);
+
+// Zine only: an op-art block (concentric bands, one per month, width = that month's usage, XOR'd with stripes)
+// and one hand-drawn line. Both are drawn from the data and a per-page seed, so no two people get the same page.
+function rng(seed) { return () => (seed = (seed * 16807) % 2147483647) / 2147483647; }
+function opart(w, h, id) {
+  const m = D.monthly, sum = m.reduce((a, b) => a + b, 0) || 1, R = Math.hypot(w, h) * .62;
+  let r = 0; const radii = m.map(v => (r += R * (.3 / 12 + .7 * v / sum)));
+  const cx = w * .42, cy = h * .55;
+  const ell = flip => radii.slice().reverse().map((rr, k) => `<ellipse cx="${cx}" cy="${cy}" rx="${rr * 1.3}" ry="${rr * .78}" fill="${(k % 2) ^ flip ? 'var(--bg)' : '#111'}"/>`).join('');
+  const stripes = Array.from({ length: Math.ceil(w / 36) + 1 }, (_, k) => `<rect x="${k * 36}" y="0" width="18" height="${h}"/>`).join('');
+  return `<svg width="${w}" height="${h}" viewBox="0 0 ${w} ${h}"><defs>
+    <mask id="a${id}"><rect width="${w}" height="${h}" fill="#000"/><g fill="#fff">${stripes}</g></mask>
+    <mask id="b${id}"><rect width="${w}" height="${h}" fill="#fff"/><g fill="#000">${stripes}</g></mask>
+    <clipPath id="c${id}"><rect width="${w}" height="${h}"/></clipPath></defs>
+    <g clip-path="url(#c${id})"><rect width="${w}" height="${h}" fill="#111" mask="url(#a${id})"/><g mask="url(#a${id})">${ell(1)}</g><g mask="url(#b${id})">${ell(0)}</g></g></svg>`;
+}
+function scribble(w, h, seed) {
+  const r = rng(seed * 7919 + 1), pts = [];
+  for (let k = 0; k <= 7; k++) pts.push([w * k / 7 + (r() - .5) * w * .12, h * (.5 + (r() - .5) * .8)]);
+  const lp = 3 + Math.floor(r() * 3), [lx, ly] = pts[lp];   // one loop, like a pen that circles back
+  pts.splice(lp + 1, 0, [lx + 90, ly - 110], [lx - 40, ly - 160], [lx - 70, ly - 40], [lx + 60, ly + 10]);
+  let d = `M${pts[0]}`;
+  for (let k = 1; k < pts.length - 2; k++) {
+    const [p0, p1, p2, p3] = [pts[k - 1], pts[k], pts[k + 1], pts[k + 2]];
+    d += ` C${p1[0] + (p2[0] - p0[0]) / 6},${p1[1] + (p2[1] - p0[1]) / 6} ${p2[0] - (p3[0] - p1[0]) / 6},${p2[1] - (p3[1] - p1[1]) / 6} ${p2}`;
+  }
+  return `<svg width="${w}" height="${h}" viewBox="0 0 ${w} ${h}"><path d="${d}" fill="none" stroke="#111" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+}
+const deco = (q, i) => {
+  if (THEME !== 'zine') return '';
+  const at = (css, svg) => `<div class="deco" style="${css}">${svg}</div>`;
+  if (q.cls === 'cover') return at('right:0;bottom:0', opart(1080, 560, i)) + at('left:-40px;top:225px', scribble(1160, 230, 3));
+  if (q.cls === 'colour-page') return at('left:470px;top:250px', scribble(640, 240, 8));
+  if (/Rhythm/.test(q.title)) return at('left:420px;top:1050px', scribble(700, 180, 4));
+  if (/glance|Companions/.test(q.cls + q.title)) return '';
+  return at('right:0;bottom:0', i % 2 ? opart(1080, 250, i) : opart(470, 330, i));
+};
+document.getElementById('book').innerHTML = pages.map((q, i) => `<section class="p ${q.cls}">${deco(q, i)}<header class="run"><span>Token Annual · ${D.year}</span><span><i>${q.title}</i>&nbsp;&nbsp;${two(i + 1)} / ${two(pages.length)}</span></header><div class="body">${q.body}</div><footer class="foot">${q.foot}</footer></section>`).join('');
+}
+</script>
+</body>
+</html>
