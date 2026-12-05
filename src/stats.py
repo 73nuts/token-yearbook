@@ -99,6 +99,8 @@ def build(summary, year):
     total = sum(daily.values())
     rank = lambda m: [{'name': k, 'tokens': v, 'share': v / total} for k, v in sorted(m.items(), key=lambda x: -x[1])]
     cache_share = parts['cache_read_tokens'] / total if total else 0
+    hours = summary.get('hours')
+    night = sum(hours[:6]) / sum(hours) if hours and sum(hours) else None
     return {
         'year': year,
         'total': total,
@@ -116,27 +118,53 @@ def build(summary, year):
         'models': rank(models),
         'model_cost': dict(model_cost),
         'tools': rank(tools),
-        'colour': colour(best, latest and latest[1], len(days), total, daily[peak], cache_share, rank(models)[0]),
+        'hours': hours,
+        'night': night,
+        'colour': colour(best, latest and latest[1], len(days), total, daily[peak], cache_share, rank(models)[0], night),
     }
 
 
-# The closing page, after NetEase's "music colour + a prophecy": a colour everyone is glad to own,
+# The closing page, after NetEase's "music colour + a prophecy": a colour everyone is glad to own.
+# Three rare colours come first, each behind a rule printed on the page; otherwise one of six,
 # picked by when you work (night or day) and how (long streaks, big bursts, or steady).
-COLOURS = {
-    ('night', 'long'): ('破晓蓝', 'Daybreak Blue', '#3D5AFE', '你见过很多次天亮。别人醒来的时候，你已经把事情做完了。', '2027 年，你熬过的夜，都会变成作品上线的那一天。'),
-    ('night', 'burst'): ('烟火橙', 'Firework Orange', '#FF6A2B', '平时安安静静，一点着就是一整夜。', '2027 年会有一个晚上，你做出连自己都惊讶的东西。'),
-    ('night', 'steady'): ('月光银', 'Moonlight Silver', '#B9C2CF', '不赶，不慌，夜里慢慢磨一件东西。', '2027 年，你慢慢磨的那件东西，会被很多人看见。'),
-    ('day', 'long'): ('常青绿', 'Evergreen', '#1F9D55', '每天都写一点。能一直走下去的人，最后都走得很远。', '2027 年，你会把一件小事做成大事。'),
-    ('day', 'burst'): ('闪电黄', 'Lightning Yellow', '#FFD12E', '平时不声不响，认真起来一天顶一个月。', '2027 年，你的下一次爆发，会被更多人记住。'),
-    ('day', 'steady'): ('晴空蓝', 'Clear Sky', '#7CC4FF', '在白天，用清醒的脑子，做喜欢的事。', '2027 年，好运会在一个普通的下午来找你。'),
+RARE = [
+    ('aurora', '极光紫', 'Aurora Violet', '#8E5CFF', '连续用满 100 天',
+     '一百多天没停过。别人在等灵感，你在等明天快点来。', '2027 年，你会把坚持变成别人眼里的天赋。'),
+    ('obsidian', '黑曜石', 'Obsidian', '#2E2A3A', '三成以上的 Token 用在凌晨 0 点到 6 点',
+     '你的一年，有 {night}% 发生在凌晨。夜色就是你的颜色。', '2027 年，你在凌晨写下的东西，会在白天发光。'),
+    ('gold', '鎏金', 'Molten Gold', '#E0A526', '一年用满 100 亿 Token',
+     '这一年你用掉了 {total} Token。量变，已经在变成质变。', '2027 年，你花出去的每个 Token，都会连本带利回来。'),
+]
+COMMON = {
+    ('night', 'long'): ('dawn', '破晓蓝', 'Daybreak Blue', '#3D5AFE', '你见过很多次天亮。别人醒来的时候，你已经把事情做完了。', '2027 年，你熬过的夜，都会变成作品上线的那一天。'),
+    ('night', 'burst'): ('firework', '烟火橙', 'Firework Orange', '#FF6A2B', '平时安安静静，一点着就是一整夜。', '2027 年会有一个晚上，你做出连自己都惊讶的东西。'),
+    ('night', 'steady'): ('moon', '月光银', 'Moonlight Silver', '#B9C2CF', '不赶，不慌，夜里慢慢磨一件东西。', '2027 年，你慢慢磨的那件东西，会被很多人看见。'),
+    ('day', 'long'): ('evergreen', '常青绿', 'Evergreen', '#1F9D55', '每天都写一点。能一直走下去的人，最后都走得很远。', '2027 年，你会把一件小事做成大事。'),
+    ('day', 'burst'): ('lightning', '闪电黄', 'Lightning Yellow', '#FFD12E', '平时不声不响，认真起来一天顶一个月。', '2027 年，你的下一次爆发，会被更多人记住。'),
+    ('day', 'steady'): ('sky', '晴空蓝', 'Clear Sky', '#7CC4FF', '在白天，用清醒的脑子，做喜欢的事。', '2027 年，好运会在一个普通的下午来找你。'),
 }
 
 
-def colour(streak, latest, active_days, total, peak_tokens, cache_share, lead):
+def palette():
+    """Every colour in display order, for the legend on the colour page."""
+    return [{'id': c[0], 'name': c[1], 'hex': c[3], 'rare': True} for c in RARE] + \
+           [{'id': c[0], 'name': c[1], 'hex': c[3], 'rare': False} for c in COMMON.values()]
+
+
+def colour(streak, latest, active_days, total, peak_tokens, cache_share, lead, night):
+    """night: share of tokens used 00:00-05:59, or None when the summary has no hours."""
     late = latest and night_minutes(latest) >= 24 * 60
+    nightly = night >= .15 if night is not None else late
     burst = peak_tokens / (total / active_days)
-    how = 'long' if streak >= 30 else 'burst' if burst >= 4 else 'steady'
-    name, en, hex_, line, prophecy = COLOURS[('night' if late else 'day', how)]
+    rare = [c for c, hit in zip(RARE, (streak >= 100, night is not None and night >= .3, total >= 1e10)) if hit]
+    if rare:
+        cid, name, en, hex_, rule, line, prophecy = rare[0]
+        tot = f'{total / 1e8:.0f} 亿'
+        line = line.format(night=round(night * 100) if night is not None else 0, total=tot)
+    else:
+        how = 'long' if streak >= 30 else 'burst' if burst >= 4 else 'steady'
+        cid, name, en, hex_, line, prophecy = COMMON[('night' if nightly else 'day', how)]
+        rule = None
     tags = []
     if late:
         tags.append(f"{latest.lstrip('0')} 才睡")
@@ -150,5 +178,5 @@ def colour(streak, latest, active_days, total, peak_tokens, cache_share, lead):
         tags.append('上下文大户')
     if active_days >= 200:
         tags.append('全勤')
-    return {'name': name, 'en': en, 'hex': hex_, 'line': line, 'prophecy': prophecy,
-            'tags': (tags or [f'用了 {active_days} 天'])[:3], 'burst': burst}
+    return {'id': cid, 'name': name, 'en': en, 'hex': hex_, 'line': line, 'prophecy': prophecy, 'rule': rule,
+            'tags': (tags or [f'用了 {active_days} 天'])[:3], 'burst': burst, 'palette': palette()}

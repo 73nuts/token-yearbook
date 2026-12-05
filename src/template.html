@@ -44,10 +44,30 @@ body{background:var(--bg);color:var(--fg);font-family:var(--latin),'Noto Serif S
 .en{font:italic 400 56px/1.2 var(--latin);margin-top:24px;color:var(--muted)}
 .mark{font:400 22px/1.6 var(--latin);letter-spacing:.2em;text-transform:uppercase}
 .money{font-size:150px;margin-top:20px}
-.swatch{width:300px;height:300px;border-radius:50%;background:radial-gradient(circle at 34% 30%,color-mix(in srgb,var(--c) 55%,#fff),var(--c) 58%,color-mix(in srgb,var(--c) 70%,#000));margin:8px 0 56px}
-.tags{display:flex;flex-wrap:wrap;gap:16px;margin-top:44px}
+.swatch{width:170px;height:170px;border-radius:50%;background:radial-gradient(circle at 34% 30%,color-mix(in srgb,var(--c) 55%,#fff),var(--c) 58%,color-mix(in srgb,var(--c) 70%,#000));margin:0 0 36px}
+.tags{display:flex;flex-wrap:wrap;gap:16px;margin-top:32px}
 .tags span{font:var(--zh-w) 30px/1 'Noto Serif SC',serif;padding:16px 26px;border:1.5px solid var(--rule);border-radius:999px}
-.colour-page .foot span{font-size:30px;color:var(--fg)}
+.colour-page .foot span:first-child{font-size:30px;color:var(--fg)}
+.rarity{font:var(--zh-head-w) 30px/1.5 'Noto Serif SC',serif;margin-top:20px}
+.legend{display:grid;grid-template-columns:repeat(9,1fr);gap:8px;margin-top:40px}
+.legend div{display:flex;flex-direction:column;align-items:center;gap:12px;opacity:.45}
+.legend div.on{opacity:1}
+.legend i{width:44px;height:44px;border-radius:50%;border:1.5px solid var(--rule)}
+.legend div.on i{outline:3px solid var(--fg);outline-offset:5px}
+.legend b{font:var(--zh-w) 20px/1 'Noto Serif SC',serif;white-space:nowrap}
+.cta{font:var(--zh-w) 24px/1.5 'Noto Serif SC',serif;color:var(--fg)}
+.colour-page .foot{flex-direction:column;align-items:flex-start;gap:6px}
+.colour-page .title{font-size:120px}
+.colour-page .en{font-size:44px;margin-top:12px}
+.colour-page .sub{margin-top:20px}
+.pair{display:flex;align-items:center;gap:28px;font:var(--zh-head-w) 64px/1.2 'Noto Serif SC',serif}
+.pair i{display:inline-block;width:.7em;height:.7em;border-radius:50%;margin-right:.25em;vertical-align:-.05em}
+.pair span{font-family:var(--latin);color:var(--muted)}
+.vs{margin-top:48px;border-top:1px solid var(--rule)}
+.vs div{display:grid;grid-template-columns:1.1fr 1fr 1fr;padding:24px 0;border-bottom:1px solid var(--rule);font:var(--zh-w) 30px/1.2 'Noto Serif SC',serif;align-items:baseline}
+.vs span{color:var(--muted)}
+.vs b{font-family:var(--display);font-weight:var(--hero-w);font-size:44px;color:var(--muted)}
+.vs b.w{color:var(--fg)}
 .gt .dot{display:inline-block;width:.62em;height:.62em;border-radius:50%;margin-right:.3em;vertical-align:.02em}
 
 /* ---------- Noir: keynote black, Didone numerals, champagne light ---------- */
@@ -59,6 +79,7 @@ body{background:var(--bg);color:var(--fg);font-family:var(--latin),'Noto Serif S
 [data-theme=noir] .hero{background:linear-gradient(180deg,#FFF9EE 20%,#D8B98C 100%);-webkit-background-clip:text;color:transparent}
 [data-theme=noir] .hero .u{color:#D8B98C;-webkit-text-fill-color:#D8B98C}
 [data-theme=noir] .body{align-items:center;text-align:center}
+[data-theme=noir] .vs,[data-theme=noir] .legend,[data-theme=noir] .glance{width:100%;text-align:left}
 [data-theme=noir] .label{letter-spacing:.4em}
 [data-theme=noir] .cal,[data-theme=noir] .models{width:100%;text-align:left}
 
@@ -91,7 +112,7 @@ body{background:var(--bg);color:var(--fg);font-family:var(--latin),'Noto Serif S
 [data-theme=cloth] .hero .u,[data-theme=cloth] .gv .u{-webkit-text-fill-color:#D9C08A}
 [data-theme=cloth] .label{letter-spacing:.36em}
 [data-theme=cloth] .run{letter-spacing:.3em}
-[data-theme=cloth] .cal,[data-theme=cloth] .models,[data-theme=cloth] .glance{width:100%;text-align:left}
+[data-theme=cloth] .cal,[data-theme=cloth] .models,[data-theme=cloth] .glance,[data-theme=cloth] .vs,[data-theme=cloth] .legend{width:100%;text-align:left}
 [data-theme=cloth] .m .bar i{background:var(--foil)}
 
 /* ---------- Zine: grain paper, black ink, one acid green, op-art drawn from the twelve months ---------- */
@@ -167,6 +188,8 @@ const out = yi(D.parts.output_tokens);
 const [pv, pu] = yi(D.peak.tokens);
 const lead = D.models.slice(0, 5), leadShare = lead[0].share;
 const C = D.colour;
+const REPO = 'github.com/73nuts/token-yearbook';
+const nm = t => { const h = +t.slice(0, 2); return (h < 6 ? h + 24 : h) * 60 + +t.slice(3); };
 const clock = t => `${+t.slice(0, 2)}:${t.slice(3)}`;
 const late = D.latest && +D.latest.time.slice(0, 2) < 6;
 const span = Math.round((new Date(D.last) - new Date(D.first)) / 864e5) + 1;
@@ -183,12 +206,12 @@ const pages = [
   page('Peak Day', `<div class="label">大概是很特别的一天</div><div class="hero">${dot(D.peak.date)}</div><div class="line">那天你们说了 ${pv} ${pu} Token，<br>是平时的 ${C.burst.toFixed(1)} 倍。</div><div class="sub">那天发生了什么，只有你知道。</div>`,
     `<span>当天按 API 价折合 ${usd(D.peak.cost)}</span>`),
   D.latest ? page('Last Light', late
-      ? `<div class="label">${md(D.latest.date)}，凌晨</div><div class="hero">${clock(D.latest.time)}</div><div class="line">天快亮了，<br>你还没睡。</div><div class="sub">${D.latest.tool} 也陪你醒着。</div>`
+      ? `<div class="label">${md(D.latest.date)}，凌晨</div><div class="hero">${clock(D.latest.time)}</div><div class="line">天快亮了，<br>你还没睡。</div><div class="sub">${D.night != null ? `这一年，你有 ${Math.round(D.night * 100)}% 的 Token<br>用在凌晨 0 点到 6 点。` : `${D.latest.tool} 也陪你醒着。`}</div>`
       : `<div class="label">${md(D.latest.date)}</div><div class="hero">${clock(D.latest.time)}</div><div class="line">这一年，你最晚<br>停在这个时刻。</div><div class="sub">之后的夜，你都留给了自己。</div>`) : '',
   page('Companions', `<div class="label">这一年陪你最久的</div><div class="hero" style="font-size:180px">${lead[0].name}</div><div class="sub">${lead[0].share >= .5 ? `全年 ${pct(lead[0].share)} 的时间都是它。你很专一。` : `它占了全年的 ${pct(lead[0].share)}。别的你也都试过，不挑。`}</div><div class="models">${lead.map(m => `<div class="m"><span>${m.name}</span><span class="pct">${pct(m.share)}</span><div class="bar"><i style="width:${Math.max(.6, m.share / leadShare * 100)}%"></i></div></div>`).join('')}</div>`,
     `<span>${D.tools.map(t => `${t.name} ${pct(t.share)}`).join(' · ')}</span>`),
-  page('Your Colour', `<div class="label">你的 ${D.year} 年度颜色</div><div class="swatch" style="--c:${C.hex}"></div><div class="title">${C.name}</div><div class="en">${C.en}</div><div class="sub">${C.line.replace('。', '。<br>')}</div><div class="tags">${C.tags.map(t => `<span>${t}</span>`).join('')}</div>`,
-    `<span>${C.prophecy}</span>`, 'colour-page'),
+  page('Your Colour', `<div class="label">你的 ${D.year} 年度颜色${C.rule ? ' · 稀有' : ''}</div><div class="swatch" style="--c:${C.hex}"></div><div class="title">${C.name}</div><div class="en">${C.en}</div><div class="sub">${C.line.replace('。', '。<br>')}</div>${C.rule ? `<div class="rarity">稀有色，要${C.rule}才会出现。</div>` : ''}<div class="tags">${C.tags.map(t => `<span>${t}</span>`).join('')}</div><div class="legend">${C.palette.map(c => `<div class="${c.id === C.id ? 'on' : ''}"><i style="background:${c.hex}"></i><b>${c.name}</b></div>`).join('')}</div>`,
+    `<span>${C.prophecy}</span><span class="cta">你是什么颜色？${REPO}</span>`, 'colour-page'),
   page('At a Glance', `<div class="label">${D.year}，一页看完</div><div class="glance">${[
       [`${tv}<span class="u">${tu}</span>`, 'Token'],
       [usd(D.cost), '按 API 价折算'],
@@ -197,8 +220,29 @@ const pages = [
       [dot(D.peak.date), '很特别的一天'],
       D.latest ? [clock(D.latest.time), '最晚的一次'] : [lead[0].name, '陪你最久'],
     ].map(([v, k]) => `<div><div class="gv">${v}</div><div class="gk">${k}</div></div>`).join('')}</div><div class="gt"><i class="dot" style="background:${C.hex}"></i>${C.name}<span class="it">&nbsp;&nbsp;${C.en}</span></div>`,
-    `<span>在本机生成 · 只读用量，不读聊天内容</span><span class="mark">Token Annual</span>`, 'glance-page'),
+    `<span>只读用量，不读聊天内容</span><span class="cta">生成你的：${REPO}</span>`, 'glance-page'),
+  D.friend ? versus(D.friend) : '',
 ].filter(Boolean);
+
+function versus(F) {
+  const FC = F.colour, me = '你', ta = 'TA';
+  const win = (a, b) => a === b ? '平手' : a > b ? me : ta;
+  const rows = [
+    ['一年说了', `${yi(D.total).join(' ')}`, `${yi(F.total).join(' ')}`, win(D.total, F.total)],
+    ['打开过它', `${D.active_days} 天`, `${F.active_days} 天`, win(D.active_days, F.active_days)],
+    ['最长连着用', `${D.streak.days} 天`, `${F.streak.days} 天`, win(D.streak.days, F.streak.days)],
+    D.latest && F.latest ? ['最晚的一次', clock(D.latest.time), clock(F.latest.time), win(nm(D.latest.time), nm(F.latest.time))] : null,
+    ['陪得最久', D.models[0].name, F.models[0].name, null],
+  ].filter(Boolean);
+  const ratio = D.total >= F.total ? D.total / F.total : F.total / D.total;
+  const verdict = [
+    ratio < 1.1 ? '谁更能聊：差不多。' : `谁更能聊：${win(D.total, F.total)}，多 ${ratio.toFixed(1)} 倍。`,
+    D.latest && F.latest ? `谁更能熬：${win(nm(D.latest.time), nm(F.latest.time))}。` : '',
+    `谁更坚持：${win(D.streak.days, F.streak.days)}。`,
+  ].filter(Boolean).join('<br>');
+  return page('You & Them', `<div class="label">你和 TA 的 ${D.year}</div><div class="pair"><div><i style="background:${C.hex}"></i>${C.name}</div><span>×</span><div><i style="background:${FC.hex}"></i>${FC.name}</div></div><div class="line">${C.id === FC.id ? '你们是同一种颜色。' : `${C.name}遇上${FC.name}。`}</div><div class="vs">${rows.map(([k, a, b, w]) => `<div><span>${k}</span><b class="${w === me ? 'w' : ''}">${a}</b><b class="${w === ta ? 'w' : ''}">${b}</b></div>`).join('')}</div><div class="sub">${verdict}</div>`,
+    `<span>两人各跑一次，再用 --vs 合在一起</span><span class="cta">${REPO}</span>`, 'vs-page');
+}
 
 // Zine only: an op-art block (concentric bands, one per month, width = that month's usage, XOR'd with stripes)
 // and one hand-drawn line. Both are drawn from the data and a per-page seed, so no two people get the same page.
@@ -233,7 +277,7 @@ const deco = (q, i) => {
   if (q.cls === 'cover') return at('right:0;bottom:0', opart(1080, 560, i)) + at('left:-40px;top:225px', scribble(1160, 230, 3));
   if (q.cls === 'colour-page') return at('left:470px;top:250px', scribble(640, 240, 8));
   if (/Rhythm/.test(q.title)) return at('left:420px;top:1050px', scribble(700, 180, 4));
-  if (/glance|Companions/.test(q.cls + q.title)) return '';
+  if (/glance|vs-page|Companions/.test(q.cls + q.title)) return '';
   return at('right:0;bottom:0', i % 2 ? opart(1080, 250, i) : opart(470, 330, i));
 };
 document.getElementById('book').innerHTML = pages.map((q, i) => `<section class="p ${q.cls}">${deco(q, i)}<header class="run"><span>Token Annual · ${D.year}</span><span><i>${q.title}</i>&nbsp;&nbsp;${two(i + 1)} / ${two(pages.length)}</span></header><div class="body">${q.body}</div><footer class="foot">${q.foot}</footer></section>`).join('');

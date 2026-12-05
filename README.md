@@ -1,19 +1,29 @@
 # Token 年鉴
 
-在自己电脑上统计 AI 编程工具一年用了多少 Token，出一套能发朋友圈的年度长图：9 张单页正好拼成九宫格，也能合成一张长图。
-
-- 只读日期、工具、模型和 Token 数，不读聊天内容，不联网上传，不装后台。
-- 4 套样式：Noir、Folio、Cloth、Zine。
-- 结尾送你一种年度颜色，看看朋友是哪种。
-
-## 用法
-
-需要 Python 3、Google Chrome，导出分享 JPG 还要 Pillow（`pip3 install pillow`）。
+你和 AI 的一年，画成一套能发朋友圈的图：9 张单页正好拼成九宫格，也能合成一张长图。结尾送你一种年度颜色，其中三种是稀有色。
 
 ```bash
-python3 src/render.py 你的用量汇总.json
+git clone https://github.com/73nuts/token-yearbook && cd token-yearbook && python3 yearbook.py
 ```
 
-图在 `out/share/<样式>/`：`long.jpg` 是长图，`01.jpg` 到 `09.jpg` 是九宫格。
+跑完会打开 `out/share/`，每套样式一个文件夹：`01.jpg` 到 `09.jpg` 是九宫格，`long.jpg` 是长图。
 
-用量汇总现在用的是 tokens.sinyu1012.cn 导出脚本的 JSON 格式。自己的采集器还在写。
+需要 Python 3 和 Google Chrome；出 JPG 还要 Pillow（`pip3 install pillow`）。
+
+## 读了什么
+
+只读 Claude Code（`~/.claude/projects`）和 Codex（`~/.codex/sessions`）日志里的日期、时刻、模型和 Token 数。不读、不存、不显示聊天内容和文件路径，不联网，不装后台。某个工具没装就跳过；读不了的行跳过并告诉你跳了几行，不估算。
+
+## 和朋友比
+
+你的汇总存在 `out/summary-<年份>.json`，只有日期、钟点、工具、模型和 Token 数。互相发这个文件，再跑：
+
+```bash
+python3 yearbook.py --vs 朋友的summary.json
+```
+
+会多出一页：你们俩的颜色，谁更能聊、谁更能熬、谁更坚持。
+
+## 样式
+
+Noir、Folio、Cloth、Zine 四套，只要一套就加 `--themes zine`。
