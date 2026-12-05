@@ -14,7 +14,7 @@ import fonts
 import stats
 
 HERE = Path(__file__).parent
-THEMES = ('noir', 'folio', 'cloth', 'zine')
+THEMES = ('noir', 'folio', 'cloth', 'zine', 'press', 'riso')
 PAGE_H = 1350
 CHROME = ['/Applications/Google Chrome.app/Contents/MacOS/Google Chrome', 'google-chrome', 'chromium', 'chrome']
 

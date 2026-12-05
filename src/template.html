@@ -153,6 +153,54 @@ body{background:var(--bg);color:var(--fg);font-family:var(--latin),'Noto Serif S
 [data-theme=zine] .foot span:not(:empty){background:var(--bg);padding:6px 12px;margin:0 -12px}
 [data-theme=zine] .deco{position:absolute;z-index:1;pointer-events:none}
 [data-theme=zine] .deco svg{display:block;overflow:visible}
+
+/* ---------- Press: a newspaper extra. Newsprint, black ink, one red for the stamp ---------- */
+[data-theme=press]{--bg:#E9E3D3;--fg:#141210;--muted:rgba(20,18,16,.66);--rule:#141210;--accent:#B3201E;
+  --latin:'Bodoni Moda';--display:'Bodoni Moda';--hero-w:800;--hero-size:280px;--hero-track:-.03em;--zh-w:500;--zh-head-w:900;
+  --cell-off:rgba(20,18,16,.1);--cell-on:#141210;--cell-r:0;--bar-h:14px;--bar-off:rgba(20,18,16,.1);--bar-r:0}
+[data-theme=press] .p{padding:64px 80px 72px}
+[data-theme=press] .p::after{content:'';position:absolute;inset:0;z-index:4;pointer-events:none;mix-blend-mode:multiply;opacity:.6;
+  background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='300' height='300'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.75' numOctaves='3' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .35  0 0 0 0 .3  0 0 0 0 .2  0 0 0 .22 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>"),radial-gradient(140% 100% at 50% 50%,transparent 60%,rgba(120,95,50,.16))}
+[data-theme=press] .run{display:block;color:var(--fg);letter-spacing:0;text-transform:none;border-bottom:6px double var(--fg);padding-bottom:18px}
+[data-theme=press] .mast{position:relative;display:flex;align-items:flex-end;justify-content:space-between;border-bottom:2px solid var(--fg);padding-bottom:16px;margin-bottom:14px}
+[data-theme=press] .mast h1{font:900 96px/0.9 'Noto Serif SC',serif;letter-spacing:.04em;white-space:nowrap}
+[data-theme=press] .mast h1 small{font:italic 400 34px/1 'Bodoni Moda';letter-spacing:0;margin-left:18px}
+[data-theme=press] .stamp{position:absolute;right:-8px;top:-20px;white-space:nowrap;font:900 40px/1 'Noto Serif SC',serif;color:var(--bg);background:var(--accent);padding:14px 18px;transform:rotate(-4deg);letter-spacing:.1em}
+[data-theme=press] .dateline{display:flex;justify-content:space-between;font:500 24px/1 'Noto Serif SC',serif}
+[data-theme=press] .body{justify-content:flex-start;padding-top:56px}
+[data-theme=press] .label{font-weight:900;color:var(--accent);letter-spacing:.06em;font-size:36px;margin-bottom:20px}
+[data-theme=press] .hero{letter-spacing:var(--hero-track)}
+[data-theme=press] .hero .u{font-weight:900}
+[data-theme=press] .line{font-size:60px;line-height:1.25;margin-top:40px}
+[data-theme=press] .sub{color:var(--fg)}
+[data-theme=press] .colour-page .body,[data-theme=press] .glance-page .body,[data-theme=press] .vs-page .body{padding-top:28px}
+[data-theme=press] .colour-page .swatch{width:130px;height:130px;margin-bottom:24px}
+[data-theme=press] .glance>div{padding:30px 0 26px}
+[data-theme=press] .card .run{display:flex;border-bottom-width:2px;border-bottom-style:solid}
+[data-theme=press] .foot{border-top:2px solid var(--fg);padding-top:16px;color:var(--fg)}
+[data-theme=press] .rule{height:2px}
+[data-theme=press] .m .bar i{background:var(--fg)}
+[data-theme=press] .tags span{border-radius:0;border-width:2px}
+[data-theme=press] .swatch{border-radius:0;background:var(--c);box-shadow:inset 0 0 0 2px var(--fg)}
+[data-theme=press] .deco{position:absolute;z-index:1;pointer-events:none}
+
+/* ---------- Riso: two-colour risograph. Cream stock, fluorescent pink and blue, slightly off register ---------- */
+[data-theme=riso]{--bg:#F3EEE2;--fg:#1D2C6B;--muted:rgba(29,44,107,.7);--rule:#1D2C6B;--accent:#FF5FA8;--blue:#2F5BD3;
+  --latin:'Instrument Serif';--display:'Gloock';--hero-w:400;--hero-size:300px;--hero-track:-.03em;--zh-w:500;--zh-head-w:900;
+  --cell-off:rgba(47,91,211,.12);--cell-on:#FF5FA8;--cell-r:50%;--bar-h:16px;--bar-off:rgba(47,91,211,.14);--bar-r:8px}
+[data-theme=riso] .p::after{content:'';position:absolute;inset:0;z-index:4;pointer-events:none;mix-blend-mode:multiply;opacity:.5;
+  background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='300' height='300'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='1.1' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .2  0 0 0 0 .2  0 0 0 0 .3  0 0 0 .3 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>")}
+[data-theme=riso] .run{color:var(--blue)}
+[data-theme=riso] .body{justify-content:flex-start;padding-top:80px}
+[data-theme=riso] .label{color:var(--accent);font-weight:900;letter-spacing:.1em}
+[data-theme=riso] .hero,[data-theme=riso] .gv{color:var(--accent);mix-blend-mode:multiply;text-shadow:7px 5px 0 rgba(47,91,211,.85)}
+[data-theme=riso] .hero .u,[data-theme=riso] .gv .u{color:var(--blue);text-shadow:none}
+[data-theme=riso] .line{color:var(--fg)}
+[data-theme=riso] .en{color:var(--accent)}
+[data-theme=riso] .m .bar i{background:var(--accent)}
+[data-theme=riso] .tags span{border-color:var(--blue);color:var(--blue)}
+[data-theme=riso] .tags span:first-child{background:var(--accent);border-color:var(--accent);color:var(--bg)}
+[data-theme=riso] .deco{position:absolute;z-index:1;pointer-events:none;mix-blend-mode:multiply}
 </style>
 </head>
 <body>
@@ -292,11 +340,34 @@ const deco = (q, i) => {
   if (/glance|vs-page|Companions/.test(q.cls + q.title)) return '';
   return at('right:0;bottom:0', i % 2 ? opart(1080, 250, i) : opart(470, 330, i));
 };
+
+const WEEK = '日一二三四五六';
+const header = (q, i, n) => THEME !== 'press'
+  ? `<header class="run"><span>Token Annual · ${D.year}</span><span><i>${q.title}</i>&nbsp;&nbsp;${two(i + 1)} / ${two(n)}</span></header>`
+  : `<header class="run"><div class="mast"><h1>Token 日报<small>The Token Daily</small></h1>${i === 0 ? '<span class="stamp">年度号外</span>' : ''}</div><div class="dateline"><span>${D.year} 年 ${md(D.last)} · 星期${WEEK[new Date(D.last).getDay()]}</span><span>${q.title} · 第 ${two(i + 1)} 版</span><span>本报只读用量，不读聊天</span></div></header>`;
+function halftone(w, h, seed) {
+  // twelve columns of dots, one per month; dot size follows that month's usage, pink over blue, off register
+  const m = D.monthly, max = Math.max(...m) || 1, cols = 12, rows = Math.floor(h / (w / cols)), step = w / cols;
+  let dots = '';
+  for (let c = 0; c < cols; c++) for (let r = 0; r < rows; r++) {
+    const fill = m[c] / max, y = (rows - r - .5) * step, on = (r + .5) / rows <= fill;
+    const rad = on ? step * .44 : step * .44 * Math.max(.08, fill * (1 - r / rows));
+    dots += `<circle cx="${(c + .5) * step}" cy="${y}" r="${rad}" fill="${on ? 'var(--accent)' : 'var(--blue)'}" opacity="${on ? .95 : .55}"/>`;
+  }
+  return `<svg width="${w}" height="${h}" viewBox="0 0 ${w} ${h}">${dots}</svg>`;
+}
+const ornament = (q, i) => {
+  if (THEME === 'riso') {
+    if (q.cls === 'cover') return `<div class="deco" style="left:96px;bottom:140px">${halftone(888, 380, i)}</div>`;
+    return '';
+  }
+  return deco(q, i);
+};
 if (CARD) {
   const nums = [[`${tv}<span class="u">${tu}</span>`, 'Token'], [`${D.active_days}<span class="u">天</span>`, '打开过它'],
     D.latest ? [clock(D.latest.time), '最晚的一次'] : [`${D.streak.days}<span class="u">天</span>`, '最长连着用']];
   document.getElementById('book').innerHTML = `<section class="p card"><header class="run"><span>Token Annual · ${D.year}</span><span><i>My Colour</i></span></header><div class="body"><div class="label">我的 ${D.year} 年度颜色${C.rule ? ' · 稀有' : ''}</div><div class="cardtop"><div class="swatch" style="--c:${C.hex}"></div><div><div class="title">${C.name}</div><div class="en">${C.en}</div></div></div><div class="sub">${C.line.replace('。', '。<br>')}</div><div class="cardnums">${nums.map(([v, k]) => `<div><b class="gv">${v}</b><span>${k}</span></div>`).join('')}</div></div><footer class="foot"><span class="cta">你是什么颜色？${REPO}</span></footer></section>`;
-} else document.getElementById('book').innerHTML = pages.map((q, i) => `<section class="p ${q.cls}">${deco(q, i)}<header class="run"><span>Token Annual · ${D.year}</span><span><i>${q.title}</i>&nbsp;&nbsp;${two(i + 1)} / ${two(pages.length)}</span></header><div class="body">${q.body}</div><footer class="foot">${q.foot}</footer></section>`).join('');
+} else document.getElementById('book').innerHTML = pages.map((q, i) => `<section class="p ${q.cls}">${ornament(q, i)}${header(q, i, pages.length)}<div class="body">${q.body}</div><footer class="foot">${q.foot}</footer></section>`).join('');
 }
 </script>
 </body>
