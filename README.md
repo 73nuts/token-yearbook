@@ -26,4 +26,6 @@ python3 yearbook.py --vs 朋友的summary.json
 
 ## 样式
 
-Noir、Folio、Cloth、Zine 四套，只要一套就加 `--themes zine`。
+六套：Noir（黑底香槟金）、Folio（杂志纸）、Cloth（布面烫金）、Zine（颗粒纸加酸绿）、Press（报纸号外）、Riso（双色孔版）。只要一套就加 `--themes riso`。
+
+每套还有一张方形小卡 `card.jpg`，适合发 X 和即刻。
