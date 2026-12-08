@@ -26,6 +26,7 @@ def local_css():
     css_file = CACHE / ('fonts-' + hashlib.sha1(CSS_URL.encode()).hexdigest()[:10] + '.css')
     if css_file.exists():
         return css_file.read_text(encoding='utf-8')
+    print('第一次运行，下载衬线字体（只这一次，之后离线出图）……')
     css = get(CSS_URL).decode()
 
     def fetch(m):

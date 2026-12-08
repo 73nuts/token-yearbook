@@ -222,8 +222,8 @@ if (!D) {
   throw new Error('template has no data');
 }
 
-const yi = n => n >= 1e8 ? [(n / 1e8).toFixed(n >= 1e9 ? 1 : 2).replace(/\.0+$/, ''), '亿'] : [(n / 1e4).toFixed(1).replace(/\.0$/, ''), '万'];
-const usd = n => '$' + Math.round(n).toLocaleString('en-US');
+const yi = n => n >= 1e8 ? [(n / 1e8).toFixed(n >= 1e9 ? 1 : 2).replace(/\.0+$/, ''), '亿'] : n >= 1e4 ? [(n / 1e4).toFixed(1).replace(/\.0$/, ''), '万'] : [n.toLocaleString('en-US'), ''];
+const usd = n => '$' + (n < 10 ? n.toFixed(2) : Math.round(n).toLocaleString('en-US'));
 const md = iso => `${+iso.slice(5, 7)} 月 ${+iso.slice(8, 10)} 日`;
 const dot = iso => `${+iso.slice(5, 7)}.${+iso.slice(8, 10)}`;
 const pct = x => (x * 100).toFixed(x >= .1 ? 0 : 1) + '%';
@@ -265,10 +265,10 @@ const pages = [
     `<span>${md(D.first)} — ${md(D.last)}</span><span class="mark">Your year in tokens</span>`, 'cover'),
   page('The Total', `<div class="label">这一年，你们一共说了</div><div class="hero">${tv}<span class="u">${tu}</span></div><div class="en" style="margin-top:8px">tokens.</div><div class="rule"></div><div class="sub" style="margin-top:0">按 API 公开价算，这些对话值</div><div class="hero money">${usd(D.cost)}</div><div class="sub">差不多每个用它的日子，花掉 ${usd(D.cost / D.active_days)}。</div>`,
     `<span>${D.total.toLocaleString('en-US')} 个 Token</span><span>${D.unpriced.length ? '金额不含 ' + D.unpriced.join('、') : ''}</span>`),
-  page('Memory', `<div class="label">其中有</div><div class="hero">${(D.cache_share * 100).toFixed(1)}<span class="u">%</span></div><div class="line">是 AI 在重读<br>你们聊过的东西。</div><div class="sub">它记性不好，但从不嫌你啰嗦。<br>真正新写下的回答，只有 ${out[0]} ${out[1]}。</div>`,
+  page('Memory', `<div class="label">其中有</div><div class="hero">${(D.cache_share * 100).toFixed(1)}<span class="u">%</span></div><div class="line">是 AI 在重读<br>你们聊过的东西。</div><div class="sub">它记性不好，但从不嫌你啰嗦。<br>真正新写下的回答，只有 ${out.join(' ').trim()}。</div>`,
     `<span>重读 ${yi(D.parts.cache_read_tokens).join(' ')} · 新输入 ${yi(D.parts.input_tokens).join(' ')} · 新写下 ${out.join(' ')}</span>`),
   page('Rhythm', `<div class="label">这一年，你有</div><div class="hero">${D.active_days}<span class="u">天</span></div><div class="sub" style="margin-top:12px">打开过它。</div>${calendar()}<div class="sub">最长一次连着 <span class="num">${D.streak.days}</span> 天，从 ${md(D.streak.start)} 到 ${md(D.streak.end)}，${streakToNow ? '到今天还没断。' : '一天都没落下。'}</div>`),
-  page('Peak Day', `<div class="label">大概是很特别的一天</div><div class="hero">${dot(D.peak.date)}</div><div class="line">那天你们说了 ${pv} ${pu} Token，<br>是平时的 ${C.burst.toFixed(1)} 倍。</div><div class="sub">那天发生了什么，只有你知道。</div>`,
+  page('Peak Day', `<div class="label">大概是很特别的一天</div><div class="hero">${dot(D.peak.date)}</div><div class="line">那天你们说了 ${pv} ${pu} Token，<br>${C.burst >= 1.5 ? `是平时的 ${C.burst.toFixed(1)} 倍。` : '是你用得最多的一天。'}</div><div class="sub">那天发生了什么，只有你知道。</div>`,
     `<span>当天按 API 价折合 ${usd(D.peak.cost)}</span>`),
   D.latest ? page('Last Light', late
       ? `<div class="label">${md(D.latest.date)}，凌晨</div><div class="hero">${clock(D.latest.time)}</div><div class="line">天快亮了，<br>你还没睡。</div><div class="sub">${D.night != null ? `这一年，你有 ${Math.round(D.night * 100)}% 的 Token<br>用在凌晨 0 点到 6 点。` : `${D.latest.tool} 也陪你醒着。`}</div>`
