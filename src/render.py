@@ -11,7 +11,6 @@ import sys
 from pathlib import Path
 
 import fonts
-import stats
 
 HERE = Path(__file__).parent
 THEMES = ('noir', 'folio', 'cloth', 'zine', 'press', 'riso')
@@ -53,13 +52,16 @@ def shot(html, png, height, scale):
 
 
 def render(summary, year, themes, out, scale=2, friend=None):
-    data = stats.build(summary, year)
-    if friend:
-        data['friend'] = stats.build(friend, year)
-    pages = (9 if data['latest'] else 8) + bool(friend)
-    template = (HERE / 'template.html').read_text(encoding='utf-8').replace('/*FONTS*/', fonts.local_css())
+    late = any(r.get('latest_time') for r in summary['records'] if r['date'].startswith(str(year)))
+    pages = (9 if late else 8) + bool(friend)
+    fill = {'/*FONTS*/': fonts.local_css(), '/*STATS*/': (HERE / 'stats.js').read_text(encoding='utf-8'),
+            '/*SUMMARY*/null': json.dumps(summary, ensure_ascii=False), '/*YEAR*/0': str(year),
+            '/*FRIEND*/null': json.dumps(friend, ensure_ascii=False)}
+    template = (HERE / 'template.html').read_text(encoding='utf-8')
+    for k, v in fill.items():
+        template = template.replace(k, v)
     for theme in themes:
-        filled = template.replace('/*DATA*/null', json.dumps(data, ensure_ascii=False)).replace("/*THEME*/'noir'", json.dumps(theme))
+        filled = template.replace("/*THEME*/'noir'", json.dumps(theme))
         html, card_html = out / f'yearbook-{year}-{theme}.html', out / f'card-{year}-{theme}.html'
         html.write_text(filled, encoding='utf-8')
         card_html.write_text(filled.replace('/*CARD*/false', 'true'), encoding='utf-8')

@@ -210,9 +210,12 @@ body{background:var(--bg);color:var(--fg);font-family:var(--latin),'Noto Serif S
 </head>
 <body>
 <main id="book"></main>
+<script>/*STATS*/</script>
 <script>
 {
-const D = /*DATA*/null;
+const D = buildYear(/*SUMMARY*/null, /*YEAR*/0);
+const F = /*FRIEND*/null;
+if (F) D.friend = buildYear(F, D.year);
 const THEME = /*THEME*/'noir';
 const CARD = /*CARD*/false;
 document.body.dataset.theme = THEME;
