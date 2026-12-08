@@ -13,7 +13,7 @@ from pathlib import Path
 import fonts
 
 HERE = Path(__file__).parent
-THEMES = ('aura', 'mist', 'paper', 'orbit', 'ticket', 'flood', 'ridge')
+THEMES = ('aura', 'holo', 'neon', 'klein', 'sunset', 'polar', 'candy')
 PAGE_H = 1350
 CHROME = ['/Applications/Google Chrome.app/Contents/MacOS/Google Chrome', 'google-chrome', 'chromium', 'chrome']
 
