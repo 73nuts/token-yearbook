@@ -3,186 +3,217 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Token 时报 · 你和 AI 的一年，今天见报</title>
-<meta name="description" content="选一下电脑里的日志文件夹，三十秒，把你这一年用 Claude Code 和 Codex 的 Token 印成九个版面。只在你的浏览器里算，不点分享就什么都不上传。">
-<meta property="og:title" content="Token 时报 · 你和 AI 的一年，今天见报">
-<meta property="og:description" content="九个版面，一种年度颜色。你是什么颜色？">
+<title>Token 时报 · 你和 AI 的年度报告</title>
+<meta name="description" content="读一下你电脑里 Claude Code 和 Codex 的使用记录，三十秒做成九张能晒的图：第一次见面是哪天，最晚熬到几点，你是什么颜色。只在你的浏览器里算，不点分享就什么都不上传。">
+<meta property="og:title" content="你和 AI 的年度报告">
+<meta property="og:description" content="九张图，一种年度颜色，其中三种稀有。">
 <meta property="og:image" content="https://tokens.fatecandle.com/img/press/card.jpg">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' fill='%23efe9dc'/><text x='16' y='25' text-anchor='middle' font-family='Georgia,serif' font-weight='900' font-size='24' fill='%2316130f'>T</text></svg>">
+<meta name="theme-color" content="#000000">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%23000'/><text x='16' y='24' text-anchor='middle' font-family='Georgia,serif' font-size='22' fill='%23fff'>T</text></svg>">
 <link rel="stylesheet" href="/fonts.css">
 <style>
-  :root { --paper: #efe9dc; --ink: #16130f; --red: #a4261d; --mute: #5d564c; --rule: #16130f; }
+  /* A black stage. The only colour on the page comes from the yearbook pages themselves and
+     from the nine year colours; type is light serif, never heavy. */
+  :root { --bg: #000; --fg: #f5f5f7; --dim: rgba(245,245,247,.62); --faint: rgba(245,245,247,.38); --line: rgba(255,255,255,.14); --pad: clamp(20px, 5vw, 80px);
+    --ch: min(38svh, 420px); --cw: calc(var(--ch) * .8); }
   * { box-sizing: border-box; margin: 0; padding: 0; }
-  html { background: var(--paper); color: var(--ink); }
-  body { font-family: 'Noto Serif SC', 'Songti SC', serif; font-size: 17px; line-height: 1.75; -webkit-font-smoothing: antialiased; }
-  a { color: inherit; }
+  html { background: var(--bg); color: var(--fg); color-scheme: dark; }
+  body { font-family: 'Noto Serif SC', 'Songti SC', serif; font-weight: 400; font-size: 17px; line-height: 1.8; -webkit-font-smoothing: antialiased; overflow-x: hidden; }
+  a { color: inherit; text-underline-offset: 4px; text-decoration-thickness: 1px; }
   button { font: inherit; color: inherit; background: none; border: 0; cursor: pointer; }
-  .w { max-width: 1240px; margin: 0 auto; padding: 0 40px; }
+  :focus-visible { outline: 1.5px solid var(--fg); outline-offset: 4px; border-radius: 4px; }
+  .lat { font-family: 'Instrument Serif', 'Noto Serif SC', serif; font-style: italic; }
+  h1, h2 { font-weight: 500; letter-spacing: -.01em; line-height: 1.16; text-wrap: balance; }
+  h2 { font-size: clamp(32px, 4.6vw, 68px); }
+  .sub { color: var(--dim); font-size: clamp(16px, 1.35vw, 19px); max-width: 34em; text-wrap: pretty; }
 
-  /* masthead */
-  .top { display: flex; justify-content: space-between; padding: 18px 0 10px; font: 13px/1 'Instrument Serif', serif; letter-spacing: .2em; text-transform: uppercase; }
-  .top a { text-decoration: none; }
-  .mast { text-align: center; border-top: 3px double var(--rule); border-bottom: 1px solid var(--rule); padding: 8px 0 2px; }
-  .mast h1 { font-family: 'Gloock', 'Noto Serif SC', serif; font-weight: 900; font-size: clamp(54px, 10vw, 128px); line-height: 1.02; letter-spacing: -.01em; }
-  .mast h1 small { font: italic 400 .27em 'Instrument Serif', serif; margin-left: .35em; letter-spacing: 0; }
-  .date { display: flex; justify-content: space-between; gap: 12px; font-size: 13px; border-bottom: 3px double var(--rule); padding: 7px 0; }
+  nav { position: absolute; inset: 0 0 auto; z-index: 3; display: flex; justify-content: space-between; align-items: center; padding: 20px var(--pad); font-size: 15px; }
+  nav .mark { font-size: 20px; text-decoration: none; letter-spacing: .01em; }
+  nav .mark span { font-family: 'Instrument Serif', serif; font-size: 1.18em; }
+  nav a:last-child { color: var(--dim); text-decoration: none; }
+  nav a:last-child:hover { color: var(--fg); }
 
-  /* front page */
-  .front { display: grid; grid-template-columns: 1.3fr 1fr; gap: 48px; padding: 34px 0 56px; border-bottom: 1px solid var(--rule); }
-  .front > * { min-width: 0; }
-  .kick { color: var(--red); font-weight: 700; font-size: 16px; letter-spacing: .12em; }
-  .front h2 { font-weight: 900; font-size: clamp(42px, 6.2vw, 80px); line-height: 1.1; margin: 8px 0 20px; }
-  .lede { font-size: 18px; line-height: 1.85; column-count: 2; column-gap: 30px; column-rule: 1px solid #16130f33; border-top: 1px solid var(--rule); padding-top: 14px; text-align: justify; }
-  .fan { position: relative; min-height: 520px; }
-  .fan img { position: absolute; width: 62%; height: auto; box-shadow: 0 26px 44px -24px rgba(0,0,0,.5); border: 1px solid rgba(0,0,0,.12); transition: transform .5s cubic-bezier(.2,.8,.2,1); }
-  .fan img:nth-child(1) { left: 0; top: 46px; transform: rotate(-6deg); }
-  .fan img:nth-child(2) { left: 19%; top: 10px; transform: rotate(2deg); }
-  .fan img:nth-child(3) { left: 38%; top: 70px; transform: rotate(8deg); }
-  .fan:hover img:nth-child(1) { transform: rotate(-9deg) translateX(-14px); }
-  .fan:hover img:nth-child(3) { transform: rotate(11deg) translateX(14px); }
-
-  /* the maker box */
-  .box { margin-top: 28px; border: 1.5px dashed var(--ink); padding: 22px 24px; transition: background .2s; }
-  .box.over { background: #e4dccb; }
-  .row { display: flex; align-items: center; gap: 22px; flex-wrap: wrap; }
-  .go { background: var(--red); color: #fff; font-size: 19px; font-weight: 700; padding: 14px 28px; white-space: nowrap; letter-spacing: .04em; }
-  .go:hover { background: #8a1f17; }
-  .hint { font-size: 14px; line-height: 1.65; color: var(--mute); flex: 1; min-width: 220px; }
-  .links { margin-top: 14px; display: flex; gap: 22px; flex-wrap: wrap; font-size: 14px; }
-  .links button { text-decoration: underline; text-underline-offset: 3px; text-decoration-thickness: 1px; }
-  .how { margin-top: 14px; font-size: 14px; line-height: 1.8; border-top: 1px solid #16130f33; padding-top: 12px; display: none; }
+  /* ---- first screen ---- */
+  .hero { position: relative; min-height: 100svh; display: flex; flex-direction: column; overflow: hidden; }
+  .hero::before { content: ''; position: absolute; left: 50%; bottom: -30svh; width: 150vw; height: 90svh; transform: translateX(-50%); background: radial-gradient(closest-side, rgba(255,255,255,.13), transparent); pointer-events: none; }
+  .pitch { position: relative; z-index: 2; text-align: center; padding: clamp(78px, 11svh, 130px) var(--pad) 0; display: grid; justify-items: center; }
+  h1 { font-size: clamp(38px, 6.1vw, 96px); }
+  .pitch .sub { margin-top: 16px; }
+  .acts { margin-top: 26px; display: flex; gap: 14px 26px; align-items: center; justify-content: center; flex-wrap: wrap; }
+  .go { background: var(--fg); color: #000; font-size: 18px; font-weight: 600; padding: 13px 30px; border-radius: 999px; transition: transform .25s cubic-bezier(.2,.8,.2,1), background .25s; }
+  .go:hover { transform: scale(1.04); background: #fff; }
+  .ghost { font-size: 17px; text-decoration: underline; text-underline-offset: 5px; text-decoration-thickness: 1px; text-decoration-color: var(--faint); }
+  .ghost:hover { text-decoration-color: var(--fg); }
+  .fine { margin-top: 14px; font-size: 14px; color: var(--faint); max-width: 100%; text-wrap: balance; }
+  .fine button { text-decoration: underline; text-underline-offset: 4px; color: var(--dim); }
+  .how { margin: 16px auto 0; max-width: 46em; text-align: left; font-size: 14px; line-height: 1.9; color: var(--dim); border: 1px solid var(--line); border-radius: 14px; padding: 16px 20px; display: none; }
   .how.open { display: block; }
-  .how kbd { font-family: ui-monospace, Menlo, monospace; font-size: 12.5px; border: 1px solid var(--ink); padding: 0 5px; }
-  .how code { font-family: ui-monospace, Menlo, monospace; font-size: 13px; background: #e4dccb; padding: 1px 5px; }
-  .bar { height: 3px; background: #16130f22; margin: 14px 0 8px; }
-  .bar i { display: block; height: 100%; width: 0; background: var(--red); transition: width .2s; }
-  .status { font-size: 15px; }
-  .phone { display: none; font-size: 15px; line-height: 1.7; }
-  .phone button { text-decoration: underline; margin-top: 8px; }
+  .how b { color: var(--fg); font-weight: 600; }
+  .how kbd, .how code { font: 12.5px ui-monospace, Menlo, monospace; border: 1px solid var(--line); border-radius: 4px; padding: 1px 5px; color: var(--fg); }
+  #progress { width: min(440px, 100%); margin-top: 18px; }
+  .barline { height: 2px; background: var(--line); margin-bottom: 8px; }
+  .barline i { display: block; height: 100%; width: 0; background: var(--fg); transition: width .2s; }
+  .status { font-size: 14.5px; color: var(--dim); }
+  .hero.over .pitch { opacity: .5; }
+  .phone { display: none; }
+  .handheld .desk { display: none; }
+  .handheld .phone { display: contents; }
+  .handheld .demo.ghost { background: var(--fg); color: #000; font-size: 18px; font-weight: 600; padding: 13px 30px; border-radius: 999px; text-decoration: none; }
 
-  .sec { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; border-bottom: 3px double var(--rule); padding-bottom: 8px; margin-bottom: 22px; flex-wrap: wrap; }
-  .sec h3 { font-size: 30px; font-weight: 900; line-height: 1.3; }
-  .sec span { font-size: 14px; color: var(--mute); }
-  .tabs { display: flex; flex-wrap: wrap; gap: 6px 24px; margin-bottom: 20px; }
-  .tabs button { font: italic 25px 'Instrument Serif', serif; color: #16130f88; border-bottom: 2px solid transparent; padding-bottom: 2px; }
-  .tabs button small { font: 13px 'Noto Serif SC', serif; margin-left: 5px; }
-  .tabs button[aria-selected=true] { color: var(--ink); border-color: var(--ink); }
-  .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; transition: opacity .2s; }
-  .grid img { width: 100%; height: auto; aspect-ratio: 1080 / 1350; display: block; background: #e4dccb; cursor: zoom-in; }
+  /* the ring of real pages */
+  .stage { position: relative; flex: 1; min-height: calc(var(--ch) + 40px); margin-top: clamp(22px, 3.5svh, 44px); perspective: 1700px; -webkit-mask-image: linear-gradient(90deg, transparent, #000 14%, #000 86%, transparent); mask-image: linear-gradient(90deg, transparent, #000 14%, #000 86%, transparent); perspective-origin: 50% 36%; cursor: grab; touch-action: pan-y; user-select: none; -webkit-user-select: none; }
+  .stage:active { cursor: grabbing; }
+  .ring { position: absolute; left: 50%; top: 0; width: 0; height: 0; transform-style: preserve-3d; will-change: transform; }
+  .card { position: absolute; left: calc(var(--cw) / -2); top: 0; width: var(--cw); height: var(--ch); backface-visibility: hidden; border-radius: 6px;
+    -webkit-box-reflect: below 8px linear-gradient(transparent 66%, rgba(0,0,0,.34)); }
+  .card img { width: 100%; height: 100%; display: block; border-radius: 6px; pointer-events: none; }
+  .card i { position: absolute; inset: 0; background: #000; border-radius: 6px; pointer-events: none; }
 
-  /* inside pages */
-  section.part { padding: 50px 0 56px; border-bottom: 1px solid var(--rule); }
-  .cols { display: grid; grid-template-columns: repeat(3, 1fr); }
-  .cols > div { padding: 0 26px; border-left: 1px solid #16130f33; }
-  .cols > div:first-child { padding-left: 0; border-left: 0; }
-  .cols b { display: block; font-size: 21px; font-weight: 900; margin-bottom: 8px; line-height: 1.4; }
-  .cols p { font-size: 16px; text-align: justify; }
-  .colours { display: grid; grid-template-columns: repeat(9, 1fr); gap: 14px; }
-  .colours div { text-align: center; font-size: 14px; line-height: 1.5; }
-  .colours i { display: block; aspect-ratio: 1; border-radius: 50%; margin: 0 auto 8px; width: 70%; box-shadow: inset 0 -6px 12px rgba(0,0,0,.14); }
-  .colours b { display: block; color: var(--red); font-size: 12px; letter-spacing: .1em; }
-  .rules { margin-top: 26px; font-size: 15px; line-height: 1.9; column-count: 2; column-gap: 26px; column-rule: 1px solid #16130f33; }
-  .rules p { break-inside: avoid; margin-bottom: 6px; }
-  pre.cmd { font: 14px/1.6 ui-monospace, Menlo, monospace; background: var(--ink); color: var(--paper); padding: 16px 20px; overflow-x: auto; margin: 14px 0; cursor: pointer; }
-  footer { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; padding: 22px 0 50px; font-size: 13px; color: var(--mute); }
+  /* ---- what you will learn: three lines that never stop ---- */
+  .ask { padding: clamp(70px, 13svh, 150px) 0 clamp(60px, 11svh, 130px); overflow: hidden; }
+  .lead { text-align: center; color: var(--dim); font-size: clamp(16px, 1.4vw, 20px); margin-bottom: clamp(20px, 4svh, 44px); padding: 0 var(--pad); }
+  .row { white-space: nowrap; font-size: clamp(42px, 7.8vw, 128px); line-height: 1.32; font-weight: 400; letter-spacing: -.01em; }
+  .run { display: inline-flex; align-items: center; will-change: transform; }
+  .run span { padding: 0 .12em; }
+  .run img { height: .92em; width: auto; aspect-ratio: 1080 / 1350; border-radius: .07em; margin: 0 .42em; transform: rotate(var(--r, -5deg)); box-shadow: 0 .12em .4em rgba(0,0,0,.6); }
+  .row:nth-child(odd) .run img { --r: 4deg; }
+  .row.hollow { color: transparent; -webkit-text-stroke: 1px rgba(245,245,247,.6); }
 
-  dialog { border: 0; background: transparent; margin: auto; max-width: 96vw; max-height: 96vh; }
-  dialog::backdrop { background: rgba(22,19,15,.88); }
-  dialog img { display: block; max-width: 96vw; max-height: 92vh; }
+  /* ---- six styles: a tilted wall of pages, every lane moving ---- */
+  .wall { position: relative; cursor: pointer; height: 118svh; min-height: 680px; overflow: hidden; perspective: 2400px; }
+  .plane { position: absolute; left: 50%; top: 50%; width: 2700px; height: 3000px; display: grid; grid-template-columns: repeat(8, 1fr); gap: 0 26px;
+    transform: translate(-50%, -50%) scale(var(--ws, 1)) rotateX(52deg) rotateZ(-20deg); transform-style: preserve-3d; }
+  .col { overflow: hidden; }
+  .lane { animation: lane 80s linear infinite; animation-play-state: paused; }
+  .wall.live .lane { animation-play-state: running; }
+  .col:nth-child(even) .lane { animation-direction: reverse; animation-duration: 96s; }
+  .col:nth-child(3n) .lane { animation-duration: 68s; }
+  @keyframes lane { to { transform: translateY(-50%); } }
+  .lane img { display: block; width: 100%; height: auto; aspect-ratio: 1080 / 1350; margin-bottom: 26px; border-radius: 8px; background: #111; }
+  .col { filter: brightness(.82); transition: filter .3s; }
+  .col:hover { filter: brightness(1.1); }
+  .wall::before, .wall::after { content: ''; position: absolute; left: 0; right: 0; height: 30%; z-index: 1; pointer-events: none; }
+  .wall::before { top: 0; background: linear-gradient(#000, transparent); }
+  .wall::after { bottom: 0; background: linear-gradient(transparent, #000); }
+  .wall .cap { position: absolute; inset: 0; z-index: 2; display: grid; place-content: center; justify-items: center; text-align: center; padding: 0 var(--pad); pointer-events: none;
+    background: radial-gradient(ellipse 46% 40% at 50% 50%, rgba(0,0,0,.9), rgba(0,0,0,.62) 55%, transparent); }
+  .wall .cap .sub { margin-top: 12px; color: rgba(245,245,247,.78); }
+
+  /* ---- year colours: nine bars breathing in a wave ---- */
+  .hue { padding: clamp(80px, 14svh, 170px) var(--pad) clamp(70px, 12svh, 150px); text-align: center; display: grid; justify-items: center; }
+  .wave { display: flex; justify-content: center; align-items: center; gap: clamp(6px, 1.6vw, 22px); height: min(44svh, 400px); width: 100%; margin: clamp(34px, 6svh, 64px) 0 clamp(26px, 4svh, 44px); }
+  .wave button { width: clamp(24px, 6.2vw, 84px); height: 34%; border-radius: 999px; background: var(--c); box-shadow: 0 0 0 1px rgba(255,255,255,.14) inset; animation: wave 3.8s ease-in-out infinite; animation-delay: calc(var(--i) * -.42s); transition: opacity .3s; }
+  @keyframes wave { 50% { height: 100%; } }
+  .wave.held button { animation-play-state: paused; opacity: .28; }
+  .wave.held button[aria-pressed=true] { opacity: 1; height: 100% !important; box-shadow: 0 0 0 1px rgba(255,255,255,.2) inset, 0 0 80px 6px color-mix(in srgb, var(--c) 60%, transparent); }
+  .who { min-height: 9.4em; }
+  .who b { font-weight: 500; font-size: clamp(30px, 3.6vw, 50px); line-height: 1.2; display: block; }
+  .who .lat { font-size: 22px; color: var(--dim); display: block; margin-bottom: 12px; }
+  .who p { color: var(--dim); font-size: 16px; }
+  .who p span { color: var(--fg); }
+  .who em { font-style: normal; font-size: 12.5px; border: 1px solid var(--faint); border-radius: 999px; padding: 1px 10px; margin-right: 10px; vertical-align: 2px; color: var(--fg); }
+
+  /* ---- what it reads: four columns of numbers going by ---- */
+  .read { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); gap: 30px clamp(30px, 7vw, 120px); align-items: center; padding: clamp(60px, 10svh, 120px) var(--pad); max-width: 1500px; margin: 0 auto; }
+  .read p { color: var(--dim); font-size: clamp(16px, 1.3vw, 18.5px); margin-top: 16px; max-width: 30em; text-wrap: pretty; }
+  .read p b { color: var(--fg); font-weight: 500; }
+  .feed { font-variant-numeric: tabular-nums; font-size: clamp(14px, 1.35vw, 19px); }
+  .feed .r { display: grid; grid-template-columns: 1.25fr .8fr 1.2fr 1.1fr; gap: 0 14px; padding: 9px 0; border-bottom: 1px solid var(--line); color: var(--dim); white-space: nowrap; }
+  .feed .r > :last-child { text-align: right; }
+  .feed .r.h { color: var(--fg); border-color: var(--faint); }
+  .feed .win { height: min(46svh, 400px); overflow: hidden; -webkit-mask-image: linear-gradient(#000 55%, transparent); mask-image: linear-gradient(#000 55%, transparent); }
+  .feed .roll { animation: lane 46s linear infinite; }
+
+  /* ---- last screen ---- */
+  .last { text-align: center; padding: clamp(90px, 16svh, 190px) var(--pad) clamp(70px, 11svh, 130px); display: grid; justify-items: center; }
+  .last h2 { font-size: clamp(38px, 6.1vw, 96px); }
+  .cli { margin-top: clamp(60px, 10svh, 110px); width: min(880px, 100%); font-size: 14.5px; color: var(--faint); }
+  pre.cmd { font: 13.5px/1.7 ui-monospace, Menlo, monospace; border: 1px solid var(--line); border-radius: 12px; padding: 14px 18px; white-space: pre-wrap; word-break: break-all; margin: 10px 0; cursor: pointer; color: var(--dim); text-align: left; }
+  pre.cmd:hover { border-color: var(--faint); color: var(--fg); }
+  footer { display: flex; justify-content: space-between; gap: 10px 24px; flex-wrap: wrap; padding: 22px var(--pad) 44px; font-size: 13px; color: var(--faint); border-top: 1px solid var(--line); }
 
   @media (max-width: 820px) {
-    .w { padding: 0 18px; }
-    .date span:nth-child(2) { display: none; }
-    .front { grid-template-columns: 1fr; gap: 26px; padding-top: 24px; }
-    .lede { column-count: 1; font-size: 16.5px; }
-    .fan { min-height: 0; height: 92vw; max-height: 460px; }
-    .grid { gap: 3px; }
-    .cols { grid-template-columns: 1fr; gap: 22px; }
-    .cols > div { padding: 0; border: 0; }
-    .colours { grid-template-columns: repeat(3, 1fr); row-gap: 20px; }
-    .rules { column-count: 1; }
-    .sec h3 { font-size: 25px; }
+    :root { --ch: min(34svh, 300px); }
+    .stage { -webkit-mask-image: none; mask-image: none; }
+    .wall { --ws: .6; height: 100svh; }
+    .wall .cap { background: radial-gradient(ellipse 80% 34% at 50% 50%, rgba(0,0,0,.9), rgba(0,0,0,.62) 55%, transparent); }
+    .read { grid-template-columns: 1fr; }
+    .feed { font-size: 13px; }
+    .feed .r { gap: 0 8px; }
+    .who { min-height: 12em; }
   }
-  @media (max-width: 820px) { .mast h1 small { display: block; margin: 2px 0 6px; font-size: .3em; } }
-  .handheld .desk { display: none; }
-  .handheld .phone { display: block; }
+  @media (prefers-reduced-motion: reduce) { .go { transition: none; } .lane, .feed .roll, .wave button { animation: none; } .wave button { height: 70%; } }
 </style>
 </head>
 <body>
-<div class="w">
-  <div class="top"><span>No. <span class="yr">2026</span></span><a href="https://github.com/73nuts/token-yearbook">GitHub ↗</a></div>
-  <header class="mast"><h1>Token 时报<small>The Token Times</small></h1></header>
-  <div class="date"><span><span class="yr">2026</span> 年度号外</span><span>本报只读用量，不读聊天</span><span>定价：免费</span></div>
+<nav><a class="mark" href="/"><span>Token</span> 时报</a><a href="https://github.com/73nuts/token-yearbook">GitHub</a></nav>
 
-  <div class="front">
-    <div>
-      <div class="kick">本报讯</div>
-      <h2>你和 AI 的一年，<br>今天见报。</h2>
-      <p class="lede">第一次见面是哪天，最晚熬到几点，哪一天聊得最凶，最常找哪个模型。九个版面，印成你的年度号外，结尾送你一种年度颜色——其中三种是稀有色，规则就印在报上。</p>
-
-      <div class="box" id="box">
-        <div class="desk">
-          <div class="row">
-            <button class="go" id="go">领取我的号外</button>
-            <div class="hint">选一下电脑里的日志文件夹，三十秒出报，一版一版翻着看。只在你的浏览器里算，不点分享，什么都不上传。也可以把文件夹直接拖进这个框。</div>
-          </div>
-          <div id="progress" hidden><div class="bar"><i id="barfill"></i></div><div class="status" id="status"></div></div>
-          <div class="links">
-            <button id="howbtn">文件夹在哪？</button>
-            <button id="codex" hidden>再加上 Codex 的记录</button>
-            <button class="demo">先看一份示例</button>
-          </div>
-          <div class="how" id="how">
-            Claude Code 的记录在你的用户文件夹下的 <code>.claude/projects</code>；Codex 的在 <code>.codex/sessions</code>。两个都用的话，选完一个再点「再加上 Codex 的记录」。<br>
-            这两个文件夹名字以点开头，默认是隐藏的。<b>Mac</b>：在选择窗口里按 <kbd>⌘</kbd> <kbd>⇧</kbd> <kbd>.</kbd> 就能看到。<b>Windows</b>：在地址栏输入 <code>%USERPROFILE%\.claude\projects</code>。<br>
-            浏览器会问「要不要把文件上传到这个网站」，那是浏览器的固定说法：文件只在这个标签页里读，不会发到任何地方，关掉页面就没了。只有你自己点「生成我的专属链接」，才会上传日期、钟点、模型、Token 数这些数字和一张小卡。
-          </div>
-        </div>
-        <div class="phone">记录在你的电脑上，手机读不到。<b>在电脑上打开 tokens.fatecandle.com</b> 就能生成。<br><button class="demo">先看一份示例 →</button></div>
-      </div>
-      <input type="file" id="pick" webkitdirectory multiple hidden>
+<section class="hero" id="box">
+  <div class="pitch">
+    <h1>你和 AI 的 <span class="yr">2026</span> 年度报告</h1>
+    <p class="sub">读一下你电脑里 Claude Code 和 Codex 的使用记录，三十秒做成九张能晒的图：第一次见面是哪天，最晚熬到几点，你是什么颜色。</p>
+    <div class="acts">
+      <span class="desk"><button class="go" id="go">生成我的年度报告</button></span>
+      <button class="demo ghost">先看一份示例</button>
     </div>
-    <div class="fan" aria-hidden="true"><img src="/img/press/01.jpg" alt=""><img src="/img/press/05.jpg" alt=""><img src="/img/press/09.jpg" alt=""></div>
+    <p class="fine desk">只在这个浏览器里算，不点分享什么都不上传。<button id="howbtn">文件夹在哪？</button> <button id="codex" hidden>再加上 Codex 的记录</button></p>
+    <p class="fine phone">记录在你的电脑上，手机读不到。在电脑上打开 tokens.fatecandle.com 生成你自己的。</p>
+    <div id="progress" hidden><div class="barline"><i id="barfill"></i></div><div class="status" id="status"></div></div>
+    <div class="how" id="how">
+      点「生成我的年度报告」后会让你选一个文件夹。Claude Code 的记录在你的用户文件夹下的 <code>.claude/projects</code>；Codex 的在 <code>.codex/sessions</code>。两个都用的话，选完一个再点「再加上 Codex 的记录」。也可以把文件夹直接拖到这个页面上。<br>
+      这两个文件夹名字以点开头，默认是隐藏的。<b>Mac</b>：在选择窗口里按 <kbd>⌘</kbd> <kbd>⇧</kbd> <kbd>.</kbd> 就能看到。<b>Windows</b>：在地址栏输入 <code>%USERPROFILE%\.claude\projects</code>。<br>
+      浏览器会问「要不要把文件上传到这个网站」，那是浏览器的固定说法：文件只在这个标签页里读，不会发到任何地方，关掉页面就没了。只有你自己点「生成我的专属链接」，才会上传日期、钟点、模型、Token 数这些数字和一张小卡。
+    </div>
   </div>
+  <div class="stage" id="stage" aria-label="六套样式的样张，点一张从头翻"><div class="ring" id="ring"></div></div>
+  <input type="file" id="pick" webkitdirectory multiple hidden>
+</section>
 
-  <section class="part">
-    <div class="sec"><h3>第二版 · 六种版式</h3><span>样张用的是一位虚构读者的数据</span></div>
-    <div class="tabs" role="tablist" id="tabs"></div>
-    <div class="grid" id="grid"></div>
-  </section>
+<section class="ask" aria-label="三十秒后，你会知道这些">
+  <p class="lead">三十秒后，你会知道</p>
+  <div class="row"><div class="run" data-v="-46"></div></div>
+  <div class="row hollow"><div class="run" data-v="38"></div></div>
+  <div class="row"><div class="run" data-v="-54"></div></div>
+</section>
 
-  <section class="part">
-    <div class="sec"><h3>第三版 · 你是什么颜色？</h3><span>九种年度颜色，三种稀有</span></div>
-    <div class="colours" id="colours"></div>
-    <div class="rules">
-      <p><b>极光紫</b>：连续用满 100 天才会出现。别人在等灵感，你在等明天快点来。</p>
-      <p><b>黑曜石</b>：三成以上的 Token 用在凌晨 0 点到 6 点。夜色就是你的颜色。</p>
-      <p><b>鎏金</b>：一年用满 100 亿 Token。量变，已经在变成质变。</p>
-      <p>其余六种，看你是夜里写还是白天写，是天天都写、一阵猛冲，还是不紧不慢。</p>
-    </div>
-  </section>
+<section class="wall" id="wall">
+  <div class="plane" id="plane"></div>
+  <div class="cap"><h2>同一年，六种印法</h2><p class="sub">九页一套，样式随时换。点任何一页，从头翻一遍示例。</p></div>
+</section>
 
-  <section class="part">
-    <div class="sec"><h3>第四版 · 本报承诺</h3><span>只在你的电脑上</span></div>
-    <div class="cols">
-      <div><b>只看数字</b><p>只读日志里的日期、时刻、模型和 Token 数。聊天内容、代码和文件路径一个字都不留。</p></div>
-      <div><b>不点分享，什么都不上传</b><p>读文件、算数字、排版，全在你这个浏览器标签页里完成，不登录。想发给别人看时点「生成我的专属链接」，才会存下那份只有数字的小文件和一张小卡；生成的那台电脑上随时能删。</p></div>
-      <div><b>拉朋友比一比</b><p>存下一份只有数字的小文件发给朋友，互相导入，多出一个版面：谁更能聊，谁更能熬，谁更坚持。</p></div>
-    </div>
-  </section>
+<section class="hue">
+  <h2>最后一页，是你的颜色</h2>
+  <div class="wave" id="wave" role="group" aria-label="九种年度颜色"></div>
+  <div class="who" id="who" aria-live="polite"></div>
+</section>
 
-  <section class="part">
-    <div class="sec"><h3>第五版 · 给开发者</h3><span>开源，MIT 许可</span></div>
-    <p>喜欢命令行的话，一行就够（需要 Python 3 和 Chrome），出的图和网页上一样，还能出两倍清晰度的大图。</p>
+<section class="read">
+  <div>
+    <h2>它只读这四样</h2>
+    <p><b>日期、钟点、模型、Token 数。</b>聊天内容、代码和文件路径，一个字都不读。</p>
+    <p>全在这个浏览器标签页里算，不用登录。你自己点「生成我的专属链接」，才会上传这几样数字和一张小卡，生成的那台电脑上随时能删。</p>
+  </div>
+  <div class="feed" aria-hidden="true">
+    <div class="r h"><span>日期</span><span>钟点</span><span>模型</span><span>Token 数</span></div>
+    <div class="win"><div class="roll" id="roll"></div></div>
+  </div>
+</section>
+
+<section class="last">
+  <h2>你的 <span class="yr">2026</span>，三十秒就好</h2>
+  <div class="acts">
+    <span class="desk"><button class="go" id="go2">生成我的年度报告</button></span>
+    <button class="demo ghost">先看一份示例</button>
+  </div>
+  <p class="fine">做完还能把数字发给朋友，互相导入，多出一页对比。</p>
+  <div class="cli">喜欢命令行？一行就够，需要 Python 3 和 Chrome，出的图和网页上一样。
     <pre class="cmd" id="cmd" title="点一下复制">git clone https://github.com/73nuts/token-yearbook && cd token-yearbook && python3 yearbook.py</pre>
-    <p style="font-size:14px;color:var(--mute)">源码在 <a href="https://github.com/73nuts/token-yearbook">github.com/73nuts/token-yearbook</a>，统计规则和这个网页用的是同一份代码。</p>
-  </section>
+    开源，MIT 许可：<a href="https://github.com/73nuts/token-yearbook">github.com/73nuts/token-yearbook</a>
+  </div>
+</section>
 
-  <footer><span>Token 时报 · tokens.fatecandle.com</span><span>支持 Claude Code 和 Codex · 金额按 Anthropic 公开价折算</span></footer>
-</div>
-
-<dialog id="zoom"><img alt=""></dialog>
+<footer><span>Token 时报，tokens.fatecandle.com</span><span>支持 Claude Code 和 Codex，金额按 Anthropic 公开价折算</span></footer>
 
 <script src="/app/app.js"></script>
 <script src="/app/reader.js"></script>
@@ -193,41 +224,20 @@
   if (/Android|iPhone|iPad|iPod|HarmonyOS|Mobile/i.test(navigator.userAgent) || (navigator.maxTouchPoints > 1 && /Mac/.test(navigator.platform))) document.documentElement.classList.add('handheld');
   const now = new Date(), YEAR = now.getMonth() === 0 ? now.getFullYear() - 1 : now.getFullYear();
   document.querySelectorAll('.yr').forEach(e => e.textContent = YEAR);
-  const THEMES = [['press', '报纸号外'], ['riso', '双色孔版'], ['zine', '颗粒酸绿'], ['cloth', '布面烫金'], ['folio', '杂志纸'], ['noir', '黑底香槟金']];
-  const tabs = (el, on) => {
-    el.innerHTML = THEMES.map(([t, zh]) => `<button role="tab" data-t="${t}">${t[0].toUpperCase() + t.slice(1)}<small>${zh}</small></button>`).join('');
-    el.onclick = e => { const b = e.target.closest('button'); if (b) on(b.dataset.t); };
-  };
-  const select = (el, t) => el.querySelectorAll('button').forEach(b => b.setAttribute('aria-selected', b.dataset.t === t));
-  const zoom = $('zoom');
-  document.addEventListener('click', e => { if (e.target.matches('.grid img')) { zoom.querySelector('img').src = e.target.src; zoom.showModal(); } });
-  zoom.onclick = () => zoom.close();
-
-  // sample pages
-  const sample = t => {
-    select($('tabs'), t);
-    $('grid').innerHTML = Array.from({length: 9}, (_, i) => `<img loading="lazy" src="/img/${t}/0${i + 1}.jpg" alt="${t} 第 ${i + 1} 版" width="1080" height="1350">`).join('');
-  };
-  tabs($('tabs'), sample);
-  sample('press');
-
-  const COLOURS = [['极光紫', '#8E5CFF', 1], ['黑曜石', '#2E2A3A', 1], ['鎏金', '#E0A526', 1], ['破晓蓝', '#3D5AFE'], ['烟火橙', '#FF6A2B'], ['月光银', '#B9C2CF'], ['常青绿', '#1F9D55'], ['闪电黄', '#FFD12E'], ['晴空蓝', '#7CC4FF']];
-  $('colours').innerHTML = COLOURS.map(([n, h, r]) => `<div><i style="background:${h}"></i>${n}${r ? '<b>稀有</b>' : ''}</div>`).join('');
-
-  const cmd = $('cmd'), cmdText = cmd.textContent;
-  cmd.onclick = () => navigator.clipboard.writeText(cmdText).then(() => { cmd.textContent = '已复制'; setTimeout(() => cmd.textContent = cmdText, 1200); });
-  $('howbtn').onclick = () => $('how').classList.toggle('open');
+  const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const THEMES = ['press', 'noir', 'riso', 'cloth', 'zine', 'folio'];
 
   // the maker: read the logs here, then open the full-screen reader
   let files = [];
   const say = t => { $('progress').hidden = false; $('status').textContent = t; };
   const fill = p => $('barfill').style.width = `${Math.round(p * 100)}%`;
   const size = n => n >= 1e9 ? `${(n / 1e9).toFixed(1)} GB` : `${Math.max(1, Math.round(n / 1e6))} MB`;
-  const open = (summary, mode) => {
+  const open = (summary, mode, theme) => {
     history.pushState({reader: 1}, '', '#report');
-    Reader.open({summary, mode, onClose: () => { if (history.state && history.state.reader) history.back(); }});
+    Reader.open({summary, mode, ...(theme && {theme}), onClose: () => { if (history.state && history.state.reader) history.back(); }});
   };
   addEventListener('popstate', () => { const r = document.querySelector('.rd'); if (r && !r.hidden) r.querySelector('[data-a="close"]').click(); });
+  const demo = async t => open(await (await fetch('/app/demo.json')).json(), 'demo', t);
 
   async function read(more) {
     files = files.concat(more);
@@ -235,6 +245,7 @@
     if (!bytes) { say('这个文件夹里没有日志文件。点「文件夹在哪？」看看该选哪个。'); return; }
     const t0 = performance.now();
     fill(0);
+    scrollTo({top: 0});   // the progress line lives on the first screen
     say(`正在读 ${size(bytes)} 的记录……`);
     const s = await Yearbook.collect(files, YEAR, p => { fill(p); say(`正在读 ${size(bytes)} 的记录…… ${Math.round(p * 100)}%`); });
     const secs = Math.max(1, Math.round((performance.now() - t0) / 1000));
@@ -247,18 +258,152 @@
     if (s.missing_sources.length) notes.push(`没有读到 ${s.missing_sources.map(n => names[n]).join('、')} 的记录。`);
     for (const [n, k] of Object.entries(s.skipped_lines)) notes.push(`${names[n]} 有 ${k} 行读不了，已跳过，没有估算。`);
     $('codex').hidden = !s.missing_sources.includes('codex') || s.missing_sources.includes('claude');
-    say(`读完了：${size(bytes)}，用了 ${secs} 秒。${notes.join('')}${$('codex').hidden ? '' : '用 Codex 的话，点下面「再加上 Codex 的记录」。'}`);
+    say(`读完了：${size(bytes)}，用了 ${secs} 秒。${notes.join('')}${$('codex').hidden ? '' : '用 Codex 的话，点「再加上 Codex 的记录」。'}`);
     open(s, 'own');
   }
-
   $('go').onclick = () => { files = []; $('pick').click(); };
   $('codex').onclick = () => $('pick').click();
   $('pick').onchange = () => { const f = [...$('pick').files]; $('pick').value = ''; if (f.length) read(f); };
+  $('howbtn').onclick = () => $('how').classList.toggle('open');
   const box = $('box');
   box.ondragover = e => { e.preventDefault(); box.classList.add('over'); };
   box.ondragleave = () => box.classList.remove('over');
   box.ondrop = async e => { e.preventDefault(); box.classList.remove('over'); say('正在清点文件……'); read(await Yearbook.filesFromDrop(e.dataTransfer.items)); };
-  document.querySelectorAll('.demo').forEach(b => b.onclick = async () => open(await (await fetch('/app/demo.json')).json(), 'demo'));
+  document.querySelectorAll('.demo').forEach(b => b.onclick = () => demo());
+
+  // First screen: real sample pages on a slowly turning ring. Drag to spin, click a page to read
+  // the sample in that style.
+  {
+    const stage = $('stage'), ring = $('ring'), N = 18, step = 360 / N;
+    ring.innerHTML = Array.from({length: N}, (_, i) => `<div class="card" data-t="${THEMES[i % 6]}"><img src="/img/${THEMES[i % 6]}/t0${[1, 5, 9][(Math.floor(i / 6) + i) % 3]}.jpg" alt="" draggable="false"><i></i></div>`).join('');
+    const cards = [...ring.children];
+    let R = 0, rot = 14, vel = still ? 0 : -90, drag = null, last = performance.now();
+    const measure = () => {
+      const w = cards[0].offsetWidth;
+      R = (w * 1.12 * N) / (2 * Math.PI);
+      cards.forEach((c, i) => c.style.transform = `rotateY(${i * step}deg) translateZ(${R}px)`);
+    };
+    const frame = t => {
+      const dt = Math.min(50, t - last) / 1000; last = t;
+      if (!drag) {
+        rot += vel * dt;
+        const cruise = still ? 0 : -3.2;          // degrees per second once settled
+        vel += (cruise - vel) * Math.min(1, dt * 1.6);
+      }
+      ring.style.transform = `translateZ(${-R}px) rotateX(-3deg) rotateY(${rot}deg)`;
+      cards.forEach((c, i) => {
+        const a = Math.abs(((i * step + rot) % 360 + 540) % 360 - 180);   // 0 = facing the viewer
+        c.style.visibility = a > 96 ? 'hidden' : 'visible';
+        c.lastChild.style.opacity = Math.min(.9, Math.pow(a / 78, 1.7) * .9);
+      });
+      requestAnimationFrame(frame);
+    };
+    stage.onpointerdown = e => { drag = {x: e.clientX, rot, moved: 0, lastX: e.clientX, t: performance.now(), el: e.target.closest('.card')}; stage.setPointerCapture(e.pointerId); };
+    stage.onpointermove = e => {
+      if (!drag) return;
+      const k = 360 / (2 * Math.PI * R) * 1.15, now = performance.now();
+      rot = drag.rot + (e.clientX - drag.x) * k;
+      vel = (e.clientX - drag.lastX) * k / Math.max(.008, (now - drag.t) / 1000);
+      drag.moved = Math.max(drag.moved, Math.abs(e.clientX - drag.x)); drag.lastX = e.clientX; drag.t = now;
+    };
+    stage.onpointerup = stage.onpointercancel = e => {
+      if (!drag) return;
+      const d = drag; drag = null;
+      if (d.moved < 6) { vel = 0; const hit = document.elementFromPoint(e.clientX, e.clientY)?.closest('.card') || d.el; if (hit) demo(hit.dataset.t); }
+    };
+    addEventListener('resize', measure);
+    measure(); requestAnimationFrame(frame);
+  }
+
+  // Three lines of questions that never stop; they run faster while the page is being scrolled.
+  {
+    const ASK = [
+      ['第一次见面是哪天？', '一共聊了多少？', '哪一天聊得最凶？'],
+      ['最晚熬到几点？', '哪个模型陪你最久？', '连着多少天没停？'],
+      ['折成钱是多少？', '有多少是它在重读？', '你是什么颜色？'],
+    ];
+    const runs = [...document.querySelectorAll('.run')].map((el, k) => {
+      const once = ASK[k].map((q, i) => `<span>${q}</span><img src="/img/${THEMES[(k * 3 + i) % 6]}/t0${[1, 2, 5, 6, 7, 4, 8, 3, 9][k * 3 + i]}.jpg" alt="">`).join('');
+      el.innerHTML = once + once + once + once;
+      return {el, v: +el.dataset.v, x: 0, w: 0};
+    });
+    const size = () => runs.forEach(r => r.w = r.el.scrollWidth / 4);
+    let last = performance.now(), y = scrollY, boost = 0, seen = false;
+    new IntersectionObserver(([e]) => seen = e.isIntersecting).observe(document.querySelector('.ask'));
+    const tick = t => {
+      const dt = Math.min(50, t - last) / 1000; last = t;
+      boost += (Math.min(9, Math.abs(scrollY - y) / 9) - boost) * .12; y = scrollY;
+      if (seen && !still) for (const r of runs) {
+        if (!r.w) size();
+        r.x = (r.x + r.v * (1 + boost) * dt) % r.w;
+        r.el.style.transform = `translate3d(${(r.x > 0 ? r.x - r.w : r.x)}px,0,0)`;
+      }
+      requestAnimationFrame(tick);
+    };
+    addEventListener('resize', size);
+    document.fonts.ready.then(size);
+    requestAnimationFrame(tick);
+  }
+
+  // The tilted wall: eight lanes of sample pages, one style per lane, built when it comes near.
+  {
+    const wall = $('wall'), plane = $('plane');
+    let built = false;
+    new IntersectionObserver(([e]) => {
+      if (e.isIntersecting && !built) {
+        built = true;
+        plane.innerHTML = Array.from({length: 8}, (_, c) => {
+          const t = THEMES[c % 6], pages = Array.from({length: 9}, (_, i) => `<img src="/img/${t}/t0${(i + c * 2) % 9 + 1}.jpg" alt="" decoding="async">`).join('');
+          return `<div class="col" data-t="${t}"><div class="lane">${pages}${pages}</div></div>`;
+        }).join('');
+      }
+      wall.classList.toggle('live', e.isIntersecting);
+    }, {rootMargin: '60% 0px'}).observe(wall);
+    // Hit-testing on the tilted plane lands on the lane as often as on the picture, so a click anywhere counts.
+    wall.onclick = e => demo(e.target.closest('.col')?.dataset.t);
+  }
+
+  // The nine year colours, as stats.js names them: [name, latin, hex, how you get it, its line, rare].
+  {
+    const COLOURS = [
+      ['破晓蓝', 'Daybreak Blue', '#3D5AFE', '夜里写，连着很多天', '你见过很多次天亮。别人醒来的时候，你已经把事情做完了。'],
+      ['烟火橙', 'Firework Orange', '#FF6A2B', '夜里写，一阵猛冲', '平时安安静静，一点着就是一整夜。'],
+      ['月光银', 'Moonlight Silver', '#B9C2CF', '夜里写，不紧不慢', '不赶，不慌，夜里慢慢磨一件东西。'],
+      ['极光紫', 'Aurora Violet', '#8E5CFF', '连续用满 100 天', '别人在等灵感，你在等明天快点来。', 1],
+      ['鎏金', 'Molten Gold', '#E0A526', '一年用满 100 亿 Token', '量变，已经在变成质变。', 1],
+      ['黑曜石', 'Obsidian', '#2E2A3A', '三成以上的 Token 用在凌晨 0 点到 6 点', '夜色就是你的颜色。', 1],
+      ['常青绿', 'Evergreen', '#1F9D55', '白天写，连着很多天', '每天都写一点。能一直走下去的人，最后都走得很远。'],
+      ['闪电黄', 'Lightning Yellow', '#FFD12E', '白天写，一阵猛冲', '平时不声不响，认真起来一天顶一个月。'],
+      ['晴空蓝', 'Clear Sky', '#7CC4FF', '白天写，不紧不慢', '在白天，用清醒的脑子，做喜欢的事。'],
+    ];
+    const wave = $('wave');
+    wave.innerHTML = COLOURS.map(([n, , h], i) => `<button data-i="${i}" style="--c:${h};--i:${i}" aria-label="${n}" aria-pressed="false"></button>`).join('');
+    const pick = i => {
+      wave.classList.toggle('held', i >= 0);
+      wave.querySelectorAll('button').forEach((b, k) => b.setAttribute('aria-pressed', k === i));
+      if (i < 0) { $('who').innerHTML = `<b>九种颜色，三种稀有</b><span class="lat">Nine colours, three of them rare</span><p>是哪一种，看你这一年怎么用。点一个看看。</p>`; return; }
+      const [n, latin, , how, line, rare] = COLOURS[i];
+      $('who').innerHTML = `<b>${n}</b><span class="lat">${latin}</span><p>${rare ? '<em>稀有</em>' : ''}<span>${how}</span></p><p>${line}</p>`;
+    };
+    wave.onclick = wave.onpointerover = e => { const b = e.target.closest('button'); if (b) pick(+b.dataset.i); };
+    wave.onpointerleave = e => { if (e.pointerType === 'mouse') pick(-1); };
+    pick(-1);
+  }
+
+  // What the collector reads, shown as made-up rows going by: date, hour, model, tokens.
+  {
+    const MODELS = ['Sonnet 5.5', 'Opus 5.5', 'GPT 5.1', 'Sonnet 5.5', 'Haiku 5.5', 'Sonnet 5.5'];
+    const rows = Array.from({length: 16}, (_, i) => {
+      const m = (i * 7) % 10 + 3, d = (i * 11) % 27 + 1, h = [23, 0, 3, 10, 14, 1, 21, 2][i % 8], n = 180000 + (i * 7919 % 97) * 41337;
+      return `<div class="r"><span>${YEAR}-${String(m).padStart(2, '0')}-${String(d).padStart(2, '0')}</span><span>${String(h).padStart(2, '0')}:00</span><span>${MODELS[i % 6]}</span><span>${n.toLocaleString('en-US')}</span></div>`;
+    }).join('');
+    $('roll').innerHTML = rows + rows;
+  }
+
+  $('go2').onclick = () => $('go').click();
+
+  const cmd = $('cmd'), cmdText = cmd.textContent;
+  cmd.onclick = () => navigator.clipboard.writeText(cmdText).then(() => { cmd.textContent = '已复制'; setTimeout(() => cmd.textContent = cmdText, 1200); });
 })();
 </script>
 </body>

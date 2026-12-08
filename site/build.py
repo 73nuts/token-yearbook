@@ -23,6 +23,13 @@ for theme in render.THEMES:
         if f.name != 'long.jpg':
             shutil.copy(f, img / theme / f.name)
 
+# Half-size copies (t01.jpg ...) for the landing page, which shows dozens of pages moving at once.
+from PIL import Image  # noqa: E402
+for f in sorted(img.glob('*/0?.jpg')):
+    small = Image.open(f)
+    small.thumbnail((540, 675))
+    small.save(f.with_name('t' + f.name), quality=82)
+
 # The page the website fills in the visitor's browser: the same template as the command line,
 # with fonts served from this site and the stats code inlined.
 fonts_dir = SITE / 'public' / 'fonts'
