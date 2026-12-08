@@ -2,3 +2,5 @@ out/
 __pycache__/
 *.pyc
 .claude/activeContext.md
+site/build/
+site/public/img/

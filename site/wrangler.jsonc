@@ -1,0 +1,6 @@
+{
+  "name": "token-yearbook",
+  "compatibility_date": "2026-12-01",
+  "assets": { "directory": "./public" },
+  "routes": [{ "pattern": "tokens.fatecandle.com", "custom_domain": true }]
+}

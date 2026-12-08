@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Token 年鉴 · 你和 AI 的这一年</title>
+<meta name="description" content="一条命令，把你这一年用 Claude Code 和 Codex 的 Token，印成一套能发朋友圈的九宫格。只在你自己的电脑上跑。">
+<meta property="og:title" content="Token 年鉴 · 你是什么颜色？">
+<meta property="og:description" content="一条命令，把你和 AI 的这一年印成九页。">
+<meta property="og:image" content="https://tokens.fatecandle.com/img/press/card.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><circle cx='16' cy='16' r='12' fill='%23c9a227'/></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Noto+Serif+SC:wght@400;600;900&display=swap" rel="stylesheet">
+<style>
+  :root { --ink: #141210; --paper: #f3efe6; --mute: #77706a; --rule: #141210; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { background: var(--paper); color: var(--ink); }
+  body { font-family: 'Instrument Serif', 'Noto Serif SC', 'Songti SC', 'STSong', serif; font-size: 18px; line-height: 1.7; -webkit-font-smoothing: antialiased; }
+  .wrap { max-width: 1120px; margin: 0 auto; padding: 0 28px; }
+  .run { display: flex; justify-content: space-between; font-size: 13px; letter-spacing: .18em; text-transform: uppercase; border-bottom: 1px solid var(--rule); padding: 18px 0 10px; }
+  .run a { color: inherit; text-decoration: none; }
+  .hero { padding: 72px 0 56px; border-bottom: 1px solid var(--rule); display: grid; grid-template-columns: 1.25fr 1fr; gap: 56px; align-items: center; }
+  .hero > * { min-width: 0; }
+  .kicker { font-family: 'Noto Serif SC', serif; font-size: 15px; letter-spacing: .3em; color: var(--mute); }
+  h1 { font-family: 'Noto Serif SC', serif; font-weight: 900; font-size: clamp(56px, 9vw, 120px); line-height: 1.02; letter-spacing: -.01em; margin: 14px 0 22px; }
+  h1 i { font-family: 'Instrument Serif', serif; font-weight: 400; display: block; font-size: .5em; letter-spacing: 0; margin-top: 10px; }
+  .lede { font-family: 'Noto Serif SC', serif; font-size: 21px; line-height: 1.75; max-width: 30em; }
+  .hero img { width: 100%; max-width: 460px; justify-self: end; display: block; box-shadow: 0 30px 60px -30px rgba(20, 18, 16, .45); transform: rotate(1.6deg); }
+  .cmd { margin-top: 36px; }
+  .cmd p { font-family: 'Noto Serif SC', serif; font-size: 15px; color: var(--mute); margin-bottom: 10px; }
+  .cmd button { all: unset; cursor: pointer; display: flex; gap: 14px; align-items: center; width: 100%; background: var(--ink); color: var(--paper); font: 15px/1.5 ui-monospace, 'SF Mono', Menlo, monospace; padding: 16px 20px; overflow-x: auto; white-space: nowrap; box-sizing: border-box; }
+  .cmd button span:first-child { overflow-x: auto; }
+  .cmd button span:last-child { margin-left: auto; font-family: 'Noto Serif SC', serif; font-size: 13px; opacity: .7; }
+  section { padding: 64px 0; border-bottom: 1px solid var(--rule); }
+  h2 { font-family: 'Noto Serif SC', serif; font-weight: 600; font-size: 34px; line-height: 1.3; margin-bottom: 8px; }
+  h2 + p { color: var(--mute); font-family: 'Noto Serif SC', serif; font-size: 16px; }
+  .tabs { display: flex; flex-wrap: wrap; gap: 8px 28px; margin: 30px 0 26px; }
+  .tabs button { all: unset; cursor: pointer; font-size: 26px; font-style: italic; color: var(--mute); border-bottom: 1px solid transparent; }
+  .tabs button[aria-selected=true] { color: var(--ink); border-color: var(--ink); }
+  .tabs small { font-family: 'Noto Serif SC', serif; font-style: normal; font-size: 13px; margin-left: 6px; }
+  .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
+  .grid img { width: 100%; aspect-ratio: 1080 / 1350; display: block; background: #e5e0d4; cursor: zoom-in; }
+  .three { display: grid; grid-template-columns: repeat(3, 1fr); gap: 40px; margin-top: 32px; }
+  .three b { display: block; font-family: 'Noto Serif SC', serif; font-weight: 600; font-size: 20px; margin-bottom: 6px; }
+  .three p { font-family: 'Noto Serif SC', serif; font-size: 16px; color: #3d3833; }
+  .colours { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 26px 20px; margin-top: 32px; font-family: 'Noto Serif SC', serif; }
+  .colours div { font-size: 17px; }
+  .colours i { display: block; width: 46px; height: 46px; border-radius: 50%; margin-bottom: 10px; }
+  .colours small { display: block; font-size: 13px; color: var(--mute); line-height: 1.5; }
+  footer { padding: 30px 0 60px; font-size: 14px; color: var(--mute); font-family: 'Noto Serif SC', serif; display: flex; justify-content: space-between; gap: 20px; flex-wrap: wrap; }
+  footer a { color: var(--ink); }
+  dialog { border: 0; background: transparent; max-width: 96vw; max-height: 96vh; margin: auto; }
+  dialog::backdrop { background: rgba(20, 18, 16, .85); }
+  dialog img { max-width: 96vw; max-height: 92vh; display: block; }
+  @media (max-width: 760px) {
+    body { font-size: 16px; }
+    .hero { grid-template-columns: 1fr; padding-top: 44px; gap: 40px; }
+    .hero img { transform: none; max-width: 420px; }
+    .lede { font-size: 18px; }
+    .three { grid-template-columns: 1fr; gap: 22px; }
+    .grid { gap: 3px; }
+    h2 { font-size: 27px; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="run"><span>Token Annual · 2026</span><a href="https://github.com/73nuts/token-yearbook">GitHub</a></header>
+
+  <div class="hero">
+    <div>
+      <div class="kicker">TOKEN 年鉴</div>
+      <h1>你和 AI 的<br>这一年<i>Your year in tokens</i></h1>
+      <p class="lede">哪天第一次见面，最晚熬到几点，哪一天聊得最凶，最常找哪个模型。一条命令，印成九页，结尾送你一种年度颜色。</p>
+      <div class="cmd">
+        <p>Mac 或 Linux，打开终端，粘贴这一行：</p>
+        <button id="copy" title="点一下复制"><span>git clone https://github.com/73nuts/token-yearbook &amp;&amp; cd token-yearbook &amp;&amp; python3 yearbook.py</span><span>复制</span></button>
+      </div>
+    </div>
+    <img src="img/press/01.jpg" alt="Token 时报封面样张" width="1080" height="1350">
+  </div>
+
+  <section>
+    <h2>六套样式，挑一套发朋友圈</h2>
+    <p>九张正好拼成九宫格。样张用的是一位虚构用户的数据。</p>
+    <div class="tabs" role="tablist" id="tabs"></div>
+    <div class="grid" id="grid"></div>
+  </section>
+
+  <section>
+    <h2>你是什么颜色？</h2>
+    <p>九种颜色，其中三种稀有，规则就印在图上。</p>
+    <div class="colours">
+      <div><i style="background:#8E5CFF"></i>极光紫<small>稀有：连续用满 100 天</small></div>
+      <div><i style="background:#2E2A3A"></i>黑曜石<small>稀有：三成以上的 Token 用在凌晨 0 点到 6 点</small></div>
+      <div><i style="background:#E0A526"></i>鎏金<small>稀有：一年用满 100 亿 Token</small></div>
+      <div><i style="background:#e5e0d4;border:1px solid #c9c1b2"></i>另外六种<small>看你是夜里写还是白天写，细水长流还是一阵猛冲</small></div>
+    </div>
+  </section>
+
+  <section>
+    <h2>只在你自己的电脑上跑</h2>
+    <div class="three">
+      <div><b>只看数字</b><p>只读日志里的日期、时刻、模型和 Token 数。聊天内容、代码和文件路径一个字都不碰。</p></div>
+      <div><b>不联网，不登录</b><p>统计不上传任何东西，跑完就结束，不在后台留东西。图在你自己电脑上画好。</p></div>
+      <div><b>拉朋友比一比</b><p>互相发一个只有数字的小文件，多出一页双人对比：谁更能熬，谁更坚持。</p></div>
+    </div>
+  </section>
+
+  <footer><span>支持 Claude Code 和 Codex。需要 Python 3 和 Google Chrome。</span><span>开源，MIT 许可 · <a href="https://github.com/73nuts/token-yearbook">github.com/73nuts/token-yearbook</a></span></footer>
+</div>
+
+<dialog id="zoom"><img alt=""></dialog>
+
+<script>
+  const THEMES = [['press', '报纸号外'], ['riso', '双色孔版'], ['zine', '颗粒酸绿'], ['cloth', '布面烫金'], ['folio', '杂志纸'], ['noir', '黑底香槟金']];
+  const tabs = document.getElementById('tabs'), grid = document.getElementById('grid'), zoom = document.getElementById('zoom');
+  function show(theme) {
+    tabs.querySelectorAll('button').forEach(b => b.setAttribute('aria-selected', b.dataset.t === theme));
+    grid.innerHTML = Array.from({length: 9}, (_, i) =>
+      `<img loading="lazy" src="img/${theme}/0${i + 1}.jpg" alt="${theme} 第 ${i + 1} 页" width="1080" height="1350">`).join('');
+  }
+  tabs.innerHTML = THEMES.map(([t, zh]) => `<button role="tab" data-t="${t}">${t[0].toUpperCase() + t.slice(1)}<small>${zh}</small></button>`).join('');
+  tabs.onclick = e => { const b = e.target.closest('button'); if (b) show(b.dataset.t); };
+  grid.onclick = e => { if (e.target.tagName === 'IMG') { zoom.querySelector('img').src = e.target.src; zoom.showModal(); } };
+  zoom.onclick = () => zoom.close();
+  show('press');
+  const copy = document.getElementById('copy');
+  copy.onclick = () => navigator.clipboard.writeText(copy.firstElementChild.textContent).then(() => {
+    copy.lastElementChild.textContent = '已复制'; setTimeout(() => copy.lastElementChild.textContent = '复制', 1600);
+  });
+</script>
+</body>
+</html>

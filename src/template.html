@@ -253,7 +253,7 @@ const out = yi(D.parts.output_tokens);
 const [pv, pu] = yi(D.peak.tokens);
 const lead = D.models.slice(0, 5), leadShare = lead[0].share;
 const C = D.colour;
-const REPO = 'github.com/73nuts/token-yearbook';
+const REPO = 'tokens.fatecandle.com';
 const nm = t => { const h = +t.slice(0, 2); return (h < 6 ? h + 24 : h) * 60 + +t.slice(3); };
 const clock = t => `${+t.slice(0, 2)}:${t.slice(3)}`;
 const late = D.latest && +D.latest.time.slice(0, 2) < 6;
