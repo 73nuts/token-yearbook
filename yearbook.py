@@ -22,7 +22,7 @@ ROOT = Path(__file__).parent
 
 
 def main():
-    ap = argparse.ArgumentParser(description='Token 年鉴')
+    ap = argparse.ArgumentParser(description='Token 时报')
     ap.add_argument('--year', type=int, default=date.today().year)
     ap.add_argument('--from', dest='src', help='用之前导出的汇总 JSON 出图')
     ap.add_argument('--vs', help='朋友的 summary JSON，加一页两人对比')

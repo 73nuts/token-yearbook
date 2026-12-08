@@ -1,8 +1,8 @@
-# Token 年鉴
+# Token 时报
 
 你和 AI 的一年，画成一套能发朋友圈的图：9 张单页正好拼成九宫格，也能合成一张长图。结尾送你一种年度颜色，其中三种是稀有色。
 
-**最快的用法**：用电脑打开 https://tokens.fatecandle.com ，点「领取我的号外」，选 `.claude/projects`（用 Codex 的再加 `.codex/sessions`），三十秒出图，一页一屏往下翻。日志只在你的浏览器里读，不点分享，什么都不上传；点「生成我的专属链接」才把数字和一张小卡存到网站上，换来一个 `tokens.fatecandle.com/r/` 开头的链接，在生成它的电脑上随时可以删掉。
+**最快的用法**：用电脑打开 https://tokens.fatecandle.com ，点「生成我的年度报告」，选 `.claude/projects`（用 Codex 的再加 `.codex/sessions`），三十秒出图，一页一屏往下翻。日志只在你的浏览器里读，不点分享，什么都不上传；点「生成我的专属链接」才把数字和一张小卡存到网站上，换来一个 `tokens.fatecandle.com/r/` 开头的链接，在生成它的电脑上随时可以删掉。
 
 喜欢命令行的话：
 

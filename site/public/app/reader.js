@@ -172,7 +172,7 @@ const Reader = (() => {
     <h2>${m === 'shared' ? `这是 TA 的 ${state.summary.year}。<br>你的呢？` : m === 'demo' ? '这份是示例。<br>你的是什么颜色？' : '出片了。<br>晒不晒，你定。'}</h2>
     <p>${m === 'own' ? '九张图排好了，存下来发朋友圈正好一个九宫格。也可以生成一个专属链接，朋友点开就是这份全屏的。' : m === 'demo' ? '选一下你电脑里的日志文件夹，三十秒出你自己的。只在你的浏览器里算，什么都不上传。' : '用电脑打开 tokens.fatecandle.com，选一下日志文件夹，三十秒出你自己的。'}</p>
     <div class="rd-acts">
-      ${m === 'own' ? `<button class="main" data-x="share">生成我的专属链接</button>` : ''}
+      ${m === 'own' ? `<button class="main" data-x="share">${state.link ? '链接已生成' : '生成我的专属链接'}</button>` : ''}
       ${m === 'shared' || m === 'demo' ? `<a class="main" href="/${m === 'demo' ? '#make' : ''}" data-x="mine">${m === 'demo' ? '生成我自己的' : '我也要一份'}</a>` : ''}
       <i></i><button data-x="zip">下载全部图片</button><button data-x="long">只要长图</button><button data-x="card">方形小卡</button>
     </div>
