@@ -183,6 +183,11 @@ body{background:var(--bg);color:var(--fg);font-family:var(--latin),'Noto Serif S
 [data-theme=press] .tags span{border-radius:0;border-width:2px}
 [data-theme=press] .swatch{border-radius:0;background:var(--c);box-shadow:inset 0 0 0 2px var(--fg)}
 [data-theme=press] .deco{position:absolute;z-index:1;pointer-events:none}
+[data-theme=press] .briefs{left:80px;right:80px;bottom:150px;display:grid;grid-template-columns:repeat(3,1fr);border-top:6px double var(--fg);padding-top:24px}
+[data-theme=press] .briefs div{font:400 25px/1.6 'Noto Serif SC',serif;padding:0 24px;border-left:1px solid var(--fg)}
+[data-theme=press] .briefs div:first-child{padding-left:0;border-left:0}
+[data-theme=press] .briefs div:last-child{padding-right:0}
+[data-theme=press] .briefs b{display:block;font:900 32px/1.3 'Noto Serif SC',serif;margin-bottom:10px}
 
 /* ---------- Riso: two-colour risograph. Cream stock, fluorescent pink and blue, slightly off register ---------- */
 [data-theme=riso]{--bg:#F3EEE2;--fg:#1D2C6B;--muted:rgba(29,44,107,.7);--rule:#1D2C6B;--accent:#FF5FA8;--blue:#2F5BD3;
@@ -356,7 +361,17 @@ function halftone(w, h, seed) {
   }
   return `<svg width="${w}" height="${h}" viewBox="0 0 ${w} ${h}">${dots}</svg>`;
 }
+const briefs = () => {
+  // the lower half of the front page: three short news items, all from the data
+  const items = [
+    [`本报讯`, `${md(D.peak.date)}，一位用户与 AI 交谈 ${yi(D.peak.tokens).join(' ')} Token，为全年之最，是其平日的 ${C.burst.toFixed(1)} 倍。当事人未透露当天发生了什么。`],
+    D.latest ? [`夜间新闻`, `${md(D.latest.date)}凌晨 ${clock(D.latest.time)}，该用户仍未入睡。${D.night != null ? `统计显示，其全年 ${Math.round(D.night * 100)}% 的 Token 用于凌晨。` : ''}`] : null,
+    [`年度颜色`, `经本报测算，该用户的 ${D.year} 年度颜色为「${C.name}」${C.rule ? '，属稀有色' : ''}。你是什么颜色？${REPO}`],
+  ].filter(Boolean);
+  return `<div class="deco briefs">${items.map(([k, v]) => `<div><b>${k}</b>${v}</div>`).join('')}</div>`;
+};
 const ornament = (q, i) => {
+  if (THEME === 'press') return q.cls === 'cover' ? briefs() : '';
   if (THEME === 'riso') {
     if (q.cls === 'cover') return `<div class="deco" style="left:96px;bottom:140px">${halftone(888, 380, i)}</div>`;
     return '';
