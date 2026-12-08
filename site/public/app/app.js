@@ -52,7 +52,7 @@ const Yearbook = (() => {
   // -> {pages: [dataURL x 8-10], card: dataURL}
   async function draw(summary, theme, friend = null) {
     const html = (await page()).replace('/*SUMMARY*/null', json(summary)).replace('/*YEAR*/0', String(summary.year))
-      .replace('/*FRIEND*/null', json(friend)).replace("/*THEME*/'noir'", json(theme));
+      .replace('/*FRIEND*/null', json(friend)).replace("/*THEME*/'aura'", json(theme));
     const pages = await shoot(html, 1350);
     const [card] = await shoot(html.replace('/*CARD*/false', 'true'), 1080);
     return {pages, card};

@@ -140,7 +140,7 @@ const Reader = (() => {
 
   const html = (theme, card) => Yearbook.page().then(t => t.replace('/*SUMMARY*/null', Yearbook.json(state.summary))
     .replace('/*YEAR*/0', String(state.summary.year)).replace('/*FRIEND*/null', Yearbook.json(state.friend))
-    .replace("/*THEME*/'noir'", JSON.stringify(theme)).replace('/*CARD*/false', String(!!card)));
+    .replace("/*THEME*/'aura'", JSON.stringify(theme)).replace('/*CARD*/false', String(!!card)));
 
   async function setTheme(theme) {
     state.theme = theme;

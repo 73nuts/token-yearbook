@@ -1,7 +1,8 @@
 """Draw the yearbook: summary -> HTML per theme -> PNG via headless Chrome -> share JPGs.
 
-Share files land in out/share/<theme>/: long.jpg (1080 wide, for chats that take one tall image)
-and 01.jpg ... 09.jpg (one 1080x1350 page each, a WeChat nine-grid). They need Pillow.
+Share files land in out/share/<theme>/: 01.jpg ... 09.jpg (one 1080x1350 page each, a WeChat
+nine-grid), long.jpg (the same pages as one tall image, plus the comparison page when there is
+one), card.jpg (1080x1080) and, with a friend's summary, vs.jpg. They need Pillow.
 Run it through yearbook.py.
 """
 import json
@@ -66,7 +67,7 @@ def render(summary, year, themes, out, scale=2, friend=None):
     for k, v in fill.items():
         template = template.replace(k, v)
     for theme in themes:
-        filled = template.replace("/*THEME*/'noir'", json.dumps(theme))
+        filled = template.replace("/*THEME*/'aura'", json.dumps(theme))
         html, card_html = out / f'yearbook-{year}-{theme}.html', out / f'card-{year}-{theme}.html'
         html.write_text(filled, encoding='utf-8')
         card_html.write_text(filled.replace('/*CARD*/false', 'true'), encoding='utf-8')
