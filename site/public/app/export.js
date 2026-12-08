@@ -23,12 +23,24 @@ async function fonts() {
 // Newer Safari lists corner-*-shape among the computed properties, and copying those onto an
 // element wipes its border-radius (circles come out square). Nothing here uses them: leave them out.
 const props = [...getComputedStyle(document.documentElement)].filter(n => !/^corner-/.test(n));
+// The library only makes the SVG; the picture is drawn here. Its own last step waits on
+// decode() and an animation frame, which Safari holds back for ten seconds a page in a frame
+// nobody can see. The picture is ready as soon as it has loaded, so decode() gets 400 ms at most.
+async function jpeg(el) {
+  const w = 1080, h = el.offsetHeight;
+  const svg = await htmlToImage.toSvg(el, {fontEmbedCSS: fontCSS, includeStyleProperties: props, width: w, height: h});
+  const im = new Image();
+  await new Promise((ok, no) => { im.onload = ok; im.onerror = no; im.src = svg; });
+  await Promise.race([im.decode().catch(() => {}), new Promise(ok => setTimeout(ok, 400))]);
+  const c = document.createElement('canvas');
+  c.width = w; c.height = h;
+  c.getContext('2d').drawImage(im, 0, 0, w, h);
+  return c.toDataURL('image/jpeg', .92);
+}
 window.exportPages = async () => {
   await document.fonts.ready;
   fontCSS ??= await fonts();
   const out = [];
-  for (const el of document.querySelectorAll('section.p')) {
-    out.push(await htmlToImage.toJpeg(el, {pixelRatio: 1, quality: .92, fontEmbedCSS: fontCSS, includeStyleProperties: props, width: 1080, height: el.offsetHeight}));
-  }
+  for (const el of document.querySelectorAll('section.p')) out.push(await jpeg(el));
   return out;
 };
