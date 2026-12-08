@@ -11,14 +11,14 @@ import vm from 'node:vm';
 const year = +(process.argv[2] || new Date().getFullYear());
 const here = new URL('.', import.meta.url).pathname;
 const walk = d => readdirSync(d, {withFileTypes: true}).flatMap(e =>
-  e.isDirectory() ? walk(join(d, e.name)) : e.name.endsWith('.jsonl') ? [join(d, e.name)] : []);
+  e.isDirectory() ? walk(join(d, e.name)) : /\.jsonl?$/.test(e.name) ? [join(d, e.name)] : []);
 const files = [];
-for (const root of [join(homedir(), '.claude', 'projects'), join(homedir(), '.codex', 'sessions'), join(homedir(), '.kimi-code', 'sessions'),
+for (const root of [join(homedir(), '.claude', 'projects'), join(homedir(), '.codex', 'sessions'), join(homedir(), '.kimi-code', 'sessions'), join(homedir(), '.gemini', 'tmp'),
   join(homedir(), 'Library', 'Application Support', 'Claude', 'local-agent-mode-sessions')]) {
   try { statSync(root); } catch { continue; }
   for (const f of walk(root)) {
     const blob = await openAsBlob(f), st = statSync(f);
-    files.push({name: f.split('/').pop(), size: st.size, lastModified: st.mtimeMs,
+    files.push({name: f.split('/').pop(), size: st.size, lastModified: st.mtimeMs, text: () => blob.text(),
       webkitRelativePath: relative(join(root, '..'), f), stream: () => blob.stream()});
   }
 }

@@ -1,0 +1,2 @@
+{"sessionId":"s-sub","projectHash":"made-up","startTime":"2026-04-03T09:11:00.000Z","kind":"subagent"}
+{"id":"g4","timestamp":"2026-04-03T09:11:30.000Z","type":"gemini","content":"","model":"gemini-2.5-flash","tokens":{"input":2000,"output":100,"cached":1500,"thoughts":0,"tool":0,"total":2100}}

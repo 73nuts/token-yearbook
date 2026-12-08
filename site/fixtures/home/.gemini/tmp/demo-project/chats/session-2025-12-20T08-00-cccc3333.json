@@ -1,0 +1,12 @@
+{
+  "sessionId": "s-old",
+  "projectHash": "made-up",
+  "startTime": "2026-01-02T08:00:00.000Z",
+  "messages": [
+    {"id": "o1", "timestamp": "2026-01-02T08:00:10.000Z", "type": "user", "content": "made-up"},
+    {"id": "o2", "timestamp": "2026-01-02T08:00:20.000Z", "type": "gemini", "content": "", "model": "gemini-2.5-pro",
+     "tokens": {"input": 5000, "output": 300, "cached": 1000, "thoughts": 200, "tool": 0, "total": 5500}},
+    {"id": "o3", "timestamp": "2025-12-31T23:30:00.000Z", "type": "gemini", "content": "", "model": "gemini-2.5-pro",
+     "tokens": {"input": 10, "output": 1, "cached": 0, "thoughts": 0, "tool": 0, "total": 11}}
+  ]
+}

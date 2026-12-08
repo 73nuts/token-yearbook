@@ -241,7 +241,7 @@
 
   async function read(more) {
     files = files.concat(more);
-    const bytes = files.reduce((a, f) => a + (f.name.endsWith('.jsonl') ? f.size : 0), 0);
+    const bytes = files.reduce((a, f) => a + (/\.jsonl?$/.test(f.name) ? f.size : 0), 0);
     if (!bytes) { say('这个文件夹里没有日志文件。点「文件夹在哪？」看看该选哪个。'); return; }
     const t0 = performance.now();
     fill(0);
@@ -254,7 +254,7 @@
       say(`没在这些文件里找到 ${YEAR} 年的记录。请确认选的是 .claude/projects（或 .codex/sessions）这个文件夹。`);
       return;
     }
-    const names = {claude: 'Claude Code', cowork: 'Claude Cowork', codex: 'Codex', kimi: 'Kimi Code'};
+    const names = {claude: 'Claude Code', cowork: 'Claude Cowork', codex: 'Codex', gemini: 'Gemini CLI', kimi: 'Kimi Code'};
     const notes = [`读到了 ${Object.keys(names).filter(n => !s.missing_sources.includes(n)).map(n => names[n]).join('、')} 的记录。`];
     for (const [n, k] of Object.entries(s.skipped_lines)) notes.push(`${names[n]} 有 ${k} 行读不了，已跳过，没有估算。`);
     $('codex').hidden = !s.missing_sources.includes('codex') || s.missing_sources.includes('claude');

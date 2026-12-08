@@ -14,6 +14,11 @@ Sources:
                read with the Claude Code rules. The audit.jsonl beside it is not read.
   Codex        ~/.codex/sessions/**/*.jsonl (and $CODEX_HOME/sessions)
                token_count events carry a running total per session; usage is the increase.
+  Gemini CLI   ~/.gemini/tmp/*/chats/**/session-*.jsonl (and $GEMINI_CLI_HOME/.gemini, ~/.cache/.gemini;
+               older versions wrote one session-*.json with a messages list). One line per message;
+               a reply is written again whenever it changes, so each message id counts once, the copy
+               with the most tokens. input includes cached and leaves out thoughts and tool prompt:
+               new input = input - cached + tool, output = output + thoughts.
   Kimi Code    ~/.kimi-code/sessions/*/session_*/agents/*/wire.jsonl (and $KIMI_CODE_DIR, $KIMI_CODE_HOME)
                usage.record lines with usageScope "turn"; an exact repeat in the same file
                (same time, model and counts) is written twice by the tool and counted once.
@@ -40,11 +45,11 @@ def model_id(raw):
     return raw.split('[')[0].rsplit('/', 1)[-1] if isinstance(raw, str) else raw
 
 
-def files(roots, keep=lambda f: True):
+def files(roots, keep=lambda f: True, pattern='*.jsonl'):
     seen = set()
     for root in roots:
         if root.is_dir():
-            for f in root.rglob('*.jsonl'):
+            for f in root.rglob(pattern):
                 key = f.resolve()
                 if key not in seen and keep(f):
                     seen.add(key)
@@ -139,6 +144,45 @@ def codex(year):
     return events, bad, found
 
 
+def gemini(year):
+    homes = [Path(os.environ['GEMINI_CLI_HOME'])] if os.environ.get('GEMINI_CLI_HOME') else []
+    roots = [h / '.gemini' / 'tmp' for h in homes + [HOME, HOME / '.cache']]
+    msgs, bad, found = {}, 0, False
+    for f in files(roots, lambda f: f.suffix in ('.json', '.jsonl') and 'chats' in f.parts, 'session-*'):
+        found = True
+        try:
+            text = f.read_text(encoding='utf-8', errors='replace')
+        except OSError:
+            bad += 1
+            continue
+        if f.suffix == '.json':
+            try:
+                records = json.loads(text)['messages']
+                if not isinstance(records, list):
+                    raise TypeError('messages')
+            except (ValueError, KeyError, TypeError):
+                bad += 1
+                continue
+        else:
+            records = [line for line in text.split('\n') if '"tokens"' in line]
+        for o in records:
+            try:
+                if isinstance(o, str):
+                    o = json.loads(o)
+                k = o.get('tokens')
+                if o.get('type') != 'gemini' or not k:
+                    continue
+                cached = int(k.get('cached') or 0)
+                n = (int(k.get('input') or 0) - cached + int(k.get('tool') or 0),
+                     int(k.get('output') or 0) + int(k.get('thoughts') or 0), cached, 0)
+                t, have = local(o['timestamp']), msgs.get(o['id'])
+                if t.year == year and (have is None or (sum(n), have[0]) > (sum(have[2]), t)):
+                    msgs[o['id']] = (t, model_id(o.get('model')) or 'gemini', n)
+            except (ValueError, KeyError, TypeError, AttributeError):
+                bad += 1
+    return [(t, model, *n, sum(n)) for t, model, n in msgs.values()], bad, found
+
+
 def kimi(year):
     roots = [Path(p) for v in ('KIMI_CODE_DIR', 'KIMI_CODE_HOME') for p in os.environ.get(v, '').split(os.pathsep) if p]
     roots = [r if r.name == 'sessions' else r / 'sessions' for r in roots + [HOME / '.kimi-code']]
@@ -173,8 +217,8 @@ def kimi(year):
     return events, bad, found
 
 
-SOURCES = {'claude': claude, 'cowork': cowork, 'codex': codex, 'kimi': kimi}
-NAMES = {'claude': 'Claude Code', 'cowork': 'Claude Cowork', 'codex': 'Codex', 'kimi': 'Kimi Code'}
+SOURCES = {'claude': claude, 'cowork': cowork, 'codex': codex, 'gemini': gemini, 'kimi': kimi}
+NAMES = {'claude': 'Claude Code', 'cowork': 'Claude Cowork', 'codex': 'Codex', 'gemini': 'Gemini CLI', 'kimi': 'Kimi Code'}
 
 
 def summary(year):

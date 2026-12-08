@@ -1,0 +1,9 @@
+{"sessionId":"s-demo","projectHash":"made-up","startTime":"2026-04-03T09:10:00.000Z","lastUpdated":"2026-04-03T09:12:00.000Z","kind":"main"}
+{"id":"u1","timestamp":"2026-04-03T09:10:05.000Z","type":"user","content":[{"text":"made-up prompt, never read"}]}
+{"id":"g1","timestamp":"2026-04-03T09:10:09.000Z","type":"gemini","content":"","model":"gemini-3-pro-preview","tokens":null}
+{"id":"g1","timestamp":"2026-04-03T09:10:09.000Z","type":"gemini","content":"","model":"gemini-3-pro-preview","tokens":{"input":12000,"output":400,"cached":9000,"thoughts":600,"tool":50,"total":13050}}
+{"id":"g1","timestamp":"2026-04-03T09:10:09.000Z","type":"gemini","content":"","model":"gemini-3-pro-preview","tokens":{"input":12000,"output":400,"cached":9000,"thoughts":600,"tool":50,"total":13050},"toolCalls":[]}
+{"$set":{"lastUpdated":"2026-04-03T09:12:00.000Z"}}
+{"id":"g2","timestamp":"2026-04-03T22:40:00.000Z","type":"gemini","content":"","model":"gemini-2.5-flash","tokens":{"input":3000,"output":"many","cached":0}}
+{"id":"g3","timestamp":"2026-04-03T22:45:00.000Z","type":"gemini","content":"","tokens":{"input":800,"output":120,"cached":0,"thoughts":0,"tool":0,"total":920}}
+{broken "tokens"

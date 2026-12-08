@@ -14,7 +14,7 @@ git clone https://github.com/73nuts/token-yearbook && cd token-yearbook && pytho
 
 ## 读了什么
 
-只读 Claude Code（`~/.claude/projects`）、Claude Cowork（`~/Library/Application Support/Claude/local-agent-mode-sessions`）、Codex（`~/.codex/sessions`）和 Kimi Code（`~/.kimi-code/sessions`）日志里的日期、时刻、模型和 Token 数。不读、不存、不显示聊天内容和文件路径，不联网，不装后台。某个工具没装就跳过；读不了的行跳过并告诉你跳了几行，不估算。
+只读 Claude Code（`~/.claude/projects`）、Claude Cowork（`~/Library/Application Support/Claude/local-agent-mode-sessions`）、Codex（`~/.codex/sessions`）、Gemini CLI（`~/.gemini/tmp`）和 Kimi Code（`~/.kimi-code/sessions`）日志里的日期、时刻、模型和 Token 数。不读、不存、不显示聊天内容和文件路径，不联网，不装后台。某个工具没装就跳过；读不了的行跳过并告诉你跳了几行，不估算。
 
 ## 和朋友比
 

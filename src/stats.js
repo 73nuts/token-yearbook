@@ -38,6 +38,8 @@ function modelName(raw) {
     return family[0].toUpperCase() + family.slice(1) + ' ' + v.join('.');
   }
   if (raw.startsWith('gpt-')) return 'GPT-' + raw.slice(4);
+  // gemini-2.5-flash -> Gemini 2.5 Flash; 'gemini' when the line names no model
+  if (raw.startsWith('gemini')) return raw.split('-').map(w => w[0].toUpperCase() + w.slice(1)).join(' ');
   // Kimi Code writes kimi-code/k3; the collector keeps k3 (or 'kimi' when the line names no model)
   if (/^k\d/.test(raw)) return 'Kimi ' + raw.toUpperCase();
   return raw === 'kimi' ? 'Kimi' : raw;

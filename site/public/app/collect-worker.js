@@ -4,6 +4,8 @@
 //
 // Claude Cowork  local_*/.claude/projects/**.jsonl   Claude Code transcripts; other files under local_*/ are skipped
 // Codex          rollout-*.jsonl                      token_count events carry a running total; usage is the increase
+// Gemini CLI     chats/**/session-*.jsonl (or .json)  one count per message id, the copy with the most tokens;
+//                                                     new input = input - cached + tool, output = output + thoughts
 // Kimi Code      agents/*/wire.jsonl                  usage.record lines of scope "turn"; an exact repeat in a file counts once
 // Claude Code    any other *.jsonl                    one assistant message per (message.id, requestId): most tokens, then earliest
 // A model name drops a "[1m]" context marker and a "vendor/" prefix.
@@ -24,6 +26,7 @@ const modelId = m => typeof m === 'string' ? m.split('[')[0].split('/').pop() : 
 
 function sourceOf(file) {
   const path = file.webkitRelativePath || file.relativePath || file.name;
+  if (/(^|\/)chats\/(.*\/)?session-[^/]*\.jsonl?$/.test(path)) return 'gemini';
   if (!path.endsWith('.jsonl')) return null;
   if (/(^|\/)local_[^/]+\//.test(path)) return path.includes('/.claude/projects/') ? 'cowork' : null;
   if (/(^|\/)agents\/[^/]+\/wire\.jsonl$/.test(path)) return 'kimi';
@@ -98,6 +101,41 @@ async function codex(files, year, tick) {
   return {events, bad};
 }
 
+async function gemini(files, year, tick) {
+  const msgs = new Map();
+  let bad = 0;
+  for (const f of files) {
+    let records;
+    try {
+      if (f.name.endsWith('.json')) {
+        records = JSON.parse(await f.text()).messages;
+        if (!Array.isArray(records)) throw new Error('messages');
+      } else {
+        records = [];
+        for await (const line of lines(f)) if (line.includes('"tokens"')) records.push(line);
+      }
+    } catch { bad++; tick(f.size); continue; }
+    for (let o of records) {
+      try {
+        if (typeof o === 'string') o = JSON.parse(o);
+        if (typeof o !== 'object' || o === null || Array.isArray(o)) throw new Error('not a record');
+        const k = o.tokens;
+        if (o.type !== 'gemini' || !k) continue;
+        if (typeof k !== 'object') throw new Error('bad tokens');
+        const cached = int(k.cached);
+        const n = [int(k.input) - cached + int(k.tool), int(k.output) + int(k.thoughts), cached, 0];
+        const t = local(o.timestamp);
+        if (o.id === undefined) throw new Error('no id');
+        const have = msgs.get(o.id), sum = n[0] + n[1] + n[2];
+        if (t.getFullYear() === year && (!have || sum > have[3] || (sum === have[3] && t < have[0])))
+          msgs.set(o.id, [t, modelId(o.model) || 'gemini', n, sum]);
+      } catch { bad++; }
+    }
+    tick(f.size);
+  }
+  return {events: [...msgs.values()].map(([t, model, n, sum]) => [t, model, ...n, sum]), bad};
+}
+
 async function kimi(files, year, tick) {
   const events = [];
   let bad = 0;
@@ -131,7 +169,7 @@ const pad = n => String(n).padStart(2, '0');
 const lateKey = hm => (+hm.slice(0, 2) < 6 ? 24 : 0) * 60 + +hm.slice(0, 2) * 60 + +hm.slice(3);
 
 self.onmessage = async ({data: {files, year}}) => {
-  const groups = {claude: [], cowork: [], codex: [], kimi: []}, seen = new Set();
+  const groups = {claude: [], cowork: [], codex: [], gemini: [], kimi: []}, seen = new Set();
   for (const f of files) {
     const s = sourceOf(f), key = `${f.name}|${f.size}|${f.lastModified}|${f.webkitRelativePath || f.relativePath || ''}`;
     if (s && !seen.has(key)) { seen.add(key); groups[s].push(f); }
@@ -143,7 +181,7 @@ self.onmessage = async ({data: {files, year}}) => {
     if (Date.now() - last > 120) { last = Date.now(); self.postMessage({progress: bytes ? done / bytes : 1}); }
   };
   const rows = new Map(), hours = Array(24).fill(0), missing = [], skipped = {};
-  for (const [name, read] of [['claude', transcripts], ['cowork', transcripts], ['codex', codex], ['kimi', kimi]]) {
+  for (const [name, read] of [['claude', transcripts], ['cowork', transcripts], ['codex', codex], ['gemini', gemini], ['kimi', kimi]]) {
     if (!groups[name].length) { missing.push(name); continue; }
     const {events, bad} = await read(groups[name], year, tick);
     if (bad) skipped[name] = bad;
