@@ -48,7 +48,14 @@ async function walk(engine) {
   const steps = [
     ['首页打开', async () => { await page.goto(BASE + '/'); await page.waitForTimeout(3000); await shot('home'); }],
     ['选文件夹读日志', async () => {
+      // two picks into the sheet: the made-up Claude Code logs, then the Kimi Code fixture
+      await page.click('#go');
       await page.setInputFiles('#pick', path.join(out, 'logs/projects'));
+      await page.waitForSelector('.tool.got[data-s="claude"]', {timeout: 60000});
+      await page.setInputFiles('#pick', path.join(__dirname, 'fixtures/home/.kimi-code/sessions'));
+      await page.waitForSelector('.tool.got[data-s="kimi"]', {timeout: 60000});
+      await shot('sheet');
+      await page.click('#make');
       await page.waitForFunction(() => { const r = document.querySelector('.rd'); return r && !r.hidden; }, null, {timeout: 60000});
       await page.waitForTimeout(3000);
       return page.evaluate(() => document.querySelector('.rd-label').textContent);

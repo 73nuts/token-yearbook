@@ -28,16 +28,20 @@ const Yearbook = (() => {
     return out;
   }
 
-  function collect(files, year, onProgress) {
-    return new Promise((ok, no) => {
-      const w = new Worker('/app/collect-worker.js');
-      w.onmessage = ({data}) => {
-        if (data.progress !== undefined) onProgress && onProgress(data.progress);
-        if (data.summary) { w.terminate(); ok(data.summary); }
-      };
-      w.onerror = e => { w.terminate(); no(e); };
-      w.postMessage({files, year});
-    });
+  // One reading session in one worker: add() each folder the visitor picks or drops (they queue up),
+  // then finish() for the summary. add() resolves to the bytes read per tool from that pick.
+  function session(year) {
+    const w = new Worker('/app/collect-worker.js');
+    let job = null, queue = Promise.resolve();
+    w.onmessage = ({data}) => {
+      if (data.found) job.found(data.found);
+      if (data.progress !== undefined) job.progress(data.progress);
+      if (data.added || data.summary) job.ok(data.added || data.summary);
+    };
+    w.onerror = e => job && job.no(e);
+    const ask = (msg, {found = () => {}, progress = () => {}} = {}) =>
+      queue = queue.catch(() => {}).then(() => new Promise((ok, no) => { job = {ok, no, found, progress}; w.postMessage(msg); }));
+    return {add: (files, hooks) => ask({add: files.map(file => ({file, path: file.webkitRelativePath || file.relativePath || file.name})), year}, hooks), finish: () => ask({finish: true})};
   }
 
   async function shoot(html, height) {
@@ -104,5 +108,5 @@ const Yearbook = (() => {
     a.click();
   }
 
-  return {filesFromDrop, collect, draw, long, zip, save, page, json};
+  return {filesFromDrop, session, draw, long, zip, save, page, json};
 })();

@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Token 时报 · 你和 AI 的年度报告</title>
-<meta name="description" content="读一下你电脑里 Claude Code 和 Codex 的使用记录，三十秒做成九张能晒的图：第一次见面是哪天，最晚熬到几点，你是什么颜色。只在你的浏览器里算，不点分享就什么都不上传。">
+<meta name="description" content="读一下你电脑里 Claude Code、Codex、Gemini CLI 这些 AI 编程工具的使用记录，三十秒做成九张能晒的图：第一次见面是哪天，最晚熬到几点，你是什么颜色。只在你的浏览器里算，不点分享就什么都不上传。">
 <meta property="og:title" content="你和 AI 的年度报告">
 <meta property="og:description" content="九张图，一种年度颜色，其中三种稀有。">
 <meta property="og:image" content="https://tokens.fatecandle.com/img/aura/card.jpg">
@@ -46,16 +46,37 @@
   .ghost { font-size: 17px; text-decoration: underline; text-underline-offset: 5px; text-decoration-thickness: 1px; text-decoration-color: var(--faint); }
   .ghost:hover { text-decoration-color: var(--fg); }
   .fine { margin-top: 14px; font-size: 14px; color: var(--faint); max-width: 100%; text-wrap: balance; }
-  .fine button { text-decoration: underline; text-underline-offset: 4px; color: var(--dim); }
-  .how { margin: 16px auto 0; max-width: 46em; text-align: left; font-size: 14px; line-height: 1.9; color: var(--dim); border: 1px solid var(--line); border-radius: 14px; padding: 16px 20px; display: none; }
-  .how.open { display: block; }
-  .how b { color: var(--fg); font-weight: 600; }
-  .how kbd, .how code { font: 12.5px ui-monospace, Menlo, monospace; border: 1px solid var(--line); border-radius: 4px; padding: 1px 5px; color: var(--fg); }
-  #progress { width: min(440px, 100%); margin-top: 18px; }
-  .barline { height: 2px; background: var(--line); margin-bottom: 8px; }
-  .barline i { display: block; height: 100%; width: 0; background: var(--fg); transition: width .2s; }
-  .status { font-size: 14.5px; color: var(--dim); }
-  .hero.over .pitch { opacity: .5; }
+
+  /* the sheet: one row per tool, add the folders you have, then make the report */
+  .sheet { margin: auto; width: min(820px, calc(100vw - 32px)); background: #0c0c0d; color: var(--fg); border: 1px solid var(--line); border-radius: 22px; padding: 38px clamp(20px, 3.4vw, 44px) 30px; box-shadow: 0 40px 120px rgba(0,0,0,.8); }
+  .sheet::backdrop { background: rgba(0,0,0,.72); backdrop-filter: blur(3px); -webkit-backdrop-filter: blur(3px); }
+  .sheet.over { border-color: var(--fg); }
+  .sheet .x { position: absolute; right: 22px; top: 14px; font-size: 28px; line-height: 1; color: var(--faint); }
+  .sheet .x:hover { color: var(--fg); }
+  .sheet h2 { font-size: clamp(26px, 2.6vw, 34px); line-height: 1.25; }
+  .sheet .how-to { color: var(--dim); font-size: 16px; margin-top: 8px; }
+  .sheet kbd { font: 13px ui-monospace, Menlo, monospace; border: 1px solid var(--line); border-radius: 4px; padding: 1px 6px; color: var(--fg); }
+  .tools { margin-top: 22px; border-top: 1px solid var(--line); }
+  .tool { display: grid; grid-template-columns: 150px minmax(0, 1fr) 150px; align-items: center; gap: 18px; padding: 13px 0; border-bottom: 1px solid var(--line); }
+  .tool .name { font-size: 19px; color: var(--dim); }
+  .tool.got .name, .tool.busy .name { color: var(--fg); }
+  .tool .path { display: flex; align-items: center; gap: 10px; min-width: 0; font: 13.5px ui-monospace, Menlo, monospace; color: var(--dim); }
+  .tool .path span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .tool .path button { flex: none; font: 13px 'Noto Serif SC', serif; color: var(--faint); text-decoration: underline; text-underline-offset: 4px; }
+  .tool .path button:hover { color: var(--fg); }
+  .tool .act { justify-self: end; font-size: 15px; text-align: right; }
+  .tool .act button { border: 1px solid var(--faint); border-radius: 999px; padding: 5px 18px; }
+  .tool .act button:hover { border-color: var(--fg); }
+  .tool .done { display: inline-flex; align-items: center; gap: 8px; }
+  .tool .done::before { content: ''; width: 18px; height: 18px; border-radius: 50%; background: var(--fg) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 18 18'%3E%3Cpath d='M5 9.4l2.6 2.6L13 6.4' fill='none' stroke='%23000' stroke-width='2'/%3E%3C/svg%3E"); }
+  .tool .done small { color: var(--faint); font-size: 13px; }
+  .tool .bar { display: block; width: 130px; height: 2px; background: var(--line); margin-top: 4px; }
+  .tool .bar i { display: block; height: 100%; background: var(--fg); transition: width .2s; }
+  .sheet .foot { display: flex; justify-content: space-between; align-items: center; gap: 14px 20px; margin-top: 22px; flex-wrap: wrap; }
+  .sheet .foot p { color: var(--faint); font-size: 14px; flex: 1 1 22em; }
+  .sheet .status { color: var(--fg); }
+  .go[disabled] { background: rgba(245,245,247,.16); color: var(--faint); cursor: default; transform: none; }
+  @media (max-width: 700px) { .tool { grid-template-columns: 1fr auto; } .tool .path { grid-column: 1 / -1; grid-row: 2; } }
   .phone { display: none; }
   .handheld .desk { display: none; }
   .handheld .phone { display: contents; }
@@ -152,23 +173,28 @@
 <section class="hero" id="box">
   <div class="pitch">
     <h1>你和 AI 的 <span class="yr">2026</span> 年度报告</h1>
-    <p class="sub">读一下你电脑里 Claude Code 和 Codex 的使用记录，三十秒出九张能晒的图：哪天最上头，最晚熬到几点，你是什么颜色。</p>
+    <p class="sub">读一下你电脑里 Claude Code、Codex、Gemini CLI 这些 AI 编程工具的使用记录，三十秒出九张能晒的图：哪天最上头，最晚熬到几点，你是什么颜色。</p>
     <div class="acts">
       <span class="desk"><button class="go" id="go">生成我的年度报告</button></span>
       <button class="demo ghost">先看一份示例</button>
     </div>
-    <p class="fine desk">只在这个浏览器里算，不点分享什么都不上传。<button id="howbtn">文件夹在哪？</button> <button id="codex" hidden>再加上 Codex 的记录</button></p>
+    <p class="fine desk">只在这个浏览器里算，不点分享什么都不上传。</p>
     <p class="fine phone">记录在你的电脑上，手机读不到。在电脑上打开 tokens.fatecandle.com 生成你自己的。</p>
-    <div id="progress" hidden><div class="barline"><i id="barfill"></i></div><div class="status" id="status"></div></div>
-    <div class="how" id="how">
-      点「生成我的年度报告」后会让你选一个文件夹。Claude Code 的记录在你的用户文件夹下的 <code>.claude/projects</code>；Codex 的在 <code>.codex/sessions</code>。两个都用的话，选完一个再点「再加上 Codex 的记录」。也可以把文件夹直接拖到这个页面上。<br>
-      这两个文件夹名字以点开头，默认是隐藏的。<b>Mac</b>：在选择窗口里按 <kbd>⌘</kbd> <kbd>⇧</kbd> <kbd>.</kbd> 就能看到。<b>Windows</b>：在地址栏输入 <code>%USERPROFILE%\.claude\projects</code>。<br>
-      浏览器会问「要不要把文件上传到这个网站」，那是浏览器的固定说法：文件只在这个标签页里读，不会发到任何地方，关掉页面就没了。只有你自己点「生成我的专属链接」，才会上传日期、钟点、模型、Token 数这些数字和一张小卡。
-    </div>
   </div>
   <div class="stage" id="stage" aria-label="七套样式的样张，点一张从头翻"><div class="ring" id="ring"></div></div>
   <input type="file" id="pick" webkitdirectory multiple hidden>
 </section>
+
+<dialog class="sheet" id="sheet" aria-labelledby="sheet-h">
+  <button class="x" id="sheet-x" aria-label="关闭">×</button>
+  <h2 id="sheet-h">你用过哪几个？都加进来</h2>
+  <p class="how-to" id="sheet-how"></p>
+  <div class="tools" id="tools"></div>
+  <div class="foot">
+    <p><span class="status" id="status"></span><span id="sheet-fine">也可以把几个文件夹一起拖进这个框。<br>浏览器会问要不要「上传」，那是它的固定说法，文件不会发出去。</span></p>
+    <button class="go" id="make" disabled>生成报告</button>
+  </div>
+</dialog>
 
 <section class="ask" aria-label="三十秒后，你会知道这些">
   <p class="lead">三十秒后，真相大白</p>
@@ -213,7 +239,7 @@
   </div>
 </section>
 
-<footer class="base"><span>Token 时报，tokens.fatecandle.com</span><span>支持 Claude Code 和 Codex，金额按 Anthropic 公开价折算</span></footer>
+<footer class="base"><span>Token 时报，tokens.fatecandle.com</span><span>支持 Claude Code、Codex、Claude Cowork、Gemini CLI、Kimi Code，金额按 Anthropic 公开价折算</span></footer>
 
 <script src="/app/app.js"></script>
 <script src="/app/reader.js"></script>
@@ -227,10 +253,7 @@
   const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const THEMES = ['aura', 'sunset', 'sky', 'candy', 'citrus', 'garden', 'vinyl'];
 
-  // the maker: read the logs here, then open the full-screen reader
-  let files = [];
-  const say = t => { $('progress').hidden = false; $('status').textContent = t; };
-  const fill = p => $('barfill').style.width = `${Math.round(p * 100)}%`;
+  // the maker: the visitor adds one folder per tool, the worker reads each as it comes, then the reader opens
   const size = n => n >= 1e9 ? `${(n / 1e9).toFixed(1)} GB` : `${Math.max(1, Math.round(n / 1e6))} MB`;
   const open = (summary, mode, theme) => {
     history.pushState({reader: 1}, '', '#report');
@@ -239,36 +262,78 @@
   addEventListener('popstate', () => { const r = document.querySelector('.rd'); if (r && !r.hidden) r.querySelector('[data-a="close"]').click(); });
   const demo = async t => open(await (await fetch('/app/demo.json')).json(), 'demo', t);
 
-  async function read(more) {
-    files = files.concat(more);
-    const bytes = files.reduce((a, f) => a + (/\.jsonl?$/.test(f.name) ? f.size : 0), 0);
-    if (!bytes) { say('这个文件夹里没有日志文件。点「文件夹在哪？」看看该选哪个。'); return; }
-    const t0 = performance.now();
-    fill(0);
-    scrollTo({top: 0});   // the progress line lives on the first screen
-    say(`正在读 ${size(bytes)} 的记录……`);
-    const s = await Yearbook.collect(files, YEAR, p => { fill(p); say(`正在读 ${size(bytes)} 的记录…… ${Math.round(p * 100)}%`); });
-    const secs = Math.max(1, Math.round((performance.now() - t0) / 1000));
-    fill(1);
-    if (!s.records.some(r => r.date.startsWith(String(YEAR)))) {
-      say(`没在这些文件里找到 ${YEAR} 年的记录。请确认选的是 .claude/projects（或 .codex/sessions）这个文件夹。`);
-      return;
+  const OS = /Win/.test(navigator.platform) ? 'win' : /Mac/.test(navigator.platform) ? 'mac' : 'linux';
+  const TOOLS = [  // [source, name, macOS and Linux folder, Windows folder]
+    ['claude', 'Claude Code', '~/.claude/projects', '%USERPROFILE%\\.claude\\projects'],
+    ['codex', 'Codex', '~/.codex/sessions', '%USERPROFILE%\\.codex\\sessions'],
+    ['cowork', 'Claude Cowork', '~/Library/Application Support/Claude/local-agent-mode-sessions', '%APPDATA%\\Claude\\local-agent-mode-sessions'],
+    ['gemini', 'Gemini CLI', '~/.gemini/tmp', '%USERPROFILE%\\.gemini\\tmp'],
+    ['kimi', 'Kimi Code', '~/.kimi-code/sessions', '%USERPROFILE%\\.kimi-code\\sessions'],
+  ].filter(t => OS !== 'linux' || t[0] !== 'cowork');  // Claude's desktop app has no Linux build
+  $('sheet-how').innerHTML = {
+    mac: '点「选文件夹」，在弹出的窗口里按 <kbd>⌘</kbd> <kbd>⇧</kbd> <kbd>G</kbd>，粘贴旁边的路径，回车，再点窗口里的「上传」。',
+    win: '点「选文件夹」，把旁边的路径粘贴到弹出窗口顶上的地址栏，回车，再点「上传」。',
+    linux: '点「选文件夹」，在弹出的窗口里按 <kbd>Ctrl</kbd> <kbd>L</kbd>，粘贴旁边的路径，回车，再点「上传」。',
+  }[OS] + '<br>没用过的跳过就行。';
+  $('tools').innerHTML = TOOLS.map(([id, name, unix, win]) => `<div class="tool" data-s="${id}"><div class="name">${name}</div>` +
+    `<div class="path"><span>${OS === 'win' ? win : unix}</span><button data-copy>复制</button></div><div class="act"><button data-pick>选文件夹</button></div></div>`).join('');
+  const row = s => document.querySelector(`.tool[data-s="${s}"]`);
+  const got = {};   // bytes read so far, per tool
+  let session = null;
+  const say = t => $('status').textContent = t ? t + ' ' : '';
+
+  async function add(files) {
+    session ??= Yearbook.session(YEAR);
+    say('');
+    let busy = [];
+    const added = await session.add(files, {
+      found: bytes => {
+        busy = Object.keys(bytes).filter(row);
+        for (const s of busy) { row(s).classList.add('busy'); row(s).querySelector('.act').innerHTML = '正在读…… 0%<span class="bar"><i style="width:0"></i></span>'; }
+      },
+      progress: p => busy.forEach(s => { const a = row(s).querySelector('.act'); a.firstChild.textContent = `正在读…… ${Math.round(p * 100)}%`; a.querySelector('i').style.width = `${p * 100}%`; }),
+    });
+    for (const [s, n] of Object.entries(added)) {
+      got[s] = (got[s] || 0) + n;
+      if (!row(s)) continue;
+      row(s).classList.replace('busy', 'got');
+      row(s).querySelector('.act').innerHTML = `<span class="done">已读到 <small>${size(got[s])}</small></span>`;
     }
-    const names = {claude: 'Claude Code', cowork: 'Claude Cowork', codex: 'Codex', gemini: 'Gemini CLI', kimi: 'Kimi Code'};
-    const notes = [`读到了 ${Object.keys(names).filter(n => !s.missing_sources.includes(n)).map(n => names[n]).join('、')} 的记录。`];
-    for (const [n, k] of Object.entries(s.skipped_lines)) notes.push(`${names[n]} 有 ${k} 行读不了，已跳过，没有估算。`);
-    $('codex').hidden = !s.missing_sources.includes('codex') || s.missing_sources.includes('claude');
-    say(`读完了：${size(bytes)}，用了 ${secs} 秒。${notes.join('')}${$('codex').hidden ? '' : '用 Codex 的话，点「再加上 Codex 的记录」。'}`);
-    open(s, 'own');
+    if (!Object.keys(added).length) say('这里面没有新的记录，看看路径对不对。');
+    $('make').disabled = !Object.keys(got).length;
   }
-  $('go').onclick = () => { files = []; $('pick').click(); };
-  $('codex').onclick = () => $('pick').click();
-  $('pick').onchange = () => { const f = [...$('pick').files]; $('pick').value = ''; if (f.length) read(f); };
-  $('howbtn').onclick = () => $('how').classList.toggle('open');
-  const box = $('box');
-  box.ondragover = e => { e.preventDefault(); box.classList.add('over'); };
-  box.ondragleave = () => box.classList.remove('over');
-  box.ondrop = async e => { e.preventDefault(); box.classList.remove('over'); say('正在清点文件……'); read(await Yearbook.filesFromDrop(e.dataTransfer.items)); };
+  $('make').onclick = async () => {
+    $('make').disabled = true;
+    say('正在汇总……');
+    const s = await session.finish();
+    $('make').disabled = false;
+    if (!s.records.some(r => r.date.startsWith(String(YEAR)))) { say(`这些记录里没有 ${YEAR} 年的用量。`); return; }
+    const names = Object.fromEntries(TOOLS.map(t => [t[0], t[1]]));
+    say(Object.entries(s.skipped_lines).map(([n, k]) => `${names[n]} 有 ${k} 行读不了，已跳过，没有估算。`).join(''));
+    $('sheet').close();
+    open(s, 'own');
+  };
+  $('tools').onclick = e => {
+    if (e.target.matches('[data-pick]')) $('pick').click();
+    if (e.target.matches('[data-copy]')) {
+      const b = e.target;
+      navigator.clipboard.writeText(b.previousElementSibling.textContent).then(() => { b.textContent = '已复制'; setTimeout(() => b.textContent = '复制', 1500); });
+    }
+  };
+  $('go').onclick = () => $('sheet').showModal();
+  $('sheet-x').onclick = () => $('sheet').close();
+  $('pick').onchange = () => { const f = [...$('pick').files]; $('pick').value = ''; if (f.length) add(f); };
+  const drop = el => {
+    el.addEventListener('dragover', e => { e.preventDefault(); $('sheet').classList.add('over'); });
+    el.addEventListener('dragleave', () => $('sheet').classList.remove('over'));
+    el.addEventListener('drop', async e => {
+      e.preventDefault(); $('sheet').classList.remove('over');
+      if (!$('sheet').open) $('sheet').showModal();
+      say('正在清点文件……');
+      add(await Yearbook.filesFromDrop(e.dataTransfer.items));
+    });
+  };
+  drop($('box')); drop($('sheet'));
   document.querySelectorAll('.demo').forEach(b => b.onclick = () => demo());
 
   // First screen: real sample pages on a slowly turning ring. Drag to spin, click a page to read

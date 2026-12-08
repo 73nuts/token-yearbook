@@ -18,15 +18,20 @@ for (const root of [join(homedir(), '.claude', 'projects'), join(homedir(), '.co
   try { statSync(root); } catch { continue; }
   for (const f of walk(root)) {
     const blob = await openAsBlob(f), st = statSync(f);
-    files.push({name: f.split('/').pop(), size: st.size, lastModified: st.mtimeMs, text: () => blob.text(),
-      webkitRelativePath: relative(join(root, '..'), f), stream: () => blob.stream()});
+    files.push({path: relative(join(root, '..'), f), file: {name: f.split('/').pop(), size: st.size, lastModified: st.mtimeMs,
+      text: () => blob.text(), stream: () => blob.stream()}});
   }
 }
 const got = await new Promise(resolve => {
   const self = {postMessage: m => m.summary && resolve(m.summary)};
   vm.runInNewContext(readFileSync(join(here, 'public/app/collect-worker.js'), 'utf8'),
     {self, TextDecoderStream, Date, JSON, Math, Number, Array, Map, Set, String, Error, isNaN, console});
-  self.onmessage({data: {files, year}});
+  // three picks, as a visitor would make them: two halves, then everything again (all already seen)
+  const h = files.length >> 1;
+  (async () => {
+    for (const add of [files.slice(0, h), files.slice(h), files]) await self.onmessage({data: {add, year}});
+    await self.onmessage({data: {finish: true}});
+  })();
 });
 const want = JSON.parse(execFileSync('python3', ['-c',
   `import sys,json; sys.path.insert(0,'${here}../src'); import collect; print(json.dumps(collect.summary(${year})))`],
