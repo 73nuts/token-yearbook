@@ -25,15 +25,19 @@ def chrome():
     sys.exit('需要 Google Chrome 或 Chromium 来出图。')
 
 
-def share(png, folder, pages, card):
+def share(png, folder, pages, card, vs=None):
     try:
         from PIL import Image
     except ImportError:
         print('没装 Pillow，跳过分享用的 JPG：pip3 install pillow')
         return
     folder.mkdir(parents=True, exist_ok=True)
-    im = Image.open(png).convert('RGB')
-    im = im.resize((1080, pages * PAGE_H), Image.LANCZOS)
+    im = Image.open(png).convert('RGB').resize((1080, pages * PAGE_H), Image.LANCZOS)
+    if vs:  # the comparison page is shot on its own and joined on here
+        whole = Image.new('RGB', (1080, (pages + 1) * PAGE_H))
+        whole.paste(im, (0, 0))
+        whole.paste(Image.open(vs).convert('RGB').resize((1080, PAGE_H), Image.LANCZOS), (0, pages * PAGE_H))
+        im, pages = whole, pages + 1
     for q in (84, 78, 72, 66):  # WeChat and X recompress anything much over 1 MB
         im.save(folder / 'long.jpg', quality=q, optimize=True, progressive=True)
         if (folder / 'long.jpg').stat().st_size < 1_000_000:
@@ -44,16 +48,17 @@ def share(png, folder, pages, card):
         im.crop((0, i * PAGE_H, 1080, (i + 1) * PAGE_H)).save(folder / name, quality=92, optimize=True)
 
 
-def shot(html, png, height, scale):
+def shot(html, png, height, scale, part=''):
+    # Chrome stops painting somewhere past 24000 px, so one shot holds nine pages at most.
     subprocess.run([chrome(), '--headless=new', '--disable-gpu', '--hide-scrollbars', '--no-first-run',
                     f'--force-device-scale-factor={scale}', f'--window-size=1080,{height}',
-                    '--virtual-time-budget=20000', f'--screenshot={png}', html.resolve().as_uri()],
+                    '--virtual-time-budget=20000', f'--screenshot={png}', html.resolve().as_uri() + part],
                    check=True, capture_output=True)
 
 
 def render(summary, year, themes, out, scale=2, friend=None):
     late = any(r.get('latest_time') for r in summary['records'] if r['date'].startswith(str(year)))
-    pages = (9 if late else 8) + bool(friend)
+    pages = 9 if late else 8
     fill = {'/*FONTS*/': fonts.local_css(), '/*STATS*/': (HERE / 'stats.js').read_text(encoding='utf-8'),
             '/*SUMMARY*/null': json.dumps(summary, ensure_ascii=False), '/*YEAR*/0': str(year),
             '/*FRIEND*/null': json.dumps(friend, ensure_ascii=False)}
@@ -67,7 +72,10 @@ def render(summary, year, themes, out, scale=2, friend=None):
         card_html.write_text(filled.replace('/*CARD*/false', 'true'), encoding='utf-8')
         png, card = html.with_suffix('.png'), card_html.with_suffix('.png')
         shot(html, png, pages * PAGE_H, scale)
+        vs = friend and html.with_name(f'vs-{year}-{theme}.png')
+        if vs:
+            shot(html, vs, PAGE_H, scale, '#last-page')
         shot(card_html, card, 1080, scale)
         print(f'  {theme} 画好了')
-        share(png, out / 'share' / theme, pages, card)
+        share(png, out / 'share' / theme, pages, card, vs)
     return out / 'share'

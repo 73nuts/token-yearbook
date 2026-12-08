@@ -46,7 +46,7 @@ body{background:var(--bg);color:var(--fg);font-family:var(--latin),'Noto Serif S
 .money{font-size:150px;margin-top:20px}
 .swatch{width:170px;height:170px;border-radius:50%;background:linear-gradient(145deg,var(--c),var(--c2));margin:0 0 36px}
 .tags{display:flex;flex-wrap:wrap;gap:16px;margin-top:32px}
-.tags span{font:var(--zh-w) 30px/1 'Noto Serif SC',serif;padding:16px 26px;border:1.5px solid var(--rule);border-radius:999px}
+.tags span{font:var(--zh-w) 30px/1 'Noto Serif SC',serif;padding:16px 26px;border:1.5px solid var(--rule);border-radius:999px;white-space:nowrap}
 .colour-page .foot span:first-child{font-size:30px;color:var(--fg)}
 .rarity{font:var(--zh-head-w) 30px/1.5 'Noto Serif SC',serif;margin-top:20px}
 .legend{display:grid;grid-template-columns:repeat(9,1fr);gap:8px;margin-top:40px}
@@ -60,14 +60,19 @@ body{background:var(--bg);color:var(--fg);font-family:var(--latin),'Noto Serif S
 .colour-page .title{font-size:120px}
 .colour-page .en{font-size:44px;margin-top:12px}
 .colour-page .sub{margin-top:20px}
-.pair{display:flex;align-items:center;gap:28px;font:var(--zh-head-w) 64px/1.2 'Noto Serif SC',serif}
-.pair i{display:inline-block;width:.7em;height:.7em;border-radius:50%;margin-right:.25em;vertical-align:-.05em}
-.pair span{font-family:var(--latin);color:var(--muted)}
-.vs{margin-top:48px;border-top:1px solid var(--rule)}
-.vs div{display:grid;grid-template-columns:1.1fr 1fr 1fr;padding:24px 0;border-bottom:1px solid var(--rule);font:var(--zh-w) 30px/1.2 'Noto Serif SC',serif;align-items:baseline}
-.vs span{color:var(--muted)}
-.vs b{font-family:var(--display);font-weight:var(--hero-w);font-size:44px;color:var(--muted)}
-.vs b.w{color:var(--fg)}
+.duo{display:grid;grid-template-columns:1fr 80px 1fr;align-items:center;text-align:center;width:100%;margin-top:8px}
+.duo .swatch{width:150px;height:150px;margin:0 auto 26px}
+.duo em{display:block;font:var(--zh-w) 28px/1 'Noto Serif SC',serif;font-style:normal;letter-spacing:.2em;color:var(--muted)}
+.duo strong{display:block;font:var(--zh-head-w) 60px/1.25 'Noto Serif SC',serif;margin-top:8px}
+.duo u{display:inline-block;text-decoration:none;font:var(--zh-w) 26px/1 'Noto Serif SC',serif;padding:12px 22px;border:1.5px solid var(--rule);border-radius:999px;margin-top:14px}
+.duo>span{font:italic 400 76px/1 var(--latin);color:var(--fg);opacity:.75;padding-bottom:170px}
+.vs{margin-top:34px;border-top:1px solid var(--rule);width:100%}
+.vs div{display:grid;grid-template-columns:1fr 230px 1fr;padding:15px 0;border-bottom:1px solid var(--rule);align-items:baseline;text-align:center}
+.vs span{font:var(--zh-w) 28px/1.2 'Noto Serif SC',serif;color:var(--muted)}
+.vs b{font-family:var(--display);font-weight:var(--hero-w);font-size:46px;line-height:1.15;color:var(--muted);opacity:.62}
+.vs b.w{color:var(--fg);opacity:1}
+.vs-page .tags{justify-content:center;width:100%;margin-top:28px}
+.vs-page .tags span{font-size:27px;padding:14px 22px}
 .p.card{height:1080px}
 .card .deco{top:-270px}
 .card .body{justify-content:flex-start!important;padding-top:40px!important;padding-bottom:0!important;align-items:flex-start!important;text-align:left!important}
@@ -89,7 +94,7 @@ body{background:var(--bg);color:var(--fg);font-family:var(--latin),'Noto Serif S
 
 /* Six scenes, six palettes: each is something you can name (a sunset, a bowl of sweets, a flower bed, balloons, cut fruit, a record)
    in bright full-page colour with solid bold numerals. None borrows the reader's year colour except on the colour page itself. */
-.left .cal,.left .models,.left .glance,.left .vs,.left .legend{width:100%;text-align:left}
+.left .cal,.left .models,.left .glance,.left .legend{width:100%;text-align:left}
 .grain::after{content:'';position:absolute;inset:0;z-index:1;pointer-events:none;mix-blend-mode:overlay;opacity:.45;
   background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='300' height='300'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 .35 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>")}
 
@@ -105,6 +110,7 @@ body{background:var(--bg);color:var(--fg);font-family:var(--latin),'Noto Serif S
 [data-theme=sunset] .gv{font-size:92px}
 [data-theme=sunset] .m .bar i{background:#FFD36B}
 [data-theme=sunset] .tags span:first-child{background:#FFD36B;color:#2A0E45;border-color:#FFD36B}
+[data-theme=sunset] .vs-page .tags span:not(:first-child){background:rgba(255,246,236,.92);color:#2A0E45;border-color:transparent}
 [data-theme=sunset] .swatch{box-shadow:0 0 0 6px rgba(255,246,236,.9)}
 [data-theme=sunset] .legend i{border-color:rgba(255,246,236,.8)}
 [data-theme=sunset] .foot{color:var(--fg)}
@@ -307,20 +313,21 @@ function versus(F) {
   const FC = F.colour, me = '你', ta = 'TA';
   const win = (a, b) => a === b ? '平手' : a > b ? me : ta;
   const rows = [
-    ['一年说了', `${yi(D.total).join(' ')}`, `${yi(F.total).join(' ')}`, win(D.total, F.total)],
-    ['打开过它', `${D.active_days} 天`, `${F.active_days} 天`, win(D.active_days, F.active_days)],
-    ['最长连着用', `${D.streak.days} 天`, `${F.streak.days} 天`, win(D.streak.days, F.streak.days)],
+    ['一共聊了', `${yi(D.total).join(' ')}`, `${yi(F.total).join(' ')}`, win(D.total, F.total)],
+    ['上线', `${D.active_days} 天`, `${F.active_days} 天`, win(D.active_days, F.active_days)],
+    ['最长连签', `${D.streak.days} 天`, `${F.streak.days} 天`, win(D.streak.days, F.streak.days)],
     D.latest && F.latest ? ['最晚的一次', clock(D.latest.time), clock(F.latest.time), win(nm(D.latest.time), nm(F.latest.time))] : null,
-    ['陪得最久', D.models[0].name, F.models[0].name, null],
+    ['本命模型', D.models[0].name, F.models[0].name, null],
   ].filter(Boolean);
   const ratio = D.total >= F.total ? D.total / F.total : F.total / D.total;
-  const verdict = [
-    ratio < 1.1 ? '谁更能聊：差不多。' : `谁更能聊：${win(D.total, F.total)}，多 ${ratio.toFixed(1)} 倍。`,
-    D.latest && F.latest ? `谁更能熬：${win(nm(D.latest.time), nm(F.latest.time))}。` : '',
-    `谁更坚持：${win(D.streak.days, F.streak.days)}。`,
-  ].filter(Boolean).join('<br>');
-  return page('You & Them', `<div class="label">你和 TA 的 ${D.year}</div><div class="pair"><div><i style="background:${C.hex}"></i>${C.name}</div><span>×</span><div><i style="background:${FC.hex}"></i>${FC.name}</div></div><div class="line">${C.id === FC.id ? '你们是同一种颜色。' : `${C.name}遇上${FC.name}。`}</div><div class="vs">${rows.map(([k, a, b, w]) => `<div><span>${k}</span><b class="${w === me ? 'w' : ''}">${a}</b><b class="${w === ta ? 'w' : ''}">${b}</b></div>`).join('')}</div><div class="sub">${verdict}</div>`,
-    `<span>两人各跑一次，再用 --vs 合在一起</span><span class="cta">${REPO}</span>`, 'vs-page');
+  const chips = [
+    ratio < 1.1 ? '更能聊：差不多' : `更能聊：${win(D.total, F.total)}，${ratio.toFixed(1)} 倍`,
+    D.latest && F.latest ? `更能熬：${win(nm(D.latest.time), nm(F.latest.time))}` : '',
+    `更坚持：${win(D.streak.days, F.streak.days)}`,
+  ].filter(Boolean);
+  const side = (who, c) => `<div><div class="swatch" style="background:linear-gradient(145deg,${c.hex},${c.hex2 || c.hex})"></div><em>${who}</em><strong>${c.name}</strong>${c.nick ? `<u>${c.nick}</u>` : ''}</div>`;
+  return page('You & Them', `<div class="label">你和 TA 的 ${D.year}</div><div class="duo">${side(me, C)}<span>×</span>${side(ta, FC)}</div><div class="vs">${rows.map(([k, a, b, w]) => `<div><b class="${w === ta ? '' : 'w'}">${a}</b><span>${k}</span><b class="${w === me ? '' : 'w'}">${b}</b></div>`).join('')}</div><div class="tags">${chips.map(t => `<span>${t}</span>`).join('')}</div>`,
+    `<span>只读用量，不读聊天</span><span class="cta">你是什么颜色？${REPO}</span>`, 'vs-page');
 }
 
 // ---- Shapes shared by the themes. Every one is drawn from the reader's own numbers. ----
@@ -484,7 +491,7 @@ if (CARD) {
     D.latest ? [clock(D.latest.time), '最晚的一次'] : [`${D.streak.days}<span class="u">天</span>`, '最长连签']];
   // The square card carries the same scene as the Total page, slid up so its lower 1080 px show.
   document.getElementById('book').innerHTML = `<section class="p grain left card">${ornament({ title: 'The Total', cls: '' }, 0)}<header class="run"><span>Token Annual · ${D.year}</span><span><i>My Colour</i></span></header><div class="body"><div class="label">我的 ${D.year} 年度颜色${C.rule ? ' · 稀有' : ''}<b>${C.nick}</b></div><div class="cardtop"><div class="swatch"></div><div><div class="title">${C.name}</div><div class="en">${C.en}</div></div></div><div class="cardnums">${nums.map(([v, k]) => `<div><b class="gv">${v}</b><span>${k}</span></div>`).join('')}</div></div><footer class="foot"><span class="cta">你是什么颜色？${REPO}</span></footer></section>`;
-} else document.getElementById('book').innerHTML = pages.map((q, i) => `<section class="p grain left ${q.cls}">${ornament(q, i)}${header(q, i, pages.length)}<div class="body">${q.body}</div><footer class="foot">${q.foot}</footer></section>`).join('');
+} else document.getElementById('book').innerHTML = (location.hash === '#last-page' ? pages.slice(-1) : pages).map((q, i, shown) => `<section class="p grain left ${q.cls}">${ornament(q, i += pages.length - shown.length)}${header(q, i, pages.length)}<div class="body">${q.body}</div><footer class="foot">${q.foot}</footer></section>`).join('');
 }
 </script>
 </body>
