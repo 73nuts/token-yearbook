@@ -1,16 +1,16 @@
 # Token 年鉴
 
-样张和介绍：https://tokens.fatecandle.com
-
 你和 AI 的一年，画成一套能发朋友圈的图：9 张单页正好拼成九宫格，也能合成一张长图。结尾送你一种年度颜色，其中三种是稀有色。
+
+**最快的用法**：用电脑打开 https://tokens.fatecandle.com ，点「领取我的号外」，选 `.claude/projects`（用 Codex 的再加 `.codex/sessions`），三十秒出图。日志只在你的浏览器里读，什么都不上传。
+
+喜欢命令行的话：
 
 ```bash
 git clone https://github.com/73nuts/token-yearbook && cd token-yearbook && python3 yearbook.py
 ```
 
-跑完会打开 `out/share/`，每套样式一个文件夹：`01.jpg` 到 `09.jpg` 是九宫格，`long.jpg` 是长图。
-
-需要 Python 3 和 Google Chrome；出 JPG 还要 Pillow（`pip3 install pillow`）。
+跑完会打开 `out/share/`，每套样式一个文件夹：`01.jpg` 到 `09.jpg` 是九宫格，`long.jpg` 是长图。命令行版需要 Python 3 和 Google Chrome；出 JPG 还要 Pillow（`pip3 install pillow`）。
 
 ## 读了什么
 
@@ -18,7 +18,7 @@ git clone https://github.com/73nuts/token-yearbook && cd token-yearbook && pytho
 
 ## 和朋友比
 
-你的汇总存在 `out/summary-<年份>.json`，只有日期、钟点、工具、模型和 Token 数。互相发这个文件，再跑：
+两人各存一份只有数字的小文件（网页上点「存下我的数字」，命令行版是 `out/summary-<年份>.json`），里面只有日期、钟点、工具、模型和 Token 数。互相发给对方，在网页上点「导入朋友的数字」，或者跑：
 
 ```bash
 python3 yearbook.py --vs 朋友的summary.json

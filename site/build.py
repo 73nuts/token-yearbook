@@ -33,6 +33,7 @@ for f in fonts.CACHE.glob('*.woff2'):
     if f.as_uri() in css:
         shutil.copy(f, fonts_dir / f.name)
         css = css.replace(f.as_uri(), f'/fonts/{f.name}')
+(SITE / 'public' / 'fonts.css').write_text(css, encoding='utf-8')  # the landing page uses the same fonts
 src = SITE.parent / 'src'
 page = (src / 'template.html').read_text(encoding='utf-8').replace('/*FONTS*/', css)
 page = page.replace('/*STATS*/', (src / 'stats.js').read_text(encoding='utf-8'))
