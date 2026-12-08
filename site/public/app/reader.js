@@ -26,18 +26,29 @@ const Reader = (() => {
 .rd-hit{position:absolute;inset:0;cursor:pointer}
 .rd-end{position:absolute;inset:0;overflow:auto;display:none;padding:12px clamp(16px,4vw,48px) 24px}
 .rd.at-end .rd-end{display:block}.rd.at-end .rd-clip{opacity:0;pointer-events:none}
-.rd-endin{max-width:920px;margin:0 auto;display:grid;grid-template-columns:minmax(0,360px) 1fr;gap:40px;align-items:center;min-height:100%}
-.rd-card{width:100%;aspect-ratio:1;background:color-mix(in srgb,var(--rfg) 8%,transparent);box-shadow:0 24px 60px -30px rgba(0,0,0,.6);display:grid;place-items:center;font-size:14px;opacity:.9}
-.rd-card img{width:100%;height:100%;display:block}
-.rd-end h2{font-weight:900;font-size:clamp(30px,4vw,46px);line-height:1.2;margin-bottom:10px}
-.rd-end p{font-size:15px;line-height:1.75;opacity:.8}
-.rd-acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
-.rd-acts button,.rd-acts a{border:1.5px solid var(--rfg);padding:10px 18px;font-size:15px;text-decoration:none;color:inherit}
-.rd-acts .main{background:var(--rfg);color:var(--rbg)}
+.rd-endin{max-width:1040px;margin:0 auto;display:grid;grid-template-columns:minmax(0,460px) 1fr;gap:clamp(28px,5vw,72px);align-items:center;min-height:100%}
+.rd-fan{position:relative;width:100%;aspect-ratio:1/1.06;animation:rd-bob 6s ease-in-out infinite}
+.rd-fan img{position:absolute;display:block;border-radius:10px;box-shadow:0 30px 70px -28px rgba(0,0,0,.6),0 0 0 1px color-mix(in srgb,var(--rfg) 16%,transparent);transition:transform .9s cubic-bezier(.2,.75,.15,1),opacity .6s}
+.rd-fan .pg{width:52%;aspect-ratio:4/5;top:0;opacity:0}
+.rd-fan .pg.l{left:4%;transform:translate(30%,18%) rotate(0)}.rd-fan .pg.r{right:4%;transform:translate(-30%,18%) rotate(0)}
+.rd-fan.in .pg{opacity:1}.rd-fan.in .pg.l{transform:rotate(-9deg)}.rd-fan.in .pg.r{transform:rotate(8deg)}
+.rd-fan .cd{width:74%;aspect-ratio:1;left:13%;bottom:0;transform:scale(.94);opacity:0}
+.rd-fan.in .cd{transform:rotate(-2deg);opacity:1}
+.rd-wait{position:absolute;inset:0;display:grid;place-items:center;font-size:14px;opacity:.7}
+@keyframes rd-bob{50%{transform:translateY(-10px)}}
+@media (prefers-reduced-motion:reduce){.rd-fan{animation:none}}
+.rd-end h2{font-weight:500;font-size:clamp(34px,4.6vw,60px);line-height:1.18;letter-spacing:-.01em;margin-bottom:16px}
+.rd-end p{font-size:16px;line-height:1.8;opacity:.82;max-width:30em}
+.rd-acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px;align-items:center}
+.rd-acts button,.rd-acts a{border:1px solid color-mix(in srgb,var(--rfg) 40%,transparent);border-radius:999px;padding:11px 20px;font-size:15px;text-decoration:none;color:inherit;transition:border-color .2s,transform .2s}
+.rd-acts button:hover,.rd-acts a:hover{border-color:var(--rfg);transform:translateY(-1px)}
+.rd-acts .main{background:var(--rfg);color:var(--rbg);border-color:var(--rfg);padding:15px 30px;font-size:17px;font-weight:700;flex-basis:auto}
+.rd-acts i{flex-basis:100%;height:0}
 .rd-link{margin-top:18px;display:none;gap:8px;align-items:center;flex-wrap:wrap}
 .rd-link.show{display:flex}
-.rd-link input{flex:1;min-width:220px;font:14px ui-monospace,Menlo,monospace;padding:10px 12px;border:1.5px solid var(--rfg);background:transparent;color:inherit}
-.rd-small{font-size:13px;opacity:.7;margin-top:12px}
+.rd-link input{flex:1;min-width:220px;font:14px ui-monospace,Menlo,monospace;padding:12px 18px;border:1px solid color-mix(in srgb,var(--rfg) 40%,transparent);border-radius:999px;background:color-mix(in srgb,var(--rfg) 8%,transparent);color:inherit}
+.rd-link button{border:1px solid var(--rfg)!important;border-radius:999px;padding:11px 20px;font-size:15px}
+.rd-small{font-size:13px;opacity:.7;margin-top:14px}
 .rd-small button{text-decoration:underline;font-size:13px}
 .rd-foot{display:flex;align-items:center;gap:18px;padding:10px clamp(16px,4vw,48px) calc(16px + env(safe-area-inset-bottom,0px))}
 .rd-count{font:400 26px/1 'Instrument Serif',serif;letter-spacing:.04em;white-space:nowrap}
@@ -49,7 +60,7 @@ const Reader = (() => {
 .rd-menu button small{font:13px 'Noto Serif SC',serif;margin-left:6px;opacity:.7}
 .rd-menu button[aria-current=true]{text-decoration:underline}
 .rd-busy{position:absolute;inset:0;display:grid;place-items:center;font-size:15px;opacity:.75}
-@media (max-width:700px){.rd-top{flex-wrap:wrap;row-gap:6px}.rd-label{order:3;flex-basis:100%;text-align:left;font-size:12px;letter-spacing:.08em}.rd-tools button{padding:6px 9px;font-size:13px}.rd-range{display:none}.rd-endin{grid-template-columns:1fr;gap:22px;padding-top:6px}.rd-card{max-width:300px}
+@media (max-width:700px){.rd-top{flex-wrap:wrap;row-gap:6px}.rd-label{order:3;flex-basis:100%;text-align:left;font-size:12px;letter-spacing:.08em}.rd-tools button{padding:6px 9px;font-size:13px}.rd-range{display:none}.rd-endin{grid-template-columns:1fr;gap:22px;padding-top:6px}.rd-fan{max-width:300px;margin:0 auto}
   .rd-prev{width:46px;height:46px}.rd-next{height:46px;padding:0 24px}.rd-count{font-size:22px}}
 `;
   let root, frame, clip, dots, state, pages = 0, at = 0, lock = 0, exportCache = {}, onClose = null;
@@ -68,7 +79,7 @@ const Reader = (() => {
 <header class="rd-top"><a class="rd-logo" href="/">Token 时报</a><span class="rd-label"></span>
   <div class="rd-tools"><button data-a="menu">换样式</button><button data-a="end">分享</button><button data-a="close" aria-label="关闭">✕</button></div></header>
 <nav class="rd-dots"></nav>
-<main class="rd-stage"><div class="rd-clip"><iframe title="年度号外" scrolling="no"></iframe><div class="rd-hit"></div></div>
+<main class="rd-stage"><div class="rd-clip"><iframe title="年度报告" scrolling="no"></iframe><div class="rd-hit"></div></div>
   <div class="rd-busy">正在排版……</div><section class="rd-end"></section></main>
 <footer class="rd-foot"><span class="rd-count"></span><span class="rd-range"></span><button class="rd-prev" data-a="prev" aria-label="上一版">←</button><button class="rd-next" data-a="next">继续 →</button></footer>
 <div class="rd-menu" hidden>${THEMES.map(([t, zh]) => `<button data-t="${t}">${t[0].toUpperCase() + t.slice(1)}<small>${zh}</small></button>`).join('')}</div>`;
@@ -156,21 +167,27 @@ const Reader = (() => {
     const m = state.mode, k = keys();
     const linkId = state.id || state.sharedId;
     $('.rd-end').innerHTML = `<div class="rd-endin">
-  <div class="rd-card">正在画小卡……</div>
+  <div class="rd-fan"><div class="rd-wait">正在出图……</div></div>
   <div>
-    <h2>${m === 'shared' ? `这是 TA 的 ${state.summary.year}。<br>你的呢？` : m === 'demo' ? '这是一份示例。<br>你的会是什么颜色？' : '号外印好了。'}</h2>
-    <p>${m === 'own' ? '存下九宫格发朋友圈，或者生成一个专属链接，别人点开就是这份全屏的号外。' : m === 'demo' ? '选一下你电脑里的日志文件夹，三十秒出你自己的。只在你的浏览器里算。' : '用电脑打开 tokens.fatecandle.com，选一下日志文件夹，三十秒出你自己的号外。'}</p>
+    <h2>${m === 'shared' ? `这是 TA 的 ${state.summary.year}。<br>你的呢？` : m === 'demo' ? '这份是示例。<br>你的是什么颜色？' : '出片了。<br>晒不晒，你定。'}</h2>
+    <p>${m === 'own' ? '九张图排好了，存下来发朋友圈正好一个九宫格。也可以生成一个专属链接，朋友点开就是这份全屏的。' : m === 'demo' ? '选一下你电脑里的日志文件夹，三十秒出你自己的。只在你的浏览器里算，什么都不上传。' : '用电脑打开 tokens.fatecandle.com，选一下日志文件夹，三十秒出你自己的。'}</p>
     <div class="rd-acts">
       ${m === 'own' ? `<button class="main" data-x="share">生成我的专属链接</button>` : ''}
       ${m === 'shared' || m === 'demo' ? `<a class="main" href="/${m === 'demo' ? '#make' : ''}" data-x="mine">${m === 'demo' ? '生成我自己的' : '我也要一份'}</a>` : ''}
-      <button data-x="zip">下载全部图片</button><button data-x="long">只要长图</button><button data-x="card">方形小卡</button>
+      <i></i><button data-x="zip">下载全部图片</button><button data-x="long">只要长图</button><button data-x="card">方形小卡</button>
     </div>
-    <div class="rd-link"><input readonly aria-label="专属链接"><button data-x="copy" class="rd-acts-btn" style="border:1.5px solid currentColor;padding:10px 16px">复制</button></div>
-    ${m === 'own' ? `<p class="rd-small">和朋友比：<button data-x="json">存下我的数字</button> 发给 TA，再 <button data-x="vs">导入 TA 的数字</button>，会多出一版对比。</p><input type="file" accept=".json,application/json" hidden data-x="vsfile">` : ''}
+    <div class="rd-link"><input readonly aria-label="专属链接"><button data-x="copy">复制</button></div>
+    ${m === 'own' ? `<p class="rd-small">和朋友比：<button data-x="json">存下我的数字</button> 发给 TA，再 <button data-x="vs">导入 TA 的数字</button>，会多出一页对比。</p><input type="file" accept=".json,application/json" hidden data-x="vsfile">` : ''}
     <p class="rd-small" data-x="note">${linkId && k[linkId] ? `这个链接是你生成的。<button data-x="delete">删除这个链接</button>` : ''}</p>
   </div></div>`;
     if (state.link) showLink(state.link);
-    pictures().then(r => { const c = $('.rd-card'); if (c) c.innerHTML = `<img src="${r.card}" alt="方形小卡">`; });
+    const theme = state.theme;
+    pictures().then(r => {   // two pages fanned out behind the square card
+      const f = $('.rd-fan'), last = Math.min(r.pages.length, 9) - 1;
+      if (!f || theme !== state.theme) return;
+      f.innerHTML = `<img class="pg l" src="${r.pages[0]}" alt=""><img class="pg r" src="${r.pages[last]}" alt=""><img class="cd" src="${r.card}" alt="方形小卡">`;
+      requestAnimationFrame(() => requestAnimationFrame(() => f.classList.add('in')));
+    });
     const x = n => $(`[data-x="${n}"]`);
     const name = ext => `token-${state.summary.year}-${state.theme}${ext}`;
     x('zip').onclick = async () => {
@@ -231,7 +248,7 @@ const Reader = (() => {
       showLink(state.link);
       $('[data-x="note"]').innerHTML = `上传的只有日期、钟点、模型和 Token 数，以及这张小卡。<button data-x="delete">删除这个链接</button>`;
       $('[data-x="delete"]').onclick = remove;
-      if (navigator.share && matchMedia('(hover: none)').matches) navigator.share({url: state.link, title: 'Token 时报 · 我的年度号外'}).catch(() => {});
+      if (navigator.share && matchMedia('(hover: none)').matches) navigator.share({url: state.link, title: 'Token 时报 · 我的年度报告'}).catch(() => {});
     } catch (e) { b.textContent = '生成我的专属链接'; b.disabled = false; $('[data-x="note"]').textContent = e.message; }
   }
 
@@ -241,7 +258,7 @@ const Reader = (() => {
     if (res.status === 204 || res.status === 404) {
       const k = keys(); delete k[id]; saveKeys(k);
       state.link = null; state.sharedId = null;
-      $('[data-x="note"]').textContent = '链接已删除，现在点开会是「找不到这份号外」。';
+      $('[data-x="note"]').textContent = '链接已删除，现在点开会是「找不到这份报告」。';
       $('.rd-link')?.classList.remove('show');
       const b = $('[data-x="share"]'); if (b) { b.textContent = '生成我的专属链接'; b.disabled = false; }
     } else $('[data-x="note"]').textContent = '删除失败，过一会儿再试。';
@@ -262,7 +279,7 @@ const Reader = (() => {
     root.hidden = false;
     document.documentElement.style.overflow = 'hidden';
     const y = state.summary.year;
-    $('.rd-label').textContent = {own: `你的 ${y} 年度号外`, demo: '示例 · 虚构读者', shared: `一位读者的 ${y} 年度号外`}[state.mode];
+    $('.rd-label').textContent = {own: `你的 ${y} 年度报告`, demo: '示例 · 虚构读者', shared: `一位读者的 ${y} 年度报告`}[state.mode];
     $('[data-a="close"]').hidden = state.mode === 'shared';
     if (state.mode === 'shared' && keys()[state.id]) state.link = location.href.split('#')[0];
     const days = state.summary.records.filter(r => r.date.startsWith(String(y))).map(r => r.date).sort();

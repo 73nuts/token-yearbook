@@ -69,16 +69,19 @@ body{background:var(--bg);color:var(--fg);font-family:var(--latin),'Noto Serif S
 .vs b{font-family:var(--display);font-weight:var(--hero-w);font-size:44px;color:var(--muted)}
 .vs b.w{color:var(--fg)}
 .p.card{height:1080px}
-.cardtop{display:flex;align-items:center;gap:56px}
-.card .swatch{width:300px;height:300px;margin:0;flex:none}
-.card .title{font-size:128px}
-.card .en{font-size:48px;margin-top:8px}
-.card .sub{margin-top:44px}
-.card .body{justify-content:center}
-.cardnums{display:grid;grid-template-columns:repeat(3,auto);justify-content:start;gap:72px;margin-top:52px}
-.cardnums div{display:flex;flex-direction:column;gap:10px}
+.card .deco{top:-270px}
+.card .body{justify-content:flex-start!important;padding-top:40px!important;padding-bottom:0!important;align-items:flex-start!important;text-align:left!important}
+.card .label{display:flex;align-items:center;gap:20px;margin-bottom:30px}
+.card .label b{font:var(--zh-head-w) 26px/1 'Noto Serif SC',serif;letter-spacing:.04em;padding:11px 20px;border-radius:999px;background:var(--fg);color:var(--bg)}
+.cardtop{display:flex;align-items:center;gap:44px}
+.card .swatch{width:220px;height:220px;margin:0;flex:none}
+.card .title{font-size:176px;line-height:1}
+.card .en{font-size:52px;margin-top:8px}
+.card .sub{margin-top:30px}
+.cardnums{display:grid;grid-template-columns:repeat(3,auto);justify-content:start;gap:64px;margin-top:44px}
+.cardnums div{display:flex;flex-direction:column;gap:8px}
 .cardnums span{font:var(--zh-w) 26px/1 'Noto Serif SC',serif;color:var(--muted)}
-.cardnums .gv{font-size:84px}
+.cardnums .gv{font-size:104px!important}
 .gt .dot{display:inline-block;width:.62em;height:.62em;border-radius:50%;margin-right:.3em;vertical-align:.02em}
 
 .deco{position:absolute;inset:0;z-index:1;pointer-events:none}
@@ -98,7 +101,6 @@ body{background:var(--bg);color:var(--fg);font-family:var(--latin),'Noto Serif S
 [data-theme=sunset] .run{letter-spacing:.04em;text-transform:none;font-size:28px;color:var(--fg)}
 [data-theme=sunset] .body{justify-content:flex-start;padding-top:60px}
 [data-theme=sunset] .glance-page .body,[data-theme=sunset] .colour-page .body,[data-theme=sunset] .vs-page .body{padding-top:40px}
-[data-theme=sunset] .card .body{justify-content:center;padding-top:0}
 [data-theme=sunset] .hero .u{font-weight:400}
 [data-theme=sunset] .gv{font-size:92px}
 [data-theme=sunset] .m .bar i{background:#FFD36B}
@@ -106,7 +108,6 @@ body{background:var(--bg);color:var(--fg);font-family:var(--latin),'Noto Serif S
 [data-theme=sunset] .swatch{box-shadow:0 0 0 6px rgba(255,246,236,.9)}
 [data-theme=sunset] .legend i{border-color:rgba(255,246,236,.8)}
 [data-theme=sunset] .foot{color:var(--fg)}
-[data-theme=sunset] .card .cta{color:#2A0E45}
 
 /* ---------- Candy: a bowl of sweets. Lilac to peach, fat Didone numerals in indigo, glossy balls sized by the data ---------- */
 [data-theme=candy]{--bg:#EADFFF;--fg:#1D1147;--muted:rgba(29,17,71,.68);--rule:rgba(29,17,71,.2);--accent:#FF4B7D;
@@ -116,7 +117,6 @@ body{background:var(--bg);color:var(--fg);font-family:var(--latin),'Noto Serif S
 [data-theme=candy] .run{letter-spacing:.04em;text-transform:none;font-size:28px;font-weight:600;color:var(--fg)}
 [data-theme=candy] .body{justify-content:flex-start;padding-top:60px}
 [data-theme=candy] .glance-page .body,[data-theme=candy] .colour-page .body,[data-theme=candy] .vs-page .body{padding-top:40px}
-[data-theme=candy] .card .body{justify-content:center;padding-top:0}
 [data-theme=candy] .label{font-weight:700;letter-spacing:.06em}
 [data-theme=candy] .gv{font-size:92px}
 [data-theme=candy] .m{font-weight:600}
@@ -134,15 +134,13 @@ body{background:var(--bg);color:var(--fg);font-family:var(--latin),'Noto Serif S
 [data-theme=garden] .run{letter-spacing:.04em;text-transform:none;font-size:30px;font-weight:600;color:var(--fg)}
 [data-theme=garden] .body{justify-content:flex-start;padding-top:56px}
 [data-theme=garden] .glance-page .body,[data-theme=garden] .colour-page .body,[data-theme=garden] .vs-page .body{padding-top:36px}
-[data-theme=garden] .card .body{justify-content:center;padding-top:0}
 [data-theme=garden] .hero .u{font-size:.25em;font-weight:600}
 [data-theme=garden] .m{font-weight:600}
 [data-theme=garden] .m .bar i{background:linear-gradient(90deg,#FF4F93,#FFB52E)}
 [data-theme=garden] .tags span{background:#fff;border-color:transparent;font-weight:600}
 [data-theme=garden] .tags span:first-child{background:var(--fg);color:#fff}
 [data-theme=garden] .swatch{box-shadow:0 0 0 8px #fff,0 18px 30px -8px rgba(15,61,46,.35)}
-[data-theme=garden] .foot{color:#F6FFDC}
-[data-theme=garden] .card .foot{color:var(--fg)}
+[data-theme=garden] .foot,[data-theme=garden] .cta{color:#F6FFDC}
 
 /* ---------- Sky: a clear afternoon. Deep to light blue, white numerals, balloons that fly higher the more was used ---------- */
 [data-theme=sky]{--bg:#2A6BFF;--fg:#fff;--muted:rgba(255,255,255,.88);--rule:rgba(255,255,255,.4);--accent:#FFD84A;
@@ -152,7 +150,6 @@ body{background:var(--bg);color:var(--fg);font-family:var(--latin),'Noto Serif S
 [data-theme=sky] .run{letter-spacing:.04em;text-transform:none;font-size:28px;font-weight:600;color:#fff}
 [data-theme=sky] .body{justify-content:flex-start;padding-top:60px}
 [data-theme=sky] .glance-page .body,[data-theme=sky] .colour-page .body,[data-theme=sky] .vs-page .body{padding-top:40px}
-[data-theme=sky] .card .body{justify-content:center;padding-top:0}
 [data-theme=sky] .hero{font-style:italic}
 [data-theme=sky] .hero .u{font-style:normal}
 [data-theme=sky] .gv{font-size:92px}
@@ -162,8 +159,7 @@ body{background:var(--bg);color:var(--fg);font-family:var(--latin),'Noto Serif S
 [data-theme=sky] .tags span:first-child{background:#FFD84A;border-color:#FFD84A;color:#0B2E7A}
 [data-theme=sky] .swatch{box-shadow:0 0 0 8px #fff,0 20px 34px -8px rgba(6,24,110,.5)}
 [data-theme=sky] .legend i{border-color:#fff}
-[data-theme=sky] .foot{color:#0B2E7A;font-weight:600}
-[data-theme=sky] .card .foot{color:#fff}
+[data-theme=sky] .foot,[data-theme=sky] .cta{color:#0B2E7A;font-weight:600}
 
 /* ---------- Citrus: a cutting board in the sun. Lemon to tangerine, dark-rind numerals, fruit slices sized by the data ---------- */
 [data-theme=citrus]{--bg:#FFD23F;--fg:#2B1200;--muted:rgba(43,18,0,.74);--rule:rgba(43,18,0,.24);--accent:#E8430A;
@@ -173,13 +169,13 @@ body{background:var(--bg);color:var(--fg);font-family:var(--latin),'Noto Serif S
 [data-theme=citrus] .run{letter-spacing:.04em;text-transform:none;font-size:30px;color:var(--fg)}
 [data-theme=citrus] .body{justify-content:flex-start;padding-top:60px}
 [data-theme=citrus] .glance-page .body,[data-theme=citrus] .colour-page .body,[data-theme=citrus] .vs-page .body{padding-top:40px}
-[data-theme=citrus] .card .body{justify-content:center;padding-top:0}
 [data-theme=citrus] .gv{font-size:92px}
 [data-theme=citrus] .m .bar i{background:linear-gradient(90deg,#E8430A,#59B82A)}
 [data-theme=citrus] .tags span{background:#FFF6D6;border-color:transparent;font-weight:600}
 [data-theme=citrus] .tags span:first-child{background:var(--fg);color:#FFF27A}
 [data-theme=citrus] .swatch{box-shadow:0 0 0 8px #FFF6D6,0 0 0 16px #FF8A00,0 22px 30px -6px rgba(120,50,0,.4)}
-[data-theme=citrus] .colour-page .swatch,[data-theme=citrus] .card .swatch{margin-left:16px;margin-top:16px}
+[data-theme=citrus] .colour-page .swatch{margin-left:16px;margin-top:16px}
+[data-theme=citrus] .card .swatch{margin:16px}
 [data-theme=citrus] .foot{color:var(--fg)}
 
 /* ---------- Vinyl: the year pressed on a record. Coral to magenta sleeve, cream numerals, grooves cut from the twelve months ---------- */
@@ -190,7 +186,6 @@ body{background:var(--bg);color:var(--fg);font-family:var(--latin),'Noto Serif S
 [data-theme=vinyl] .run{letter-spacing:.04em;text-transform:none;font-size:30px;color:var(--fg)}
 [data-theme=vinyl] .body{justify-content:flex-start;padding-top:52px}
 [data-theme=vinyl] .glance-page .body,[data-theme=vinyl] .colour-page .body,[data-theme=vinyl] .vs-page .body{padding-top:40px}
-[data-theme=vinyl] .card .body{justify-content:center;padding-top:0}
 [data-theme=vinyl] .hero{margin-left:-8px}
 [data-theme=vinyl] .hero .u{font-size:.24em}
 [data-theme=vinyl] .m .bar i{background:#FFD84A}
@@ -207,7 +202,6 @@ body{background:var(--bg);color:var(--fg);font-family:var(--latin),'Noto Serif S
   --cell-off:rgba(255,255,255,.09);--cell-on:var(--c);--cell-r:50%;--bar-h:18px;--bar-off:rgba(255,255,255,.1);--bar-r:9px}
 [data-theme=aura] .body{justify-content:flex-start;padding-top:72px}
 [data-theme=aura] .glance-page .body,[data-theme=aura] .colour-page .body,[data-theme=aura] .vs-page .body{padding-top:44px}
-[data-theme=aura] .card .body{justify-content:center;padding-top:0}
 [data-theme=aura] .run{letter-spacing:.04em;text-transform:none;font-size:28px}
 [data-theme=aura] .label{letter-spacing:.04em;color:rgba(245,245,247,.78)}
 [data-theme=aura] .hero .u{font-size:.26em}
@@ -486,9 +480,10 @@ const DRAW = { aura, sunset, candy, garden, sky, citrus, vinyl };
 const ornament = (q, i) => DRAW[THEME] ? DRAW[THEME](q, i) : '';
 const header = (q, i, n) => `<header class="run"><span>Token Annual · ${D.year}</span><span><i>${q.title}</i>&nbsp;&nbsp;${two(i + 1)} / ${two(n)}</span></header>`;
 if (CARD) {
-  const nums = [[`${tv}<span class="u">${tu}</span>`, 'Token'], [`${D.active_days}<span class="u">天</span>`, '打开过它'],
-    D.latest ? [clock(D.latest.time), '最晚的一次'] : [`${D.streak.days}<span class="u">天</span>`, '最长连着用']];
-  document.getElementById('book').innerHTML = `<section class="p grain left card"><header class="run"><span>Token Annual · ${D.year}</span><span><i>My Colour</i></span></header><div class="body"><div class="label">我的 ${D.year} 年度颜色${C.rule ? ' · 稀有' : ''}</div><div class="cardtop"><div class="swatch" style="--c:${C.hex}"></div><div><div class="title">${C.name}</div><div class="en">${C.en}</div></div></div><div class="sub">${C.line.replace('。', '。<br>')}</div><div class="cardnums">${nums.map(([v, k]) => `<div><b class="gv">${v}</b><span>${k}</span></div>`).join('')}</div></div><footer class="foot"><span class="cta">你是什么颜色？${REPO}</span></footer></section>`;
+  const nums = [[`${tv}<span class="u">${tu}</span>`, 'Token'], [`${D.active_days}<span class="u">天</span>`, '上线'],
+    D.latest ? [clock(D.latest.time), '最晚的一次'] : [`${D.streak.days}<span class="u">天</span>`, '最长连签']];
+  // The square card carries the same scene as the Total page, slid up so its lower 1080 px show.
+  document.getElementById('book').innerHTML = `<section class="p grain left card">${ornament({ title: 'The Total', cls: '' }, 0)}<header class="run"><span>Token Annual · ${D.year}</span><span><i>My Colour</i></span></header><div class="body"><div class="label">我的 ${D.year} 年度颜色${C.rule ? ' · 稀有' : ''}<b>${C.nick}</b></div><div class="cardtop"><div class="swatch"></div><div><div class="title">${C.name}</div><div class="en">${C.en}</div></div></div><div class="cardnums">${nums.map(([v, k]) => `<div><b class="gv">${v}</b><span>${k}</span></div>`).join('')}</div></div><footer class="foot"><span class="cta">你是什么颜色？${REPO}</span></footer></section>`;
 } else document.getElementById('book').innerHTML = pages.map((q, i) => `<section class="p grain left ${q.cls}">${ornament(q, i)}${header(q, i, pages.length)}<div class="body">${q.body}</div><footer class="foot">${q.foot}</footer></section>`).join('');
 }
 </script>
