@@ -7,7 +7,8 @@ and counted; a tool whose logs are missing is reported as missing, never estimat
 Sources:
   Claude Code  ~/.claude/projects/**/*.jsonl (and $CLAUDE_CONFIG_DIR/projects)
                one assistant message per (message.id, requestId); the same message can be written
-               several times (streamed blocks, resumed sessions), so the last copy wins.
+               several times (streamed blocks, resumed sessions), some copies with all-zero usage,
+               so the copy with the most tokens wins, the earliest on a tie. File order never matters.
   Codex        ~/.codex/sessions/**/*.jsonl (and $CODEX_HOME/sessions)
                token_count events carry a running total per session; usage is the increase.
 """
@@ -61,9 +62,11 @@ def claude(year):
                     t = local(o['timestamp'])
                     if t.year != year:
                         continue
-                    msgs[(m.get('id'), o.get('requestId'))] = (t, m['model'], (
-                        int(u.get('input_tokens') or 0), int(u.get('output_tokens') or 0),
-                        int(u.get('cache_read_input_tokens') or 0), int(u.get('cache_creation_input_tokens') or 0)))
+                    n = (int(u.get('input_tokens') or 0), int(u.get('output_tokens') or 0),
+                         int(u.get('cache_read_input_tokens') or 0), int(u.get('cache_creation_input_tokens') or 0))
+                    key, have = (m.get('id'), o.get('requestId')), msgs.get((m.get('id'), o.get('requestId')))
+                    if have is None or (sum(n), have[0]) > (sum(have[2]), t):
+                        msgs[key] = (t, m['model'], n)
                 except (ValueError, KeyError, TypeError, AttributeError):
                     bad += 1
     events = [(t, model, *n, sum(n)) for t, model, n in msgs.values()]
