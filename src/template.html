@@ -494,7 +494,7 @@ if (CARD) {
     D.latest ? [clock(D.latest.time), '最晚的一次'] : [`${D.streak.days}<span class="u">天</span>`, '最长连签']];
   // The square card carries the same scene as the Total page, slid up so its lower 1080 px show.
   document.getElementById('book').innerHTML = `<section class="p grain left card">${ornament({ title: 'The Total', cls: '' }, 0)}<header class="run"><span>Token Annual · ${D.year}</span><span><i>My Colour</i></span></header><div class="body"><div class="label">我的 ${D.year} 年度颜色${C.rule ? ' · 稀有' : ''}<b>${C.nick}</b></div><div class="cardtop"><div class="swatch"></div><div><div class="title">${C.name}</div><div class="en">${C.en}</div></div></div><div class="cardnums">${nums.map(([v, k]) => `<div><b class="gv">${v}</b><span>${k}</span></div>`).join('')}</div></div><footer class="foot"><span class="cta">你是什么颜色？${REPO}</span></footer></section>`;
-} else document.getElementById('book').innerHTML = (location.hash === '#last-page' ? pages.slice(-1) : pages).map((q, i, shown) => `<section class="p grain left ${q.cls}">${ornament(q, i += pages.length - shown.length)}${header(q, i, pages.length)}<div class="body">${q.body}</div><footer class="foot">${q.foot}</footer></section>`).join('');
+} else document.getElementById('book').innerHTML = pages.slice(+(location.hash.match(/^#from-(\d+)$/) || [0, 1])[1] - 1).map((q, i, shown) => `<section class="p grain left ${q.cls}">${ornament(q, i += pages.length - shown.length)}${header(q, i, pages.length)}<div class="body">${q.body}</div><footer class="foot">${q.foot}</footer></section>`).join('');
 }
 </script>
 </body>
