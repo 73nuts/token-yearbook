@@ -349,7 +349,7 @@ const deco = (q, i) => {
 const WEEK = '日一二三四五六';
 const header = (q, i, n) => THEME !== 'press'
   ? `<header class="run"><span>Token Annual · ${D.year}</span><span><i>${q.title}</i>&nbsp;&nbsp;${two(i + 1)} / ${two(n)}</span></header>`
-  : `<header class="run"><div class="mast"><h1>Token 日报<small>The Token Daily</small></h1>${i === 0 ? '<span class="stamp">年度号外</span>' : ''}</div><div class="dateline"><span>${D.year} 年 ${md(D.last)} · 星期${WEEK[new Date(D.last).getDay()]}</span><span>${q.title} · 第 ${two(i + 1)} 版</span><span>本报只读用量，不读聊天</span></div></header>`;
+  : `<header class="run"><div class="mast"><h1>Token 时报<small>The Token Times</small></h1>${i === 0 ? '<span class="stamp">年度号外</span>' : ''}</div><div class="dateline"><span>${D.year} 年 ${md(D.last)} · 星期${WEEK[new Date(D.last).getDay()]}</span><span>${q.title} · 第 ${two(i + 1)} 版</span><span>本报只读用量，不读聊天</span></div></header>`;
 function halftone(w, h, seed) {
   // twelve columns of dots, one per month; dot size follows that month's usage, pink over blue, off register
   const m = D.monthly, max = Math.max(...m) || 1, cols = 12, rows = Math.floor(h / (w / cols)), step = w / cols;
@@ -364,7 +364,7 @@ function halftone(w, h, seed) {
 const briefs = () => {
   // the lower half of the front page: three short news items, all from the data
   const items = [
-    [`本报讯`, `${md(D.peak.date)}，一位用户与 AI 交谈 ${yi(D.peak.tokens).join(' ')} Token，为全年之最，是其平日的 ${C.burst.toFixed(1)} 倍。当事人未透露当天发生了什么。`],
+    [`本报讯`, `${md(D.peak.date)}，一位用户与 AI 交谈 ${yi(D.peak.tokens).join(' ')} Token，为全年之最${C.burst >= 1.5 ? `，是其平日的 ${C.burst.toFixed(1)} 倍` : ''}。当事人未透露当天发生了什么。`],
     D.latest ? [`夜间新闻`, `${md(D.latest.date)}凌晨 ${clock(D.latest.time)}，该用户仍未入睡。${D.night != null ? `统计显示，其全年 ${Math.round(D.night * 100)}% 的 Token 用于凌晨。` : ''}`] : null,
     [`年度颜色`, `经本报测算，该用户的 ${D.year} 年度颜色为「${C.name}」${C.rule ? '，属稀有色' : ''}。你是什么颜色？${REPO}`],
   ].filter(Boolean);
