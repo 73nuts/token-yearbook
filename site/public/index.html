@@ -7,7 +7,7 @@
 <meta name="description" content="读一下你电脑里 Claude Code 和 Codex 的使用记录，三十秒做成九张能晒的图：第一次见面是哪天，最晚熬到几点，你是什么颜色。只在你的浏览器里算，不点分享就什么都不上传。">
 <meta property="og:title" content="你和 AI 的年度报告">
 <meta property="og:description" content="九张图，一种年度颜色，其中三种稀有。">
-<meta property="og:image" content="https://tokens.fatecandle.com/img/press/card.jpg">
+<meta property="og:image" content="https://tokens.fatecandle.com/img/aura/card.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#000000">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%23000'/><text x='16' y='24' text-anchor='middle' font-family='Georgia,serif' font-size='22' fill='%23fff'>T</text></svg>">
@@ -28,11 +28,11 @@
   h2 { font-size: clamp(32px, 4.6vw, 68px); }
   .sub { color: var(--dim); font-size: clamp(16px, 1.35vw, 19px); max-width: 34em; text-wrap: pretty; }
 
-  nav { position: absolute; inset: 0 0 auto; z-index: 3; display: flex; justify-content: space-between; align-items: center; padding: 20px var(--pad); font-size: 15px; }
-  nav .mark { font-size: 20px; text-decoration: none; letter-spacing: .01em; }
-  nav .mark span { font-family: 'Instrument Serif', serif; font-size: 1.18em; }
-  nav a:last-child { color: var(--dim); text-decoration: none; }
-  nav a:last-child:hover { color: var(--fg); }
+  .topbar { position: absolute; inset: 0 0 auto; z-index: 3; display: flex; justify-content: space-between; align-items: center; padding: 20px var(--pad); font-size: 15px; }
+  .topbar .mark { font-size: 20px; text-decoration: none; letter-spacing: .01em; }
+  .topbar .mark span { font-family: 'Instrument Serif', serif; font-size: 1.18em; }
+  .topbar a:last-child { color: var(--dim); text-decoration: none; }
+  .topbar a:last-child:hover { color: var(--fg); }
 
   /* ---- first screen ---- */
   .hero { position: relative; min-height: 100svh; display: flex; flex-direction: column; overflow: hidden; }
@@ -103,7 +103,7 @@
   /* ---- year colours: nine bars breathing in a wave ---- */
   .hue { padding: clamp(80px, 14svh, 170px) var(--pad) clamp(70px, 12svh, 150px); text-align: center; display: grid; justify-items: center; }
   .wave { display: flex; justify-content: center; align-items: center; gap: clamp(6px, 1.6vw, 22px); height: min(44svh, 400px); width: 100%; margin: clamp(34px, 6svh, 64px) 0 clamp(26px, 4svh, 44px); }
-  .wave button { width: clamp(24px, 6.2vw, 84px); height: 34%; border-radius: 999px; background: var(--c); box-shadow: 0 0 0 1px rgba(255,255,255,.14) inset; animation: wave 3.8s ease-in-out infinite; animation-delay: calc(var(--i) * -.42s); transition: opacity .3s; }
+  .wave button { width: clamp(24px, 6.2vw, 84px); height: 34%; border-radius: 999px; background: linear-gradient(160deg, var(--c), var(--c2)); box-shadow: 0 0 0 1px rgba(255,255,255,.14) inset; animation: wave 3.8s ease-in-out infinite; animation-delay: calc(var(--i) * -.42s); transition: opacity .3s; }
   @keyframes wave { 50% { height: 100%; } }
   .wave.held button { animation-play-state: paused; opacity: .28; }
   .wave.held button[aria-pressed=true] { opacity: 1; height: 100% !important; box-shadow: 0 0 0 1px rgba(255,255,255,.2) inset, 0 0 80px 6px color-mix(in srgb, var(--c) 60%, transparent); }
@@ -131,7 +131,7 @@
   .cli { margin-top: clamp(60px, 10svh, 110px); width: min(880px, 100%); font-size: 14.5px; color: var(--faint); }
   pre.cmd { font: 13.5px/1.7 ui-monospace, Menlo, monospace; border: 1px solid var(--line); border-radius: 12px; padding: 14px 18px; white-space: pre-wrap; word-break: break-all; margin: 10px 0; cursor: pointer; color: var(--dim); text-align: left; }
   pre.cmd:hover { border-color: var(--faint); color: var(--fg); }
-  footer { display: flex; justify-content: space-between; gap: 10px 24px; flex-wrap: wrap; padding: 22px var(--pad) 44px; font-size: 13px; color: var(--faint); border-top: 1px solid var(--line); }
+  .base { display: flex; justify-content: space-between; gap: 10px 24px; flex-wrap: wrap; padding: 22px var(--pad) 44px; font-size: 13px; color: var(--faint); border-top: 1px solid var(--line); }
 
   @media (max-width: 820px) {
     :root { --ch: min(34svh, 300px); }
@@ -147,12 +147,12 @@
 </style>
 </head>
 <body>
-<nav><a class="mark" href="/"><span>Token</span> 时报</a><a href="https://github.com/73nuts/token-yearbook">GitHub</a></nav>
+<nav class="topbar"><a class="mark" href="/"><span>Token</span> 时报</a><a href="https://github.com/73nuts/token-yearbook">GitHub</a></nav>
 
 <section class="hero" id="box">
   <div class="pitch">
     <h1>你和 AI 的 <span class="yr">2026</span> 年度报告</h1>
-    <p class="sub">读一下你电脑里 Claude Code 和 Codex 的使用记录，三十秒做成九张能晒的图：第一次见面是哪天，最晚熬到几点，你是什么颜色。</p>
+    <p class="sub">读一下你电脑里 Claude Code 和 Codex 的使用记录，三十秒出九张能晒的图：哪天最上头，最晚熬到几点，你是什么颜色。</p>
     <div class="acts">
       <span class="desk"><button class="go" id="go">生成我的年度报告</button></span>
       <button class="demo ghost">先看一份示例</button>
@@ -171,7 +171,7 @@
 </section>
 
 <section class="ask" aria-label="三十秒后，你会知道这些">
-  <p class="lead">三十秒后，你会知道</p>
+  <p class="lead">三十秒后，真相大白</p>
   <div class="row"><div class="run" data-v="-46"></div></div>
   <div class="row hollow"><div class="run" data-v="38"></div></div>
   <div class="row"><div class="run" data-v="-54"></div></div>
@@ -179,11 +179,11 @@
 
 <section class="wall" id="wall">
   <div class="plane" id="plane"></div>
-  <div class="cap"><h2>同一年，六种印法</h2><p class="sub">九页一套，样式随时换。点任何一页，从头翻一遍示例。</p></div>
+  <div class="cap"><h2>同一年，换着印</h2><p class="sub">九页一套，样式随时换。点一下，把示例从头翻一遍。</p></div>
 </section>
 
 <section class="hue">
-  <h2>最后一页，是你的颜色</h2>
+  <h2>最后一页，认领你的颜色</h2>
   <div class="wave" id="wave" role="group" aria-label="九种年度颜色"></div>
   <div class="who" id="who" aria-live="polite"></div>
 </section>
@@ -191,7 +191,7 @@
 <section class="read">
   <div>
     <h2>它只读这四样</h2>
-    <p><b>日期、钟点、模型、Token 数。</b>聊天内容、代码和文件路径，一个字都不读。</p>
+    <p><b>日期、钟点、模型、Token 数。</b>聊了什么、写了什么代码、文件叫什么，一个字都不看。</p>
     <p>全在这个浏览器标签页里算，不用登录。你自己点「生成我的专属链接」，才会上传这几样数字和一张小卡，生成的那台电脑上随时能删。</p>
   </div>
   <div class="feed" aria-hidden="true">
@@ -201,19 +201,19 @@
 </section>
 
 <section class="last">
-  <h2>你的 <span class="yr">2026</span>，三十秒就好</h2>
+  <h2>你的 <span class="yr">2026</span>，三十秒见分晓</h2>
   <div class="acts">
     <span class="desk"><button class="go" id="go2">生成我的年度报告</button></span>
     <button class="demo ghost">先看一份示例</button>
   </div>
-  <p class="fine">做完还能把数字发给朋友，互相导入，多出一页对比。</p>
+  <p class="fine">做完把数字发给朋友，互相导入，还能多出一页 PK。</p>
   <div class="cli">喜欢命令行？一行就够，需要 Python 3 和 Chrome，出的图和网页上一样。
     <pre class="cmd" id="cmd" title="点一下复制">git clone https://github.com/73nuts/token-yearbook && cd token-yearbook && python3 yearbook.py</pre>
     开源，MIT 许可：<a href="https://github.com/73nuts/token-yearbook">github.com/73nuts/token-yearbook</a>
   </div>
 </section>
 
-<footer><span>Token 时报，tokens.fatecandle.com</span><span>支持 Claude Code 和 Codex，金额按 Anthropic 公开价折算</span></footer>
+<footer class="base"><span>Token 时报，tokens.fatecandle.com</span><span>支持 Claude Code 和 Codex，金额按 Anthropic 公开价折算</span></footer>
 
 <script src="/app/app.js"></script>
 <script src="/app/reader.js"></script>
@@ -225,7 +225,7 @@
   const now = new Date(), YEAR = now.getMonth() === 0 ? now.getFullYear() - 1 : now.getFullYear();
   document.querySelectorAll('.yr').forEach(e => e.textContent = YEAR);
   const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const THEMES = ['press', 'noir', 'riso', 'cloth', 'zine', 'folio'];
+  const THEMES = ['aura', 'mist', 'orbit', 'flood', 'paper', 'ridge', 'ticket'];
 
   // the maker: read the logs here, then open the full-screen reader
   let files = [];
@@ -274,8 +274,8 @@
   // First screen: real sample pages on a slowly turning ring. Drag to spin, click a page to read
   // the sample in that style.
   {
-    const stage = $('stage'), ring = $('ring'), N = 18, step = 360 / N;
-    ring.innerHTML = Array.from({length: N}, (_, i) => `<div class="card" data-t="${THEMES[i % 6]}"><img src="/img/${THEMES[i % 6]}/t0${[1, 5, 9][(Math.floor(i / 6) + i) % 3]}.jpg" alt="" draggable="false"><i></i></div>`).join('');
+    const stage = $('stage'), ring = $('ring'), N = 21, step = 360 / N;
+    ring.innerHTML = Array.from({length: N}, (_, i) => `<div class="card" data-t="${THEMES[i % 7]}"><img src="/img/${THEMES[i % 7]}/t0${[1, 5, 9, 2, 6][i % 5]}.jpg" alt="" draggable="false"><i></i></div>`).join('');
     const cards = [...ring.children];
     let R = 0, rot = 14, vel = still ? 0 : -90, drag = null, last = performance.now();
     const measure = () => {
@@ -318,12 +318,12 @@
   // Three lines of questions that never stop; they run faster while the page is being scrolled.
   {
     const ASK = [
-      ['第一次见面是哪天？', '一共聊了多少？', '哪一天聊得最凶？'],
-      ['最晚熬到几点？', '哪个模型陪你最久？', '连着多少天没停？'],
-      ['折成钱是多少？', '有多少是它在重读？', '你是什么颜色？'],
+      ['第一次搭话是哪天？', '一共聊了多少？', '哪天最上头？'],
+      ['最晚熬到几点？', '谁是你的本命模型？', '最长连签几天？'],
+      ['烧了多少钱？', '它重读了多少遍？', '你是什么颜色？'],
     ];
     const runs = [...document.querySelectorAll('.run')].map((el, k) => {
-      const once = ASK[k].map((q, i) => `<span>${q}</span><img src="/img/${THEMES[(k * 3 + i) % 6]}/t0${[1, 2, 5, 6, 7, 4, 8, 3, 9][k * 3 + i]}.jpg" alt="">`).join('');
+      const once = ASK[k].map((q, i) => `<span>${q}</span><img src="/img/${THEMES[(k * 3 + i) % 7]}/t0${[1, 2, 5, 6, 7, 4, 8, 3, 9][k * 3 + i]}.jpg" alt="">`).join('');
       el.innerHTML = once + once + once + once;
       return {el, v: +el.dataset.v, x: 0, w: 0};
     });
@@ -353,7 +353,7 @@
       if (e.isIntersecting && !built) {
         built = true;
         plane.innerHTML = Array.from({length: 8}, (_, c) => {
-          const t = THEMES[c % 6], pages = Array.from({length: 9}, (_, i) => `<img src="/img/${t}/t0${(i + c * 2) % 9 + 1}.jpg" alt="" decoding="async">`).join('');
+          const t = THEMES[c % 7], pages = Array.from({length: 9}, (_, i) => `<img src="/img/${t}/t0${(i + c * 2) % 9 + 1}.jpg" alt="" decoding="async">`).join('');
           return `<div class="col" data-t="${t}"><div class="lane">${pages}${pages}</div></div>`;
         }).join('');
       }
@@ -363,27 +363,27 @@
     wall.onclick = e => demo(e.target.closest('.col')?.dataset.t);
   }
 
-  // The nine year colours, as stats.js names them: [name, latin, hex, how you get it, its line, rare].
+  // The nine year colours, as stats.js names them: [name, latin, hex, hex2, nickname, how you get it, its line, rare].
   {
     const COLOURS = [
-      ['破晓蓝', 'Daybreak Blue', '#3D5AFE', '夜里写，连着很多天', '你见过很多次天亮。别人醒来的时候，你已经把事情做完了。'],
-      ['烟火橙', 'Firework Orange', '#FF6A2B', '夜里写，一阵猛冲', '平时安安静静，一点着就是一整夜。'],
-      ['月光银', 'Moonlight Silver', '#B9C2CF', '夜里写，不紧不慢', '不赶，不慌，夜里慢慢磨一件东西。'],
-      ['极光紫', 'Aurora Violet', '#8E5CFF', '连续用满 100 天', '别人在等灵感，你在等明天快点来。', 1],
-      ['鎏金', 'Molten Gold', '#E0A526', '一年用满 100 亿 Token', '量变，已经在变成质变。', 1],
-      ['黑曜石', 'Obsidian', '#2E2A3A', '三成以上的 Token 用在凌晨 0 点到 6 点', '夜色就是你的颜色。', 1],
-      ['常青绿', 'Evergreen', '#1F9D55', '白天写，连着很多天', '每天都写一点。能一直走下去的人，最后都走得很远。'],
-      ['闪电黄', 'Lightning Yellow', '#FFD12E', '白天写，一阵猛冲', '平时不声不响，认真起来一天顶一个月。'],
-      ['晴空蓝', 'Clear Sky', '#7CC4FF', '白天写，不紧不慢', '在白天，用清醒的脑子，做喜欢的事。'],
+      ['破晓蓝', 'Daybreak', '#3D5AFE', '#FF9E7A', '日出见证人', '夜里写，连着很多天', '日出你见过很多次，每次都是因为还没睡。'],
+      ['岩浆橙', 'Magma', '#FF4D1C', '#FFC24B', '一点就着', '夜里写，一阵猛冲', '平时没动静，一上头就是通宵。'],
+      ['月光银', 'Moonlight', '#E6ECF7', '#8A96B8', '深夜慢炖', '夜里写，不紧不慢', '不赶，不卷，夜里慢慢磨一件东西。'],
+      ['极光紫', 'Aurora', '#9B6BFF', '#2FE6C8', '日更之神', '连续用满 100 天', '一百多天没断更。别人靠灵感，你靠惯性。', 1],
+      ['鎏金', 'Liquid Gold', '#FFD98A', '#D08A1E', '百亿俱乐部', '一年用满 100 亿 Token', '量大，管饱，还在涨。', 1],
+      ['深空蓝', 'Deep Space', '#3B34C9', '#9D7BFF', '凌晨四点的主人', '三成以上的 Token 用在凌晨 0 点到 6 点', '太阳归别人，夜归你。', 1],
+      ['常青绿', 'Evergreen', '#12C46B', '#C6F55A', '打卡狂魔', '白天写，连着很多天', '每天都来一点，像给植物浇水。'],
+      ['闪电黄', 'High Voltage', '#FFF04A', '#FF9F1C', '死线战神', '白天写，一阵猛冲', '平时不响，死线前一天顶一个月。'],
+      ['晴空蓝', 'Clear Sky', '#6FBFFF', '#D3F3FF', '情绪稳定', '白天写，不紧不慢', '白天干活，晚上关机，稳得不像写代码的。'],
     ];
     const wave = $('wave');
-    wave.innerHTML = COLOURS.map(([n, , h], i) => `<button data-i="${i}" style="--c:${h};--i:${i}" aria-label="${n}" aria-pressed="false"></button>`).join('');
+    wave.innerHTML = COLOURS.map(([n, , h, h2], i) => `<button data-i="${i}" style="--c:${h};--c2:${h2};--i:${i}" aria-label="${n}" aria-pressed="false"></button>`).join('');
     const pick = i => {
       wave.classList.toggle('held', i >= 0);
       wave.querySelectorAll('button').forEach((b, k) => b.setAttribute('aria-pressed', k === i));
-      if (i < 0) { $('who').innerHTML = `<b>九种颜色，三种稀有</b><span class="lat">Nine colours, three of them rare</span><p>是哪一种，看你这一年怎么用。点一个看看。</p>`; return; }
-      const [n, latin, , how, line, rare] = COLOURS[i];
-      $('who').innerHTML = `<b>${n}</b><span class="lat">${latin}</span><p>${rare ? '<em>稀有</em>' : ''}<span>${how}</span></p><p>${line}</p>`;
+      if (i < 0) { $('who').innerHTML = `<b>九种颜色，三种稀有</b><span class="lat">Nine colours, three of them rare</span><p>你是哪种，数据说了算。点一个看看。</p>`; return; }
+      const [n, latin, , , nick, how, line, rare] = COLOURS[i];
+      $('who').innerHTML = `<b>${n}</b><span class="lat">${latin}</span><p><em>${rare ? '稀有 · ' : ''}${nick}</em><span>${how}</span></p><p>${line}</p>`;
     };
     wave.onclick = wave.onpointerover = e => { const b = e.target.closest('button'); if (b) pick(+b.dataset.i); };
     wave.onpointerleave = e => { if (e.pointerType === 'mouse') pick(-1); };

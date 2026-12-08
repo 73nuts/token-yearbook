@@ -4,7 +4,7 @@
 // 'shared' (opened from a /r/<id> link).
 
 const Reader = (() => {
-  const THEMES = [['press', '报纸号外'], ['riso', '双色孔版'], ['zine', '颗粒酸绿'], ['cloth', '布面烫金'], ['folio', '杂志纸'], ['noir', '黑底香槟金']];
+  const THEMES = [['aura', '黑底流光'], ['mist', '晨雾'], ['paper', '白卡'], ['orbit', '星轨'], ['ticket', '票根'], ['flood', '满屏'], ['ridge', '山脊']];
   const css = `
 .rd{position:fixed;inset:0;z-index:50;display:grid;grid-template-rows:auto auto 1fr auto;background:var(--rbg);color:var(--rfg);
   font-family:'Noto Serif SC','Songti SC',serif;transition:background .5s,color .5s;overscroll-behavior:contain}
@@ -257,7 +257,7 @@ const Reader = (() => {
   // opts: {summary, mode, theme?, friend?, id?, onClose?}
   async function open(opts) {
     if (!root) build();
-    state = {theme: 'press', friend: null, ...opts};
+    state = {theme: 'aura', friend: null, ...opts};
     onClose = opts.onClose; exportCache = {}; at = 0;
     root.hidden = false;
     document.documentElement.style.overflow = 'hidden';
@@ -267,6 +267,7 @@ const Reader = (() => {
     if (state.mode === 'shared' && keys()[state.id]) state.link = location.href.split('#')[0];
     const days = state.summary.records.filter(r => r.date.startsWith(String(y))).map(r => r.date).sort();
     $('.rd-range').textContent = `${days[0]} — ${days[days.length - 1]}`;
+    if (!THEMES.some(([t]) => t === state.theme)) state.theme = 'aura';   // a link saved in a style that no longer exists
     await setTheme(state.theme);
     go(0);
   }

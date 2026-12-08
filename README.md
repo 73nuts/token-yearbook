@@ -28,7 +28,7 @@ python3 yearbook.py --vs 朋友的summary.json
 
 ## 样式
 
-六套：Noir（黑底香槟金）、Folio（杂志纸）、Cloth（布面烫金）、Zine（颗粒纸加酸绿）、Press（报纸号外）、Riso（双色孔版）。只要一套就加 `--themes riso`。
+七套，每一套都跟着你的年度颜色变色：Aura（黑底流光）、Mist（晨雾）、Paper（白卡）、Orbit（星轨）、Ticket（票根）、Flood（满屏）、Ridge（山脊）。只要一套就加 `--themes orbit`。
 
 每套还有一张方形小卡 `card.jpg`，适合发 X 和即刻。
 

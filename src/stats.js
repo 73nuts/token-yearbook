@@ -117,24 +117,25 @@ function buildYear(summary, year) {
 // The closing page, after NetEase's "music colour + a prophecy": a colour everyone is glad to own.
 // Three rare colours come first, each behind a rule printed on the page; otherwise one of six,
 // picked by when you work (night or day) and how (long streaks, big bursts, or steady).
+// Each colour is a pair (hex -> hex2) so pages can draw it as light, plus a nickname people will
+// want to claim: [id, name, latin, hex, hex2, nickname, (rule,) line, prophecy].
 const RARE = [
-  ['aurora', '极光紫', 'Aurora Violet', '#8E5CFF', '连续用满 100 天',
-    '一百多天没停过。别人在等灵感，你在等明天快点来。', '2027 年，你会把坚持变成别人眼里的天赋。'],
-  ['obsidian', '黑曜石', 'Obsidian', '#2E2A3A', '三成以上的 Token 用在凌晨 0 点到 6 点',
-    '你的一年，有 {night}% 发生在凌晨。夜色就是你的颜色。', '2027 年，你在凌晨写下的东西，会在白天发光。'],
-  ['gold', '鎏金', 'Molten Gold', '#E0A526', '一年用满 100 亿 Token',
-    '这一年你用掉了 {total} Token。量变，已经在变成质变。', '2027 年，你花出去的每个 Token，都会连本带利回来。'],
+  ['aurora', '极光紫', 'Aurora', '#9B6BFF', '#2FE6C8', '日更之神', '连续用满 100 天',
+    '一百多天没断更。别人靠灵感，你靠惯性。', '2027 年，你的惯性会被人叫作天赋。'],
+  ['deep', '深空蓝', 'Deep Space', '#3B34C9', '#9D7BFF', '凌晨四点的主人', '三成以上的 Token 用在凌晨 0 点到 6 点',
+    '你的一年，有 {night}% 发生在凌晨。太阳归别人，夜归你。', '2027 年，你在凌晨写下的东西，会在白天发光。'],
+  ['gold', '鎏金', 'Liquid Gold', '#FFD98A', '#D08A1E', '百亿俱乐部', '一年用满 100 亿 Token',
+    '这一年烧掉 {total} Token。量大，管饱，还在涨。', '2027 年，烧出去的每个 Token，都会连本带利回来。'],
 ];
 const COMMON = {
-  'night long': ['dawn', '破晓蓝', 'Daybreak Blue', '#3D5AFE', '你见过很多次天亮。别人醒来的时候，你已经把事情做完了。', '2027 年，你熬过的夜，都会变成作品上线的那一天。'],
-  'night burst': ['firework', '烟火橙', 'Firework Orange', '#FF6A2B', '平时安安静静，一点着就是一整夜。', '2027 年会有一个晚上，你做出连自己都惊讶的东西。'],
-  'night steady': ['moon', '月光银', 'Moonlight Silver', '#B9C2CF', '不赶，不慌，夜里慢慢磨一件东西。', '2027 年，你慢慢磨的那件东西，会被很多人看见。'],
-  'day long': ['evergreen', '常青绿', 'Evergreen', '#1F9D55', '每天都写一点。能一直走下去的人，最后都走得很远。', '2027 年，你会把一件小事做成大事。'],
-  'day burst': ['lightning', '闪电黄', 'Lightning Yellow', '#FFD12E', '平时不声不响，认真起来一天顶一个月。', '2027 年，你的下一次爆发，会被更多人记住。'],
-  'day steady': ['sky', '晴空蓝', 'Clear Sky', '#7CC4FF', '在白天，用清醒的脑子，做喜欢的事。', '2027 年，好运会在一个普通的下午来找你。'],
+  'night long': ['dawn', '破晓蓝', 'Daybreak', '#3D5AFE', '#FF9E7A', '日出见证人', '日出你见过很多次，每次都是因为还没睡。', '2027 年，你熬过的夜，会变成上线的那一天。'],
+  'night burst': ['magma', '岩浆橙', 'Magma', '#FF4D1C', '#FFC24B', '一点就着', '平时没动静，一上头就是通宵。', '2027 年会有一个晚上，你做出让自己都愣住的东西。'],
+  'night steady': ['moon', '月光银', 'Moonlight', '#E6ECF7', '#8A96B8', '深夜慢炖', '不赶，不卷，夜里慢慢磨一件东西。', '2027 年，你慢慢磨的那件东西，会被很多人看见。'],
+  'day long': ['evergreen', '常青绿', 'Evergreen', '#12C46B', '#C6F55A', '打卡狂魔', '每天都来一点，像给植物浇水。', '2027 年，你会把一件小事浇成大树。'],
+  'day burst': ['volt', '闪电黄', 'High Voltage', '#FFF04A', '#FF9F1C', '死线战神', '平时不响，死线前一天顶一个月。', '2027 年，你的下一次爆发，会被更多人记住。'],
+  'day steady': ['sky', '晴空蓝', 'Clear Sky', '#6FBFFF', '#D3F3FF', '情绪稳定', '白天干活，晚上关机，稳得不像写代码的。', '2027 年，好运会在一个普通的下午来找你。'],
 };
-const PALETTE = [...RARE.map(c => ({id: c[0], name: c[1], hex: c[3], rare: true})),
-  ...Object.values(COMMON).map(c => ({id: c[0], name: c[1], hex: c[3], rare: false}))];
+const PALETTE = [...RARE, ...Object.values(COMMON)].map((c, i) => ({id: c[0], name: c[1], hex: c[3], hex2: c[4], rare: i < RARE.length}));
 
 // night: share of tokens used 00:00-05:59, or null when the summary has no hours.
 function colour(streak, latest, activeDays, total, peakTokens, cacheShare, lead, night) {
@@ -142,22 +143,22 @@ function colour(streak, latest, activeDays, total, peakTokens, cacheShare, lead,
   const nightly = night !== null ? night >= .15 : late;
   const burst = peakTokens / (total / activeDays);
   const rare = RARE.filter((c, i) => [streak >= 100, night !== null && night >= .3, total >= 1e10][i]);
-  let id, name, en, hex, rule = null, line, prophecy;
+  let id, name, en, hex, hex2, nick, rule = null, line, prophecy;
   if (rare.length) {
-    [id, name, en, hex, rule, line, prophecy] = rare[0];
+    [id, name, en, hex, hex2, nick, rule, line, prophecy] = rare[0];
     line = line.replace('{night}', night !== null ? Math.round(night * 100) : 0).replace('{total}', `${Math.round(total / 1e8)} 亿`);
   } else {
     const how = streak >= 30 ? 'long' : burst >= 4 ? 'burst' : 'steady';
-    [id, name, en, hex, line, prophecy] = COMMON[`${nightly ? 'night' : 'day'} ${how}`];
+    [id, name, en, hex, hex2, nick, line, prophecy] = COMMON[`${nightly ? 'night' : 'day'} ${how}`];
   }
   const tags = [];
   if (late) tags.push(`${+latest.slice(0, 2)}:${latest.slice(3, 5)} 才睡`);
-  if (streak >= 14) tags.push(`连更 ${streak} 天`);
+  if (streak >= 14) tags.push(`连签 ${streak} 天`);
   if (lead.share >= .35) tags.push(`${lead.name} 铁粉`);
-  if (burst >= 3) tags.push(`单日 ${burst.toFixed(1)} 倍爆发`);
+  if (burst >= 3) tags.push(`单日爆发 ${burst.toFixed(1)} 倍`);
   if (cacheShare >= .9) tags.push('上下文大户');
   if (activeDays >= 200) tags.push('全勤');
-  return {id, name, en, hex, line, prophecy, rule, tags: (tags.length ? tags : [`用了 ${activeDays} 天`]).slice(0, 3), burst, palette: PALETTE};
+  return {id, name, en, hex, hex2, nick, line, prophecy, rule, tags: (tags.length ? tags : [`用了 ${activeDays} 天`]).slice(0, 3), burst, palette: PALETTE};
 }
 
 if (typeof module !== 'undefined') module.exports = {buildYear};

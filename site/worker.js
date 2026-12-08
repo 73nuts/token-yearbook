@@ -10,7 +10,7 @@
 //   GET    /r/<id>             the report page, with the sharer's card as the link preview
 //   GET    /r/<id>/card.jpg
 
-const THEMES = ['press', 'riso', 'zine', 'cloth', 'folio', 'noir'];
+const THEMES = ['aura', 'mist', 'paper', 'orbit', 'ticket', 'flood', 'ridge'];
 const PER_HOUR = 20;  // links one network address may create per hour
 const ID = /^[0-9A-Za-z]{8}$/;
 
@@ -54,7 +54,7 @@ async function create(request, env) {
   try { body = await request.json(); } catch { return fail(400, 'bad json'); }
   let summary;
   try { summary = clean(body.summary); } catch { return fail(400, 'bad summary'); }
-  const theme = THEMES.includes(body.theme) ? body.theme : 'press';
+  const theme = THEMES.includes(body.theme) ? body.theme : 'aura';
   const m = /^data:image\/jpeg;base64,([A-Za-z0-9+/=]+)$/.exec(body.card || '');
   if (!m) return fail(400, 'bad card');
   const card = Uint8Array.from(atob(m[1]), c => c.charCodeAt(0));

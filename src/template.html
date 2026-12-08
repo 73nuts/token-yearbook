@@ -44,7 +44,7 @@ body{background:var(--bg);color:var(--fg);font-family:var(--latin),'Noto Serif S
 .en{font:italic 400 56px/1.2 var(--latin);margin-top:24px;color:var(--muted)}
 .mark{font:400 22px/1.6 var(--latin);letter-spacing:.2em;text-transform:uppercase}
 .money{font-size:150px;margin-top:20px}
-.swatch{width:170px;height:170px;border-radius:50%;background:radial-gradient(circle at 34% 30%,color-mix(in srgb,var(--c) 55%,#fff),var(--c) 58%,color-mix(in srgb,var(--c) 70%,#000));margin:0 0 36px}
+.swatch{width:170px;height:170px;border-radius:50%;background:linear-gradient(145deg,var(--c),var(--c2));margin:0 0 36px}
 .tags{display:flex;flex-wrap:wrap;gap:16px;margin-top:32px}
 .tags span{font:var(--zh-w) 30px/1 'Noto Serif SC',serif;padding:16px 26px;border:1.5px solid var(--rule);border-radius:999px}
 .colour-page .foot span:first-child{font-size:30px;color:var(--fg)}
@@ -81,131 +81,138 @@ body{background:var(--bg);color:var(--fg);font-family:var(--latin),'Noto Serif S
 .cardnums .gv{font-size:84px}
 .gt .dot{display:inline-block;width:.62em;height:.62em;border-radius:50%;margin-right:.3em;vertical-align:.02em}
 
-/* ---------- Noir: keynote black, Didone numerals, champagne light ---------- */
-[data-theme=noir]{--bg:#050505;--fg:#F3EEE4;--muted:rgba(243,238,228,.52);--rule:rgba(243,238,228,.16);--accent:#D8B98C;
-  --latin:'Bodoni Moda';--display:'Bodoni Moda';--hero-w:400;--hero-size:300px;--hero-track:-.03em;--zh-w:300;--zh-head-w:200;
-  --cell-off:rgba(243,238,228,.06);--cell-on:#D8B98C;--cell-r:50%;--bar-h:2px;--bar-off:rgba(243,238,228,.12);--bar-r:0}
-[data-theme=noir] .p::before{content:'';position:absolute;inset:0;background:radial-gradient(60% 38% at 50% 46%,rgba(216,185,140,.20),transparent 70%);z-index:1}
-[data-theme=noir] .p:nth-child(even)::before{background:radial-gradient(55% 35% at 30% 40%,rgba(216,185,140,.16),transparent 70%)}
-[data-theme=noir] .hero{background:linear-gradient(180deg,#FFF9EE 20%,#D8B98C 100%);-webkit-background-clip:text;color:transparent}
-[data-theme=noir] .hero .u{color:#D8B98C;-webkit-text-fill-color:#D8B98C}
-[data-theme=noir] .body{align-items:center;text-align:center}
-[data-theme=noir] .vs,[data-theme=noir] .legend,[data-theme=noir] .glance{width:100%;text-align:left}
-[data-theme=noir] .label{letter-spacing:.4em}
-[data-theme=noir] .cal,[data-theme=noir] .models{width:100%;text-align:left}
+.deco{position:absolute;inset:0;z-index:1;pointer-events:none}
+.deco svg{display:block}
 
-/* ---------- Folio: magazine paper, Instrument Serif, cropped giant numerals ---------- */
-[data-theme=folio]{--bg:#ECE7DD;--fg:#151311;--muted:rgba(21,19,17,.56);--rule:rgba(21,19,17,.22);--accent:#151311;
-  --latin:'Instrument Serif';--display:'Instrument Serif';--hero-w:400;--hero-size:430px;--hero-track:-.035em;--zh-w:400;--zh-head-w:500;
-  --cell-off:rgba(21,19,17,.07);--cell-r:1px;--bar-h:10px;--bar-off:rgba(21,19,17,.08);--bar-r:0}
-[data-theme=folio] .p::after{content:'';position:absolute;inset:0;opacity:.35;mix-blend-mode:multiply;z-index:1;
-  background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='300' height='300'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 .18 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>")}
-[data-theme=folio] .run{border-bottom:1px solid var(--rule);padding-bottom:22px}
-[data-theme=folio] .body{justify-content:flex-end;padding-bottom:40px}
-[data-theme=folio] .hero{margin-left:-16px;font-size:480px}
-[data-theme=folio] .glance-page .body{justify-content:center}
-[data-theme=folio] .p:nth-child(4) .hero,[data-theme=folio] .p:nth-child(7) .hero{font-size:340px}
-[data-theme=folio] .p:nth-child(4) .body,[data-theme=folio] .p:nth-child(7) .body{justify-content:center}
-[data-theme=folio] .hero .u{font-family:'Instrument Serif';font-style:italic;font-size:.3em}
-[data-theme=folio] .foot{border-top:1px solid var(--rule);padding-top:22px}
+/* ---------- Mist: daylight. Off-white, the year colour as two soft washes, thin Garamond numerals ---------- */
+[data-theme=mist]{--bg:#F3F2EE;--fg:#0A0A0B;--muted:rgba(10,10,11,.6);--rule:rgba(10,10,11,.16);--accent:#0A0A0B;
+  --latin:'Cormorant Garamond';--display:'Cormorant Garamond';--hero-w:300;--hero-size:370px;--hero-track:-.045em;--zh-w:400;--zh-head-w:500;
+  --cell-off:rgba(10,10,11,.07);--cell-on:#0A0A0B;--cell-r:50%;--bar-h:6px;--bar-off:rgba(10,10,11,.1);--bar-r:3px}
+[data-theme=mist] .p::before{content:'';position:absolute;inset:0;z-index:0;opacity:.62;
+  background:radial-gradient(52% 40% at 88% 6%,var(--c),transparent 72%),radial-gradient(60% 44% at 4% 34%,var(--c2),transparent 72%)}
+[data-theme=mist] .p:nth-child(3n+2)::before{background:radial-gradient(60% 44% at 6% 4%,var(--c2),transparent 72%),radial-gradient(56% 42% at 100% 62%,var(--c),transparent 72%)}
+[data-theme=mist] .p:nth-child(3n)::before{background:radial-gradient(70% 40% at 50% -4%,var(--c),transparent 72%),radial-gradient(50% 40% at 96% 96%,var(--c2),transparent 72%)}
+[data-theme=mist] .p::after{content:'';position:absolute;inset:0;z-index:1;pointer-events:none;mix-blend-mode:multiply;opacity:.4;
+  background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='300' height='300'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 .2 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>")}
+[data-theme=mist] .run{letter-spacing:.04em;text-transform:none;font-size:30px;color:var(--fg)}
+[data-theme=mist] .body{justify-content:flex-end;padding-bottom:36px}
+[data-theme=mist] .glance-page .body,[data-theme=mist] .colour-page .body,[data-theme=mist] .vs-page .body,[data-theme=mist] .card .body{justify-content:center;padding-bottom:0}
+[data-theme=mist] .hero{margin-left:-10px}
+[data-theme=mist] .hero .u{font-size:.24em}
+[data-theme=mist] .en{font-size:64px}
+[data-theme=mist] .swatch{box-shadow:0 30px 80px -20px color-mix(in srgb,var(--c2) 70%,transparent)}
+[data-theme=mist] .tags span:first-child{background:var(--fg);color:var(--bg);border-color:var(--fg)}
 
+/* ---------- Paper: gallery white. Black Didone numerals, hairlines drawn from the data, colour only as one dot ---------- */
+[data-theme=paper]{--bg:#fff;--fg:#000;--muted:rgba(0,0,0,.52);--rule:rgba(0,0,0,.16);--accent:#000;
+  --latin:'Bodoni Moda';--display:'Bodoni Moda';--hero-w:400;--hero-size:310px;--hero-track:-.045em;--zh-w:300;--zh-head-w:400;
+  --cell-off:rgba(0,0,0,.06);--cell-on:#000;--cell-r:50%;--bar-h:3px;--bar-off:rgba(0,0,0,.1);--bar-r:0}
+[data-theme=paper] .run{font-size:22px;color:var(--fg);border-bottom:1px solid #000;padding-bottom:24px}
+[data-theme=paper] .body{justify-content:flex-start;padding-top:72px}
+[data-theme=paper] .glance-page .body,[data-theme=paper] .colour-page .body,[data-theme=paper] .vs-page .body{padding-top:44px}
+[data-theme=paper] .card .body{justify-content:center;padding-top:0}
+[data-theme=paper] .label{letter-spacing:.3em;font-size:30px}
+[data-theme=paper] .line{font-size:54px}
+[data-theme=paper] .tags span{border-width:1px;border-color:#000}
+[data-theme=paper] .tags span:first-child{background:#000;color:#fff}
+[data-theme=paper] .colour-page .swatch{width:130px;height:130px}
 
-/* ---------- Cloth: clothbound book, olive weave, gold foil ---------- */
-[data-theme=cloth]{--bg:#2C3124;--fg:#D9C08A;--muted:rgba(217,192,138,.62);--rule:rgba(217,192,138,.28);--accent:#D9C08A;
-  --latin:'Cormorant Garamond';--display:'Cormorant Garamond';--hero-w:500;--hero-size:330px;--hero-track:-.02em;--zh-w:400;--zh-head-w:400;
-  --cell-off:rgba(217,192,138,.10);--cell-on:#E8CF8E;--cell-r:1px;--bar-h:3px;--bar-off:rgba(217,192,138,.14);--bar-r:0;--foil:linear-gradient(172deg,#8E6B2C 0%,#F3DF9F 28%,#B48C3C 46%,#F8EBC0 62%,#9A7633 84%,#D8B866 100%)}
-[data-theme=cloth] .p{padding:118px 126px}
-[data-theme=cloth] .p::before{content:'';position:absolute;inset:0;z-index:1;opacity:.55;mix-blend-mode:overlay;
-  background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='240' height='240'><filter id='a'><feTurbulence type='fractalNoise' baseFrequency='.02 1.4' numOctaves='2' seed='3'/><feColorMatrix values='0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 .5 0'/></filter><filter id='b'><feTurbulence type='fractalNoise' baseFrequency='1.4 .02' numOctaves='2' seed='7'/><feColorMatrix values='0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 .55 0'/></filter><rect width='100%' height='100%' filter='url(%23a)'/><rect width='100%' height='100%' filter='url(%23b)'/></svg>"),radial-gradient(120% 90% at 50% 40%,transparent 55%,rgba(0,0,0,.55))}
-[data-theme=cloth] .p::after{content:'';position:absolute;inset:52px;z-index:1;border:1.5px solid rgba(217,192,138,.45);box-shadow:inset 0 0 0 8px transparent,inset 0 0 0 9.5px rgba(217,192,138,.28)}
-[data-theme=cloth] .body{align-items:center;text-align:center}
-[data-theme=cloth] .hero,[data-theme=cloth] .gv,[data-theme=cloth] .title{background:var(--foil);-webkit-background-clip:text;color:transparent}
-[data-theme=cloth] .hero .u,[data-theme=cloth] .gv .u{-webkit-text-fill-color:#D9C08A}
-[data-theme=cloth] .label{letter-spacing:.36em}
-[data-theme=cloth] .run{letter-spacing:.3em}
-[data-theme=cloth] .cal,[data-theme=cloth] .models,[data-theme=cloth] .glance,[data-theme=cloth] .vs,[data-theme=cloth] .legend{width:100%;text-align:left}
-[data-theme=cloth] .m .bar i{background:var(--foil)}
+/* ---------- Orbit: a star chart of the year. Twelve rings for the months, one star per day, brighter when it burned more ---------- */
+[data-theme=orbit]{--bg:#05060C;--fg:#EEF0F6;--muted:rgba(238,240,246,.58);--rule:rgba(238,240,246,.16);--accent:var(--c);
+  --latin:'Cormorant Garamond';--display:'Cormorant Garamond';--hero-w:400;--hero-size:330px;--hero-track:-.03em;--zh-w:300;--zh-head-w:400;
+  --cell-off:rgba(238,240,246,.08);--cell-on:#fff;--cell-r:50%;--bar-h:2px;--bar-off:rgba(238,240,246,.14);--bar-r:0}
+[data-theme=orbit] .p::before{content:'';position:absolute;inset:0;z-index:0;background:radial-gradient(90% 60% at 50% 100%,color-mix(in srgb,var(--c) 16%,transparent),transparent 70%)}
+[data-theme=orbit] .run{letter-spacing:.3em;font-size:22px}
+[data-theme=orbit] .body{justify-content:flex-start;padding-top:72px}
+[data-theme=orbit] .glance-page .body,[data-theme=orbit] .colour-page .body,[data-theme=orbit] .vs-page .body{padding-top:44px}
+[data-theme=orbit] .card .body{justify-content:center;padding-top:0}
+[data-theme=orbit] .hero{font-style:italic}
+[data-theme=orbit] .hero .u{font-style:normal;font-size:.24em}
+[data-theme=orbit] .label{letter-spacing:.28em;font-size:30px}
+[data-theme=orbit] .m .bar i{height:6px;margin-top:-2px;background:linear-gradient(90deg,var(--c),var(--c2))}
+[data-theme=orbit] .m .bar{overflow:visible}
+[data-theme=orbit] .swatch{box-shadow:0 0 0 18px rgba(255,255,255,.04),0 0 0 19px rgba(255,255,255,.14),0 0 120px 0 color-mix(in srgb,var(--c) 45%,transparent)}
+[data-theme=orbit] .legend i{border:0}
+[data-theme=orbit] .tags span:first-child{border-color:var(--c);color:var(--c)}
 
-/* ---------- Zine: grain paper, black ink, one acid green, op-art drawn from the twelve months ---------- */
-[data-theme=zine]{--bg:#ECEAE1;--fg:#111;--muted:rgba(17,17,17,.62);--rule:#111;--accent:#C7F03A;
-  --latin:'Bodoni Moda';--display:'Gloock';--hero-w:400;--hero-size:280px;--hero-track:-.02em;--zh-w:500;--zh-head-w:900;
-  --cell-off:rgba(17,17,17,.08);--cell-on:#111;--cell-r:2px;--bar-h:18px;--bar-off:rgba(17,17,17,.07);--bar-r:0}
-[data-theme=zine] .p::after{content:'';position:absolute;inset:0;z-index:4;pointer-events:none;mix-blend-mode:multiply;opacity:.55;
-  background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='320' height='320'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .1  0 0 0 0 .08  0 0 0 0 .05  0 0 0 .28 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>")}
-[data-theme=zine] .body{justify-content:flex-start;padding-top:72px}
-[data-theme=zine] .glance-page .body,[data-theme=zine] .colour-page .body{padding-top:40px}
-[data-theme=zine] .run{color:var(--fg)}
-[data-theme=zine] .label{align-self:flex-start;background:#111;color:var(--bg);font-weight:700;font-size:30px;letter-spacing:.08em;padding:10px 18px 12px;margin-bottom:40px}
-[data-theme=zine] .hero,[data-theme=zine] .gv{color:var(--accent);-webkit-text-stroke:5px #111;paint-order:stroke fill;text-shadow:9px 9px 0 #111}
-[data-theme=zine] .gv{-webkit-text-stroke:3px #111;text-shadow:5px 5px 0 #111}
-[data-theme=zine] .hero .u,[data-theme=zine] .gv .u{color:#111;-webkit-text-stroke:0;text-shadow:none;font-weight:900}
-[data-theme=zine] .money{font-size:160px}
-[data-theme=zine] .sub{color:#111}
-[data-theme=zine] .en{color:#111}
-[data-theme=zine] .rule{height:3px}
-[data-theme=zine] .m .bar{outline:2.5px solid #111;outline-offset:0}
-[data-theme=zine] .m .bar i{background:var(--accent);border-right:2.5px solid #111}
-[data-theme=zine] .tags span{border:2.5px solid #111;font-weight:700}
-[data-theme=zine] .tags span:first-child{background:var(--accent)}
-[data-theme=zine] .swatch{border:5px solid #111;box-shadow:9px 9px 0 #111}
-[data-theme=zine] .glance,[data-theme=zine] .glance>div{border-color:#111}
-[data-theme=zine] .foot{color:#111}
-[data-theme=zine] .foot span:not(:empty){background:var(--bg);padding:6px 12px;margin:0 -12px}
-[data-theme=zine] .deco{position:absolute;z-index:1;pointer-events:none}
-[data-theme=zine] .deco svg{display:block;overflow:visible}
+/* ---------- Ticket: a stub you keep. Cream card on black, the year colour across the top, a barcode of your 53 weeks ---------- */
+[data-theme=ticket]{--bg:#0A0A0A;--fg:#131210;--muted:rgba(19,18,16,.58);--rule:rgba(19,18,16,.2);--accent:#131210;
+  --latin:'Bodoni Moda';--display:'Bodoni Moda';--hero-w:500;--hero-size:280px;--hero-track:-.04em;--zh-w:400;--zh-head-w:600;
+  --cell-off:rgba(19,18,16,.08);--cell-on:#131210;--cell-r:2px;--bar-h:10px;--bar-off:rgba(19,18,16,.09);--bar-r:0}
+[data-theme=ticket] .p{padding:96px 100px 84px}
+[data-theme=ticket] .p::before{content:'';position:absolute;inset:44px;z-index:0;border-radius:34px;background:#F2EFE7}
+[data-theme=ticket] .run{margin:-52px -56px 0;padding:46px 56px;border-radius:34px 34px 0 0;background:linear-gradient(100deg,var(--c),var(--c2));color:var(--ink);font-size:22px}
+[data-theme=ticket] .body{padding-bottom:168px}
+[data-theme=ticket] .card .body{padding-bottom:0}
+[data-theme=ticket] .label{letter-spacing:.2em;font-size:30px}
+[data-theme=ticket] .line{font-size:54px;margin-top:44px}
+[data-theme=ticket] .rule{margin:36px 0}
+[data-theme=ticket] .cal{margin-top:44px;gap:5px 6px}
+[data-theme=ticket] .models{margin-top:40px;gap:24px}
+[data-theme=ticket] .glance>div{padding:28px 0 24px}
+[data-theme=ticket] .gv{font-size:96px}
+[data-theme=ticket] .gt{margin-top:36px}
+[data-theme=ticket] .colour-page .swatch{width:110px;height:110px;margin-bottom:22px}
+[data-theme=ticket] .colour-page .title{font-size:104px}
+[data-theme=ticket] .colour-page .legend{margin-top:26px}
+[data-theme=ticket] .tags{margin-top:22px}
+[data-theme=ticket] .tags span{border-radius:6px;border-color:#131210}
+[data-theme=ticket] .tags span:first-child{background:#131210;color:#F2EFE7}
+[data-theme=ticket] .foot,[data-theme=ticket] .colour-page .foot span:first-child{font-size:24px}
 
-/* ---------- Press: a newspaper extra. Newsprint, black ink, one red for the stamp ---------- */
-[data-theme=press]{--bg:#E9E3D3;--fg:#141210;--muted:rgba(20,18,16,.66);--rule:#141210;--accent:#B3201E;
-  --latin:'Bodoni Moda';--display:'Bodoni Moda';--hero-w:800;--hero-size:280px;--hero-track:-.03em;--zh-w:500;--zh-head-w:900;
-  --cell-off:rgba(20,18,16,.1);--cell-on:#141210;--cell-r:0;--bar-h:14px;--bar-off:rgba(20,18,16,.1);--bar-r:0}
-[data-theme=press] .p{padding:64px 80px 72px}
-[data-theme=press] .p::after{content:'';position:absolute;inset:0;z-index:4;pointer-events:none;mix-blend-mode:multiply;opacity:.6;
-  background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='300' height='300'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.75' numOctaves='3' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .35  0 0 0 0 .3  0 0 0 0 .2  0 0 0 .22 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>"),radial-gradient(140% 100% at 50% 50%,transparent 60%,rgba(120,95,50,.16))}
-[data-theme=press] .run{display:block;color:var(--fg);letter-spacing:0;text-transform:none;border-bottom:6px double var(--fg);padding-bottom:18px}
-[data-theme=press] .mast{position:relative;display:flex;align-items:flex-end;justify-content:space-between;border-bottom:2px solid var(--fg);padding-bottom:16px;margin-bottom:14px}
-[data-theme=press] .mast h1{font:900 96px/0.9 'Noto Serif SC',serif;letter-spacing:.04em;white-space:nowrap}
-[data-theme=press] .mast h1 small{font:italic 400 34px/1 'Bodoni Moda';letter-spacing:0;margin-left:18px}
-[data-theme=press] .stamp{position:absolute;right:-8px;top:-20px;white-space:nowrap;font:900 40px/1 'Noto Serif SC',serif;color:var(--bg);background:var(--accent);padding:14px 18px;transform:rotate(-4deg);letter-spacing:.1em}
-[data-theme=press] .dateline{display:flex;justify-content:space-between;font:500 24px/1 'Noto Serif SC',serif}
-[data-theme=press] .body{justify-content:flex-start;padding-top:56px}
-[data-theme=press] .label{font-weight:900;color:var(--accent);letter-spacing:.06em;font-size:36px;margin-bottom:20px}
-[data-theme=press] .hero{letter-spacing:var(--hero-track)}
-[data-theme=press] .hero .u{font-weight:900}
-[data-theme=press] .line{font-size:60px;line-height:1.25;margin-top:40px}
-[data-theme=press] .sub{color:var(--fg)}
-[data-theme=press] .colour-page .body,[data-theme=press] .glance-page .body,[data-theme=press] .vs-page .body{padding-top:28px}
-[data-theme=press] .colour-page .swatch{width:130px;height:130px;margin-bottom:24px}
-[data-theme=press] .glance>div{padding:30px 0 26px}
-[data-theme=press] .card .run{display:flex;border-bottom-width:2px;border-bottom-style:solid}
-[data-theme=press] .foot{border-top:2px solid var(--fg);padding-top:16px;color:var(--fg)}
-[data-theme=press] .rule{height:2px}
-[data-theme=press] .m .bar i{background:var(--fg)}
-[data-theme=press] .tags span{border-radius:0;border-width:2px}
-[data-theme=press] .swatch{border-radius:0;background:var(--c);box-shadow:inset 0 0 0 2px var(--fg)}
-[data-theme=press] .deco{position:absolute;z-index:1;pointer-events:none}
-[data-theme=press] .briefs{left:80px;right:80px;bottom:150px;display:grid;grid-template-columns:repeat(3,1fr);border-top:6px double var(--fg);padding-top:24px}
-[data-theme=press] .briefs div{font:400 25px/1.6 'Noto Serif SC',serif;padding:0 24px;border-left:1px solid var(--fg)}
-[data-theme=press] .briefs div:first-child{padding-left:0;border-left:0}
-[data-theme=press] .briefs div:last-child{padding-right:0}
-[data-theme=press] .briefs b{display:block;font:900 32px/1.3 'Noto Serif SC',serif;margin-bottom:10px}
+/* ---------- Flood: the whole page is your colour. Giant light numerals in ink, nothing else ---------- */
+[data-theme=flood]{--bg:var(--c);--fg:var(--ink);--muted:color-mix(in srgb,var(--ink) 68%,transparent);--rule:color-mix(in srgb,var(--ink) 26%,transparent);--accent:var(--ink);
+  --latin:'Instrument Serif';--display:'Instrument Serif';--hero-w:400;--hero-size:410px;--hero-track:-.04em;--zh-w:400;--zh-head-w:500;
+  --cell-off:color-mix(in srgb,var(--ink) 12%,transparent);--cell-on:var(--ink);--cell-r:50%;--bar-h:8px;--bar-off:color-mix(in srgb,var(--ink) 14%,transparent);--bar-r:4px}
+[data-theme=flood] .p{background:radial-gradient(80% 55% at 12% 0%,color-mix(in srgb,var(--c) 70%,#fff),transparent 70%),radial-gradient(90% 60% at 100% 100%,color-mix(in srgb,var(--c2) 78%,#000),transparent 70%),linear-gradient(155deg,var(--c),var(--c2))}
+[data-theme=flood] .p::after{content:'';position:absolute;inset:0;z-index:1;pointer-events:none;mix-blend-mode:overlay;opacity:.5;
+  background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='300' height='300'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 .35 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>")}
+[data-theme=flood] .run{letter-spacing:.04em;text-transform:none;font-size:30px;color:var(--ink)}
+[data-theme=flood] .body{justify-content:flex-end;padding-bottom:32px}
+[data-theme=flood] .glance-page .body,[data-theme=flood] .colour-page .body,[data-theme=flood] .vs-page .body,[data-theme=flood] .card .body{justify-content:center;padding-bottom:0}
+[data-theme=flood] .hero{margin-left:-14px}
+[data-theme=flood] .hero .u{font-size:.24em}
+[data-theme=flood] .swatch{display:none}
+[data-theme=flood] .colour-page .title,[data-theme=flood] .card .title{font-size:176px}
+[data-theme=flood] .gt .dot{box-shadow:0 0 0 2px var(--ink)}
+[data-theme=flood] .legend i{border-color:var(--ink)}
+[data-theme=flood] .tags span:first-child{background:var(--ink);color:var(--c);border-color:var(--ink)}
+[data-theme=flood] .foot{color:var(--ink)}
 
-/* ---------- Riso: two-colour risograph. Cream stock, fluorescent pink and blue, slightly off register ---------- */
-[data-theme=riso]{--bg:#F3EEE2;--fg:#1D2C6B;--muted:rgba(29,44,107,.7);--rule:#1D2C6B;--accent:#FF5FA8;--blue:#2F5BD3;
-  --latin:'Instrument Serif';--display:'Gloock';--hero-w:400;--hero-size:300px;--hero-track:-.03em;--zh-w:500;--zh-head-w:900;
-  --cell-off:rgba(47,91,211,.12);--cell-on:#FF5FA8;--cell-r:50%;--bar-h:16px;--bar-off:rgba(47,91,211,.14);--bar-r:8px}
-[data-theme=riso] .p::after{content:'';position:absolute;inset:0;z-index:4;pointer-events:none;mix-blend-mode:multiply;opacity:.5;
-  background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='300' height='300'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='1.1' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .2  0 0 0 0 .2  0 0 0 0 .3  0 0 0 .3 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>")}
-[data-theme=riso] .run{color:var(--blue)}
-[data-theme=riso] .body{justify-content:flex-start;padding-top:80px}
-[data-theme=riso] .label{color:var(--accent);font-weight:900;letter-spacing:.1em}
-[data-theme=riso] .hero,[data-theme=riso] .gv{color:var(--accent);mix-blend-mode:multiply;text-shadow:7px 5px 0 rgba(47,91,211,.85)}
-[data-theme=riso] .hero .u,[data-theme=riso] .gv .u{color:var(--blue);text-shadow:none}
-[data-theme=riso] .line{color:var(--fg)}
-[data-theme=riso] .en{color:var(--accent)}
-[data-theme=riso] .m .bar i{background:var(--accent)}
-[data-theme=riso] .tags span{border-color:var(--blue);color:var(--blue)}
-[data-theme=riso] .tags span:first-child{background:var(--accent);border-color:var(--accent);color:var(--bg)}
-[data-theme=riso] .deco{position:absolute;z-index:1;pointer-events:none;mix-blend-mode:multiply}
+/* ---------- Ridge: the year as a mountain range. Twelve ridgelines, one per month, on near-black ---------- */
+[data-theme=ridge]{--bg:#08080B;--fg:#F4F2EC;--muted:rgba(244,242,236,.58);--rule:rgba(244,242,236,.16);--accent:var(--c);
+  --latin:'Instrument Serif';--display:'Gloock';--hero-w:400;--hero-size:250px;--hero-track:-.02em;--zh-w:300;--zh-head-w:400;
+  --cell-off:rgba(244,242,236,.08);--cell-on:#F4F2EC;--cell-r:0;--bar-h:2px;--bar-off:rgba(244,242,236,.14);--bar-r:0}
+[data-theme=ridge] .run{letter-spacing:.04em;text-transform:none;font-size:28px}
+[data-theme=ridge] .body{justify-content:flex-start;padding-top:64px}
+[data-theme=ridge] .glance-page .body,[data-theme=ridge] .colour-page .body,[data-theme=ridge] .vs-page .body{padding-top:44px}
+[data-theme=ridge] .card .body{justify-content:center;padding-top:0}
+[data-theme=ridge] .hero .u{font-weight:300}
+[data-theme=ridge] .gv{font-size:92px}
+[data-theme=ridge] .m .bar{overflow:visible}
+[data-theme=ridge] .m .bar i{height:6px;margin-top:-2px;background:linear-gradient(90deg,var(--c),var(--c2))}
+[data-theme=ridge] .legend i{border:0}
+[data-theme=ridge] .tags span:first-child{background:linear-gradient(120deg,var(--c),var(--c2));color:var(--ink);border-color:transparent}
+
+/* ---------- Aura: the site's own look. Black, light serif numerals, and the reader's year colour drawn as light:
+   a disc, bars, a ring, all shaped by their data. Two people with different colours get different-looking pages. ---------- */
+[data-theme=aura]{--bg:#000;--fg:#F5F5F7;--muted:rgba(245,245,247,.6);--rule:rgba(255,255,255,.16);--accent:var(--c);
+  --latin:'Instrument Serif';--display:'Instrument Serif';--hero-w:400;--hero-size:340px;--hero-track:-.025em;--zh-w:400;--zh-head-w:500;
+  --cell-off:rgba(255,255,255,.09);--cell-on:var(--c);--cell-r:50%;--bar-h:18px;--bar-off:rgba(255,255,255,.1);--bar-r:9px}
+[data-theme=aura] .body{justify-content:flex-start;padding-top:72px}
+[data-theme=aura] .glance-page .body,[data-theme=aura] .colour-page .body,[data-theme=aura] .vs-page .body{padding-top:44px}
+[data-theme=aura] .card .body{justify-content:center;padding-top:0}
+[data-theme=aura] .run{letter-spacing:.04em;text-transform:none;font-size:28px}
+[data-theme=aura] .label{letter-spacing:.04em;color:rgba(245,245,247,.78)}
+[data-theme=aura] .hero .u{font-size:.26em}
+[data-theme=aura] .line{letter-spacing:0}
+[data-theme=aura] .m .bar i{background:linear-gradient(90deg,var(--c),var(--c2))}
+[data-theme=aura] .swatch{box-shadow:0 0 150px 12px color-mix(in srgb,var(--c) 50%,transparent)}
+[data-theme=aura] .colour-page .swatch{width:210px;height:210px;margin-bottom:40px}
+[data-theme=aura] .colour-page .legend{margin-top:34px}
+[data-theme=aura] .tags span:first-child{background:linear-gradient(120deg,var(--c),var(--c2));color:var(--ink);border-color:transparent;font-weight:600}
+[data-theme=aura] .legend i{border:0}
+[data-theme=aura] .cover .mark{color:var(--ink);opacity:.82}
 </style>
 </head>
 <body>
@@ -256,6 +263,10 @@ const out = yi(D.parts.output_tokens);
 const [pv, pu] = yi(D.peak.tokens);
 const lead = D.models.slice(0, 5), leadShare = lead[0].share;
 const C = D.colour;
+const GRAD = `linear-gradient(145deg,${C.hex},${C.hex2})`;
+// Text that sits on the colour itself: black on the light colours, white on the dark ones.
+const lum = h => [1, 3, 5].reduce((a, k, n) => a + parseInt(h.slice(k, k + 2), 16) / 255 * [.299, .587, .114][n], 0);
+for (const [k, v] of [['--c', C.hex], ['--c2', C.hex2], ['--ink', (lum(C.hex) + lum(C.hex2)) / 2 > .55 ? '#000' : '#fff']]) document.documentElement.style.setProperty(k, v);
 const REPO = 'tokens.fatecandle.com';
 const nm = t => { const h = +t.slice(0, 2); return (h < 6 ? h + 24 : h) * 60 + +t.slice(3); };
 const clock = t => `${+t.slice(0, 2)}:${t.slice(3)}`;
@@ -264,30 +275,30 @@ const span = Math.round((new Date(D.last) - new Date(D.first)) / 864e5) + 1;
 const streakToNow = D.streak.end === D.last;
 
 const pages = [
-  page('Cover', `<div class="label">${D.year} · 你和 AI 的一年</div><div class="hero">${D.year}</div><div class="line">${md(D.first)}，你们第一次见面。<br>到今天，一起走了 ${span} 天。</div>`,
+  page('Cover', `<div class="label">你和 AI 的 ${D.year}</div><div class="hero">${D.year}</div><div class="line">${md(D.first)}，你们第一次搭上话。<br>到今天，已经聊了 ${span} 天。</div>`,
     `<span>${md(D.first)} — ${md(D.last)}</span><span class="mark">Your year in tokens</span>`, 'cover'),
-  page('The Total', `<div class="label">这一年，你们一共说了</div><div class="hero">${tv}<span class="u">${tu}</span></div><div class="en" style="margin-top:8px">tokens.</div><div class="rule"></div><div class="sub" style="margin-top:0">按 API 公开价算，这些对话值</div><div class="hero money">${usd(D.cost)}</div><div class="sub">差不多每个用它的日子，花掉 ${usd(D.cost / D.active_days)}。</div>`,
+  page('The Total', `<div class="label">这一年，你们一共聊了</div><div class="hero">${tv}<span class="u">${tu}</span></div><div class="en" style="margin-top:8px">tokens.</div><div class="rule"></div><div class="sub" style="margin-top:0">按 API 公开价算，这些话值</div><div class="hero money">${usd(D.cost)}</div><div class="sub">平均每个开工的日子，烧掉 ${usd(D.cost / D.active_days)}。</div>`,
     `<span>${D.total.toLocaleString('en-US')} 个 Token</span><span>${D.unpriced.length ? '金额不含 ' + D.unpriced.join('、') : ''}</span>`),
-  page('Memory', `<div class="label">其中有</div><div class="hero">${(D.cache_share * 100).toFixed(1)}<span class="u">%</span></div><div class="line">是 AI 在重读<br>你们聊过的东西。</div><div class="sub">它记性不好，但从不嫌你啰嗦。<br>真正新写下的回答，只有 ${out.join(' ').trim()}。</div>`,
+  page('Memory', `<div class="label">其中</div><div class="hero">${(D.cache_share * 100).toFixed(1)}<span class="u">%</span></div><div class="line">是它在重读<br>你们的聊天记录。</div><div class="sub">记性不行，全靠重读。<br>真正新写出来的，只有 ${out.join(' ').trim()}。</div>`,
     `<span>重读 ${yi(D.parts.cache_read_tokens).join(' ')} · 新输入 ${yi(D.parts.input_tokens).join(' ')} · 新写下 ${out.join(' ')}</span>`),
-  page('Rhythm', `<div class="label">这一年，你有</div><div class="hero">${D.active_days}<span class="u">天</span></div><div class="sub" style="margin-top:12px">打开过它。</div>${calendar()}<div class="sub">最长一次连着 <span class="num">${D.streak.days}</span> 天，从 ${md(D.streak.start)} 到 ${md(D.streak.end)}，${streakToNow ? '到今天还没断。' : '一天都没落下。'}</div>`),
-  page('Peak Day', `<div class="label">大概是很特别的一天</div><div class="hero">${dot(D.peak.date)}</div><div class="line">那天你们说了 ${pv} ${pu} Token，<br>${C.burst >= 1.5 ? `是平时的 ${C.burst.toFixed(1)} 倍。` : '是你用得最多的一天。'}</div><div class="sub">那天发生了什么，只有你知道。</div>`,
+  page('Rhythm', `<div class="label">这一年，你上线了</div><div class="hero">${D.active_days}<span class="u">天</span></div>${calendar()}<div class="sub">最长连签 <span class="num">${D.streak.days}</span> 天，${md(D.streak.start)}到 ${md(D.streak.end)}，${streakToNow ? '至今没断。' : '一天没落。'}</div>`),
+  page('Peak Day', `<div class="label">最上头的一天</div><div class="hero">${dot(D.peak.date)}</div><div class="line">那天聊了 ${pv} ${pu} Token，<br>${C.burst >= 1.5 ? `是平时的 ${C.burst.toFixed(1)} 倍。` : '全年第一。'}</div><div class="sub">发生了什么，你自己清楚。</div>`,
     `<span>当天按 API 价折合 ${usd(D.peak.cost)}</span>`),
   D.latest ? page('Last Light', late
-      ? `<div class="label">${md(D.latest.date)}，凌晨</div><div class="hero">${clock(D.latest.time)}</div><div class="line">天快亮了，<br>你还没睡。</div><div class="sub">${D.night != null ? `这一年，你有 ${Math.round(D.night * 100)}% 的 Token<br>用在凌晨 0 点到 6 点。` : `${D.latest.tool} 也陪你醒着。`}</div>`
-      : `<div class="label">${md(D.latest.date)}</div><div class="hero">${clock(D.latest.time)}</div><div class="line">这一年，你最晚<br>停在这个时刻。</div><div class="sub">之后的夜，你都留给了自己。</div>`) : '',
-  page('Companions', `<div class="label">这一年陪你最久的</div><div class="hero" style="font-size:180px">${lead[0].name}</div><div class="sub">${lead[0].share >= .5 ? `全年 ${pct(lead[0].share)} 的时间都是它。你很专一。` : `它占了全年的 ${pct(lead[0].share)}。别的你也都试过，不挑。`}</div><div class="models">${lead.map(m => `<div class="m"><span>${m.name}</span><span class="pct">${pct(m.share)}</span><div class="bar"><i style="width:${Math.max(.6, m.share / leadShare * 100)}%"></i></div></div>`).join('')}</div>`,
+      ? `<div class="label">${md(D.latest.date)} · 凌晨</div><div class="hero">${clock(D.latest.time)}</div><div class="line">天都快亮了，<br>你还在线。</div><div class="sub">${D.night != null ? `这一年 ${Math.round(D.night * 100)}% 的 Token，<br>是凌晨 0 点到 6 点烧的。` : `${D.latest.tool} 也陪你醒着。`}</div>`
+      : `<div class="label">${md(D.latest.date)}</div><div class="hero">${clock(D.latest.time)}</div><div class="line">这一年，你最晚<br>停在这个点。</div><div class="sub">再晚的夜，都留给了自己。</div>`) : '',
+  page('Companions', `<div class="label">你的本命模型</div><div class="hero" style="font-size:180px">${lead[0].name}</div><div class="sub">${lead[0].share >= .5 ? `全年 ${pct(lead[0].share)} 都是它。这叫专一。` : `它占了全年的 ${pct(lead[0].share)}。别的你也没少撩。`}</div><div class="models">${lead.map(m => `<div class="m"><span>${m.name}</span><span class="pct">${pct(m.share)}</span><div class="bar"><i style="width:${(m.share / leadShare * 100).toFixed(1)}%"></i></div></div>`).join('')}</div>`,
     `<span>${D.tools.map(t => `${t.name} ${pct(t.share)}`).join(' · ')}</span>`),
-  page('At a Glance', `<div class="label">${D.year}，一页看完</div><div class="glance">${[
+  page('At a Glance', `<div class="label">${D.year}，一图流</div><div class="glance">${[
       [`${tv}<span class="u">${tu}</span>`, 'Token'],
       [usd(D.cost), '按 API 价折算'],
-      [`${D.active_days}<span class="u">天</span>`, '打开过它'],
-      [`${D.streak.days}<span class="u">天</span>`, '最长连着用'],
-      [dot(D.peak.date), '很特别的一天'],
-      D.latest ? [clock(D.latest.time), '最晚的一次'] : [lead[0].name, '陪你最久'],
-    ].map(([v, k]) => `<div><div class="gv">${v}</div><div class="gk">${k}</div></div>`).join('')}</div><div class="gt"><i class="dot" style="background:${C.hex}"></i>${C.name}<span class="it">&nbsp;&nbsp;${C.en}</span></div>`,
-    `<span>只读用量，不读聊天内容</span><span class="cta">生成你的：${REPO}</span>`, 'glance-page'),
-  page('Your Colour', `<div class="label">你的 ${D.year} 年度颜色${C.rule ? ' · 稀有' : ''}</div><div class="swatch" style="--c:${C.hex}"></div><div class="title">${C.name}</div><div class="en">${C.en}</div><div class="sub">${C.line.replace('。', '。<br>')}</div>${C.rule ? `<div class="rarity">稀有色，要${C.rule}才会出现。</div>` : ''}<div class="tags">${C.tags.map(t => `<span>${t}</span>`).join('')}</div><div class="legend">${C.palette.map(c => `<div class="${c.id === C.id ? 'on' : ''}"><i style="background:${c.hex}"></i><b>${c.name}</b></div>`).join('')}</div>`,
+      [`${D.active_days}<span class="u">天</span>`, '上线天数'],
+      [`${D.streak.days}<span class="u">天</span>`, '最长连签'],
+      [dot(D.peak.date), '最上头的一天'],
+      D.latest ? [clock(D.latest.time), '最晚的一次'] : [lead[0].name, '本命模型'],
+    ].map(([v, k]) => `<div><div class="gv">${v}</div><div class="gk">${k}</div></div>`).join('')}</div><div class="gt"><i class="dot" style="background:${GRAD}"></i>${C.name}<span class="it">&nbsp;&nbsp;${C.en}</span></div>`,
+    `<span>只读用量，不读聊天</span><span class="cta">测测你的：${REPO}</span>`, 'glance-page'),
+  page('Your Colour', `<div class="label">你的 ${D.year} 年度颜色${C.rule ? ' · 稀有' : ''}</div><div class="swatch"></div><div class="title">${C.name}</div><div class="en">${C.en}</div><div class="sub">${C.line.replace('。', '。<br>')}</div>${C.rule ? `<div class="rarity">稀有色，要${C.rule}才会出现。</div>` : ''}<div class="tags">${[C.nick, ...C.tags.slice(0, 2)].map(t => `<span>${t}</span>`).join('')}</div><div class="legend">${C.palette.map(c => `<div class="${c.id === C.id ? 'on' : ''}"><i style="background:linear-gradient(145deg,${c.hex},${c.hex2})"></i><b>${c.name}</b></div>`).join('')}</div>`,
     `<span>${C.prophecy}</span><span class="cta">你是什么颜色？${REPO}</span>`, 'colour-page'),
   D.friend ? versus(D.friend) : '',
 ].filter(Boolean);
@@ -312,75 +323,132 @@ function versus(F) {
     `<span>两人各跑一次，再用 --vs 合在一起</span><span class="cta">${REPO}</span>`, 'vs-page');
 }
 
-// Zine only: an op-art block (concentric bands, one per month, width = that month's usage, XOR'd with stripes)
-// and one hand-drawn line. Both are drawn from the data and a per-page seed, so no two people get the same page.
-function rng(seed) { return () => (seed = (seed * 16807) % 2147483647) / 2147483647; }
-function opart(w, h, id) {
-  const m = D.monthly, sum = m.reduce((a, b) => a + b, 0) || 1, R = Math.hypot(w, h) * .62;
-  let r = 0; const radii = m.map(v => (r += R * (.3 / 12 + .7 * v / sum)));
-  const cx = w * .42, cy = h * .55;
-  const ell = flip => radii.slice().reverse().map((rr, k) => `<ellipse cx="${cx}" cy="${cy}" rx="${rr * 1.3}" ry="${rr * .78}" fill="${(k % 2) ^ flip ? 'var(--bg)' : '#111'}"/>`).join('');
-  const stripes = Array.from({ length: Math.ceil(w / 36) + 1 }, (_, k) => `<rect x="${k * 36}" y="0" width="18" height="${h}"/>`).join('');
-  return `<svg width="${w}" height="${h}" viewBox="0 0 ${w} ${h}"><defs>
-    <mask id="a${id}"><rect width="${w}" height="${h}" fill="#000"/><g fill="#fff">${stripes}</g></mask>
-    <mask id="b${id}"><rect width="${w}" height="${h}" fill="#fff"/><g fill="#000">${stripes}</g></mask>
-    <clipPath id="c${id}"><rect width="${w}" height="${h}"/></clipPath></defs>
-    <g clip-path="url(#c${id})"><rect width="${w}" height="${h}" fill="#111" mask="url(#a${id})"/><g mask="url(#a${id})">${ell(1)}</g><g mask="url(#b${id})">${ell(0)}</g></g></svg>`;
-}
-function scribble(w, h, seed) {
-  const r = rng(seed * 7919 + 1), pts = [];
-  for (let k = 0; k <= 7; k++) pts.push([w * k / 7 + (r() - .5) * w * .12, h * (.5 + (r() - .5) * .8)]);
-  const lp = 3 + Math.floor(r() * 3), [lx, ly] = pts[lp];   // one loop, like a pen that circles back
-  pts.splice(lp + 1, 0, [lx + 90, ly - 110], [lx - 40, ly - 160], [lx - 70, ly - 40], [lx + 60, ly + 10]);
+// ---- Shapes shared by the themes. Every one is drawn from the reader's own numbers. ----
+const iso = (m, d) => `${D.year}-${two(m + 1)}-${two(d)}`;
+const monthVals = m => Array.from({ length: new Date(D.year, m + 1, 0).getDate() }, (_, d) => D.daily[iso(m, d + 1)] || 0);
+const yearKeys = Array.from({ length: 12 }, (_, m) => monthVals(m).map((_, d) => iso(m, d + 1))).flat();
+const yearVals = yearKeys.map(k => D.daily[k] || 0);
+const dayMax = Math.max(...yearVals) || 1;
+const dayHigh = yearVals.filter(Boolean).sort((a, b) => a - b).slice(-8)[0] || 1;   // the eighth-busiest day: a ceiling one freak day cannot flatten
+const weeks = Array.from({ length: 53 }, (_, w) => yearVals.slice(w * 7, w * 7 + 7).reduce((a, b) => a + b, 0));
+const peakM = +D.peak.date.slice(5, 7) - 1, peakD = +D.peak.date.slice(8);
+const smooth = (v, n) => v.map((_, k) => { const s = v.slice(Math.max(0, k - n), k + n + 1); return s.reduce((a, b) => a + b, 0) / s.length; });
+const curve = pts => {
   let d = `M${pts[0]}`;
-  for (let k = 1; k < pts.length - 2; k++) {
-    const [p0, p1, p2, p3] = [pts[k - 1], pts[k], pts[k + 1], pts[k + 2]];
-    d += ` C${p1[0] + (p2[0] - p0[0]) / 6},${p1[1] + (p2[1] - p0[1]) / 6} ${p2[0] - (p3[0] - p1[0]) / 6},${p2[1] - (p3[1] - p1[1]) / 6} ${p2}`;
+  for (let k = 0; k < pts.length - 1; k++) {
+    const p0 = pts[k - 1] || pts[k], p1 = pts[k], p2 = pts[k + 1], p3 = pts[k + 2] || p2;
+    d += ` C${(p1[0] + (p2[0] - p0[0]) / 6).toFixed(1)},${(p1[1] + (p2[1] - p0[1]) / 6).toFixed(1)} ${(p2[0] - (p3[0] - p1[0]) / 6).toFixed(1)},${(p2[1] - (p3[1] - p1[1]) / 6).toFixed(1)} ${p2[0].toFixed(1)},${p2[1].toFixed(1)}`;
   }
-  return `<svg width="${w}" height="${h}" viewBox="0 0 ${w} ${h}"><path d="${d}" fill="none" stroke="#111" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
-}
-const deco = (q, i) => {
-  if (THEME !== 'zine') return '';
-  const at = (css, svg) => `<div class="deco" style="${css}">${svg}</div>`;
-  if (q.cls === 'cover') return at('right:0;bottom:0', opart(1080, 560, i)) + at('left:-40px;top:225px', scribble(1160, 230, 3));
-  if (q.cls === 'colour-page') return at('left:470px;top:250px', scribble(640, 240, 8));
-  if (/Rhythm/.test(q.title)) return at('left:420px;top:1050px', scribble(700, 180, 4));
-  if (/glance|vs-page|Companions/.test(q.cls + q.title)) return '';
-  return at('right:0;bottom:0', i % 2 ? opart(1080, 250, i) : opart(470, 330, i));
+  return d;
+};
+const trace = (vals, x0, x1, base, amp, max = Math.max(...vals) || 1) => vals.map((v, k) => [x0 + (x1 - x0) * k / (vals.length - 1), base - amp * Math.sqrt(v / max)]);
+const frame = (i, inner, defs = '') => `<div class="deco"><svg width="1080" height="1350" viewBox="0 0 1080 1350"><defs><linearGradient id="g${i}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${C.hex}"/><stop offset="1" stop-color="${C.hex2}"/></linearGradient>${defs}</defs>${inner}</svg></div>`;
+const ring = (cx, cy, r, share, paint, track, w) => {
+  const len = 2 * Math.PI * r;
+  return `<circle cx="${cx}" cy="${cy}" r="${r}" fill="none" stroke="${track}" stroke-width="1.5"/><circle cx="${cx}" cy="${cy}" r="${r}" fill="none" stroke="${paint}" stroke-width="${w}" stroke-linecap="round" stroke-dasharray="${len * share} ${len}" transform="rotate(-90 ${cx} ${cy})"/>`;
+};
+// A 24-hour dial: one tick per hour, longer when more was used then; the hour of the latest night is the coloured one.
+const dial = (cx, cy, R, ink, paint) => {
+  if (!D.hours || !D.latest) return '';
+  const max = Math.max(...D.hours) || 1, lh = +D.latest.time.slice(0, 2), at = (h, r) => { const a = h / 24 * 2 * Math.PI - Math.PI / 2; return [cx + r * Math.cos(a), cy + r * Math.sin(a)]; };
+  return D.hours.map((v, h) => { const [x1, y1] = at(h, R), [x2, y2] = at(h, R + 14 + 110 * Math.sqrt(v / max)), on = h === lh;
+    return `<line x1="${x1.toFixed(1)}" y1="${y1.toFixed(1)}" x2="${x2.toFixed(1)}" y2="${y2.toFixed(1)}" stroke="${on ? paint : ink}" stroke-width="${on ? 8 : 1.8}" stroke-linecap="round"/>`; }).join('')
+    + [0, 6, 12, 18].map(h => { const [x, y] = at(h, R - 34); return `<text x="${x}" y="${y + 9}" text-anchor="middle" style="font:400 28px var(--latin);fill:${ink};opacity:.6">${h}</text>`; }).join('');
 };
 
-const WEEK = '日一二三四五六';
-const header = (q, i, n) => THEME !== 'press'
-  ? `<header class="run"><span>Token Annual · ${D.year}</span><span><i>${q.title}</i>&nbsp;&nbsp;${two(i + 1)} / ${two(n)}</span></header>`
-  : `<header class="run"><div class="mast"><h1>Token 时报<small>The Token Times</small></h1>${i === 0 ? '<span class="stamp">年度号外</span>' : ''}</div><div class="dateline"><span>${D.year} 年 ${md(D.last)} · 星期${WEEK[new Date(D.last).getDay()]}</span><span>${q.title} · 第 ${two(i + 1)} 版</span><span>本报只读用量，不读聊天</span></div></header>`;
-function halftone(w, h, seed) {
-  // twelve columns of dots, one per month; dot size follows that month's usage, pink over blue, off register
-  const m = D.monthly, max = Math.max(...m) || 1, cols = 12, rows = Math.floor(h / (w / cols)), step = w / cols;
-  let dots = '';
-  for (let c = 0; c < cols; c++) for (let r = 0; r < rows; r++) {
-    const fill = m[c] / max, y = (rows - r - .5) * step, on = (r + .5) / rows <= fill;
-    const rad = on ? step * .44 : step * .44 * Math.max(.08, fill * (1 - r / rows));
-    dots += `<circle cx="${(c + .5) * step}" cy="${y}" r="${rad}" fill="${on ? 'var(--accent)' : 'var(--blue)'}" opacity="${on ? .95 : .55}"/>`;
-  }
-  return `<svg width="${w}" height="${h}" viewBox="0 0 ${w} ${h}">${dots}</svg>`;
+// Aura: the year colour as light, one shape per page.
+function aura(q, i) {
+  const g = `url(#g${i})`, bars = (vals, x0, x1, w, base, hi, lo, lit) => {
+    const max = Math.max(...vals) || 1, step = (x1 - x0 - w) / (vals.length - 1);
+    return vals.map((v, k) => { const h = lo + (hi - lo) * v / max; return `<rect x="${x0 + k * step}" y="${base - h}" width="${w}" height="${h}" rx="${w / 2}" fill="${lit(k) ? g : 'rgba(255,255,255,.15)'}"/>`; }).join('');
+  };
+  let shape = '', glow = true;
+  if (q.title === 'Cover') shape = `<circle cx="870" cy="1270" r="430" fill="${g}"/>`;
+  else if (q.title === 'The Total') shape = bars(D.monthly, 96, 984, 46, 1196, 176, 46, () => true);
+  else if (q.title === 'Memory') { shape = ring(830, 1010, 200, D.cache_share, g, 'rgba(255,255,255,.1)', 56); glow = false; }
+  else if (q.title === 'Peak Day') shape = bars(monthVals(peakM).map(Math.sqrt), 96, 984, 18, 1190, 300, 18, k => k === peakD - 1);
+  else if (q.title === 'Last Light') {
+    shape = late ? `<mask id="am${i}"><rect width="1080" height="1350" fill="#000"/><circle cx="850" cy="330" r="180" fill="#fff"/><circle cx="780" cy="282" r="168" fill="#000"/></mask><circle cx="850" cy="330" r="180" fill="${g}" mask="url(#am${i})"/>`
+      : `<circle cx="850" cy="330" r="150" fill="${g}"/>`;
+    if (D.hours) {  // the 24 hours of the day along the bottom, midnight to 6 a.m. lit
+      const step = (888 - 22) / 23;
+      shape += bars(D.hours.map(Math.sqrt), 96, 984, 22, 1150, 230, 22, k => k < 6)
+        + [0, 6, 12, 18, 23].map(h => `<text x="${96 + h * step + 11}" y="1196" text-anchor="middle" font-family="Instrument Serif" font-size="26" fill="rgba(245,245,247,.5)">${h}</text>`).join('');
+    }
+  } else if (q.title === 'Companions') {
+    let x = 96;
+    shape = lead.slice(0, 4).map(m => { const r = Math.max(26, 185 * Math.sqrt(m.share / leadShare)), c = `<circle cx="${x + r}" cy="${1200 - r}" r="${r}" fill="${g}"/>`; x += 2 * r + 34; return c; }).join('');
+  } else return '';
+  return frame(i, `${glow ? `<g filter="url(#ab${i})" opacity=".5">${shape}</g>` : ''}${shape}`, `<filter id="ab${i}" x="-60%" y="-60%" width="220%" height="220%"><feGaussianBlur stdDeviation="46"/></filter>`);
 }
-const briefs = () => {
-  // the lower half of the front page: three short news items, all from the data
-  const items = [
-    [`本报讯`, `${md(D.peak.date)}，一位用户与 AI 交谈 ${yi(D.peak.tokens).join(' ')} Token，为全年之最${C.burst >= 1.5 ? `，是其平日的 ${C.burst.toFixed(1)} 倍` : ''}。当事人未透露当天发生了什么。`],
-    D.latest ? [`夜间新闻`, `${md(D.latest.date)}凌晨 ${clock(D.latest.time)}，该用户仍未入睡。${D.night != null ? `统计显示，其全年 ${Math.round(D.night * 100)}% 的 Token 用于凌晨。` : ''}`] : null,
-    [`年度颜色`, `经本报测算，该用户的 ${D.year} 年度颜色为「${C.name}」${C.rule ? '，属稀有色' : ''}。你是什么颜色？${REPO}`],
-  ].filter(Boolean);
-  return `<div class="deco briefs">${items.map(([k, v]) => `<div><b>${k}</b>${v}</div>`).join('')}</div>`;
-};
-const ornament = (q, i) => {
-  if (THEME === 'press') return q.cls === 'cover' ? briefs() : '';
-  if (THEME === 'riso') {
-    if (q.cls === 'cover') return `<div class="deco" style="left:96px;bottom:140px">${halftone(888, 380, i)}</div>`;
-    return '';
-  }
-  return deco(q, i);
-};
+
+// Paper: one hairline per page and a single dot of colour where the page's number sits on it.
+function paper(q, i) {
+  const g = `url(#g${i})`;
+  const line = (pts, base, mark) => { const [mx, my] = pts[mark];
+    return `<line x1="96" y1="${base}" x2="984" y2="${base}" stroke="rgba(0,0,0,.16)"/><path d="${curve(pts)}" fill="none" stroke="#000" stroke-width="1.7" stroke-linejoin="round"/><line x1="${mx}" y1="${my}" x2="${mx}" y2="${base}" stroke="#000"/><circle cx="${mx}" cy="${my}" r="16" fill="${g}"/>`; };
+  if (q.title === 'Cover') return frame(i, line(trace(smooth(yearVals, 4), 96, 984, 1200, 330), 1200, yearKeys.indexOf(D.last)));
+  if (q.title === 'The Total') { const max = Math.max(...D.monthly) || 1, top = D.monthly.indexOf(max);
+    return frame(i, D.monthly.map((v, m) => { const x = 110 + m * 78.2, y = 1200 - 24 - 150 * v / max; return `<line x1="${x}" y1="1200" x2="${x}" y2="${y}" stroke="#000" stroke-width="1.4"/><circle cx="${x}" cy="${y}" r="${m === top ? 15 : 6}" fill="${m === top ? g : '#000'}"/>`; }).join('')); }
+  if (q.title === 'Memory') return frame(i, ring(820, 1010, 190, D.cache_share, g, 'rgba(0,0,0,.2)', 14));
+  if (q.title === 'Peak Day') return frame(i, line(trace(monthVals(peakM), 96, 984, 1200, 300), 1200, peakD - 1));
+  if (q.title === 'Last Light') return frame(i, dial(800, 1000, 112, '#000', g));
+  return '';
+}
+
+// Orbit: twelve rings, January innermost; each used day is a star on its month's ring, bigger when it burned more.
+function orbit(q, i) {
+  const g = `url(#g${i})`;
+  const system = (cx, cy, r0, dr, lit) => {
+    let s = '';
+    for (let m = 0; m < 12; m++) {
+      const r = r0 + m * dr;
+      s += `<circle cx="${cx}" cy="${cy}" r="${r}" fill="none" stroke="rgba(255,255,255,.13)"/>`;
+      monthVals(m).forEach((v, d) => {
+        if (!v) return;
+        const a = d / 31 * 2 * Math.PI - Math.PI / 2, t = Math.sqrt(v / dayMax), on = lit(m, d, t);
+        s += `<circle cx="${(cx + r * Math.cos(a)).toFixed(1)}" cy="${(cy + r * Math.sin(a)).toFixed(1)}" r="${(2.4 + (on ? 11 : 8) * t).toFixed(1)}" fill="${on ? g : '#fff'}" opacity="${on ? 1 : (.38 + .6 * t).toFixed(2)}"/>`;
+      });
+    }
+    return s;
+  };
+  if (q.title === 'Cover') return frame(i, system(540, 1004, 46, 22, (m, d, t) => t > .5));
+  if (q.title === 'The Total') { const max = Math.max(...D.monthly) || 1;
+    return frame(i, `<line x1="60" y1="1150" x2="1020" y2="1150" stroke="rgba(255,255,255,.14)"/>` + D.monthly.map((v, m) => `<circle cx="${118 + m * 76.7}" cy="1150" r="${(4 + 30 * Math.sqrt(v / max)).toFixed(1)}" fill="${v === max ? g : '#fff'}" opacity="${v === max ? 1 : .8}"/>`).join('')); }
+  if (q.title === 'Memory') return frame(i, ring(820, 1010, 190, D.cache_share, g, 'rgba(255,255,255,.14)', 8) + `<circle cx="820" cy="1010" r="250" fill="none" stroke="rgba(255,255,255,.07)"/><circle cx="820" cy="1010" r="130" fill="none" stroke="rgba(255,255,255,.07)"/>`);
+  if (q.title === 'Peak Day') { const r = 50 + peakM * 22, a = (peakD - 1) / 31 * 2 * Math.PI - Math.PI / 2, x = 800 + r * Math.cos(a), y = 1060 + r * Math.sin(a);
+    return frame(i, system(800, 1060, 50, 22, (m, d) => m === peakM && d === peakD - 1) + `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="30" fill="none" stroke="${C.hex}" stroke-width="1.5"/><circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="52" fill="none" stroke="${C.hex}" stroke-width="1" opacity=".5"/>`); }
+  if (q.title === 'Last Light') return frame(i, `<circle cx="800" cy="1010" r="96" fill="none" stroke="rgba(255,255,255,.14)"/>` + dial(800, 1010, 96, 'rgba(255,255,255,.75)', g));
+  return '';
+}
+
+// Ridge: the cover stacks twelve ridgelines, one per month; other pages carry one horizon drawn from that page's data.
+function ridge(q, i) {
+  const g = `url(#g${i})`, fade = `<linearGradient id="f${i}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${C.hex}" stop-opacity=".42"/><stop offset="1" stop-color="${C.hex}" stop-opacity="0"/></linearGradient>`;
+  const hill = (pts, base, paint, w, fill) => { const d = curve(pts); return `<path d="${d} L984,${base} L96,${base}Z" style="fill:${fill}"/><path d="${d}" fill="none" stroke="${paint}" stroke-width="${w}" stroke-linejoin="round"/>`; };
+  const horizon = (vals, mark) => { const pts = trace(vals, 96, 984, 1206, 170); let s = hill(pts, 1206, 'rgba(244,242,236,.9)', 2, `url(#f${i})`);
+    if (mark != null) { const [x, y] = pts[mark]; s += `<line x1="${x}" y1="${y}" x2="${x}" y2="1206" stroke="${C.hex}" stroke-width="1.5"/><circle cx="${x}" cy="${y}" r="13" fill="${g}"/>`; }
+    return frame(i, s, fade); };
+  if (q.title === 'Cover') return frame(i, Array.from({ length: 12 }, (_, m) => { const v = monthVals(m); while (v.length < 31) v.push(0);
+    return hill(trace(smooth(v.map(x => Math.min(x, dayHigh)), 1), 96, 984, 772 + m * 38, 150, dayHigh), 772 + m * 38 + 40, m === peakM ? g : 'rgba(244,242,236,.8)', m === peakM ? 3.5 : 1.8, 'var(--bg)'); }).join(''));
+  if (q.title === 'The Total') return horizon(smooth(yearVals, 5));
+  if (q.title === 'Memory') return frame(i, ring(820, 1010, 190, D.cache_share, g, 'rgba(244,242,236,.16)', 8));
+  if (q.title === 'Peak Day') return horizon(monthVals(peakM), peakD - 1);
+  if (q.title === 'Last Light' && D.hours) return horizon(smooth(D.hours, 1), +D.latest.time.slice(0, 2));
+  return '';
+}
+
+// Ticket: the tear line, and a barcode whose 53 bars are the 53 weeks of the year (a wider bar is a heavier week).
+function ticket(q, i) {
+  const max = Math.max(...weeks) || 1, w = weeks.map(v => 2 + 20 * v / max), gap = 6, k = (880 - gap * 52) / w.reduce((a, b) => a + b, 0);
+  let x = 100;
+  const code = w.map(b => { const r = `<rect x="${x.toFixed(1)}" y="1114" width="${(b * k).toFixed(1)}" height="50" fill="#131210"/>`; x += b * k + gap; return r; }).join('');
+  return frame(i, `<circle cx="44" cy="1096" r="24" fill="#0A0A0A"/><circle cx="1036" cy="1096" r="24" fill="#0A0A0A"/><line x1="86" y1="1096" x2="994" y2="1096" stroke="rgba(19,18,16,.45)" stroke-width="2.5" stroke-dasharray="1 11" stroke-linecap="round"/>${code}`);
+}
+
+const DRAW = { aura, paper, orbit, ridge, ticket };
+const ornament = (q, i) => DRAW[THEME] ? DRAW[THEME](q, i) : '';
+const header = (q, i, n) => `<header class="run"><span>Token Annual · ${D.year}</span><span><i>${q.title}</i>&nbsp;&nbsp;${two(i + 1)} / ${two(n)}</span></header>`;
 if (CARD) {
   const nums = [[`${tv}<span class="u">${tu}</span>`, 'Token'], [`${D.active_days}<span class="u">天</span>`, '打开过它'],
     D.latest ? [clock(D.latest.time), '最晚的一次'] : [`${D.streak.days}<span class="u">天</span>`, '最长连着用']];
