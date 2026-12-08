@@ -79,7 +79,7 @@ const Reader = (() => {
       if (!b) return;
       if (b.dataset.t) { $('.rd-menu').hidden = true; return setTheme(b.dataset.t); }
       if (b.dataset.go) return go(+b.dataset.go);
-      ({menu: () => $('.rd-menu').hidden = !$('.rd-menu').hidden, end: () => go(pages), close, prev: () => go(at - 1), next: () => at >= pages ? close() : go(at + 1)})[b.dataset.a]?.();
+      ({menu: () => $('.rd-menu').hidden = !$('.rd-menu').hidden, end: () => at === pages ? shareHere(b) : go(pages), close, prev: () => go(at - 1), next: () => at >= pages ? close() : go(at + 1)})[b.dataset.a]?.();
     });
     $('.rd-hit').addEventListener('click', e => { const r = clip.getBoundingClientRect(); go(at + (e.clientX - r.left < r.width / 3 ? -1 : 1)); });
     root.addEventListener('wheel', e => {
@@ -203,6 +203,15 @@ const Reader = (() => {
     if (!box) return;
     box.classList.add('show');
     box.querySelector('input').value = link;
+  }
+
+  // The top "分享" button pressed on the end screen itself: copy the link if there is one,
+  // otherwise point at the button that makes one.
+  function shareHere(b) {
+    const link = state.link || (state.mode === 'shared' ? location.href.split('#')[0] : null);
+    if (!link) return $('.rd-acts .main').animate([{transform: 'scale(1)'}, {transform: 'scale(1.07)'}, {transform: 'scale(1)'}], {duration: 420, iterations: 2});
+    showLink(link);
+    navigator.clipboard.writeText(link).then(() => { b.textContent = '链接已复制'; setTimeout(() => b.textContent = '分享', 1400); });
   }
 
   async function share() {
