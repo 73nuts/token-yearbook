@@ -8,7 +8,7 @@ const Reader = (() => {
   const css = `
 .rd{position:fixed;inset:0;z-index:50;display:grid;grid-template-rows:auto auto 1fr auto;background:var(--rbg);color:var(--rfg);
   font-family:'Noto Serif SC','Songti SC',serif;transition:background .5s,color .5s;overscroll-behavior:contain}
-.rd [hidden]{display:none!important}
+.rd[hidden],.rd [hidden]{display:none!important}
 .rd button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .rd-top{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:calc(14px + env(safe-area-inset-top,0px)) clamp(16px,4vw,48px) 10px}
 .rd-logo{font:900 22px/1 'Gloock','Noto Serif SC',serif;letter-spacing:-.01em;white-space:nowrap;text-decoration:none;color:inherit}
