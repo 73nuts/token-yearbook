@@ -4,7 +4,7 @@
 // 'shared' (opened from a /r/<id> link).
 
 const Reader = (() => {
-  const THEMES = [['aura', '黑底流光'], ['holo', '镭射'], ['neon', '霓虹'], ['klein', '蓝图'], ['sunset', '落日'], ['polar', '极光'], ['candy', '糖果']];
+  const THEMES = [['aura', '黑底流光'], ['sunset', '落日'], ['candy', '糖果'], ['garden', '花园'], ['sky', '气球'], ['citrus', '柑橘'], ['vinyl', '唱片']];
   const css = `
 .rd{position:fixed;inset:0;z-index:50;display:grid;grid-template-rows:auto auto 1fr auto;background:var(--rbg);color:var(--rfg);
   font-family:'Noto Serif SC','Songti SC',serif;transition:background .5s,color .5s;overscroll-behavior:contain}

@@ -10,7 +10,7 @@
 //   GET    /r/<id>             the report page, with the sharer's card as the link preview
 //   GET    /r/<id>/card.jpg
 
-const THEMES = ['aura', 'holo', 'neon', 'klein', 'sunset', 'polar', 'candy'];
+const THEMES = ['aura', 'sunset', 'candy', 'garden', 'sky', 'citrus', 'vinyl'];
 const PER_HOUR = 20;  // links one network address may create per hour
 const ID = /^[0-9A-Za-z]{8}$/;
 

@@ -84,74 +84,11 @@ body{background:var(--bg);color:var(--fg);font-family:var(--latin),'Noto Serif S
 .deco{position:absolute;inset:0;z-index:1;pointer-events:none}
 .deco svg{display:block}
 
-/* Six looks, six palettes. None of them borrows the reader's year colour except on the colour page itself:
-   each is its own world, so a wall of them never reads as one design in different inks. */
+/* Six scenes, six palettes: each is something you can name (a sunset, a bowl of sweets, a flower bed, balloons, cut fruit, a record)
+   in bright full-page colour with solid bold numerals. None borrows the reader's year colour except on the colour page itself. */
 .left .cal,.left .models,.left .glance,.left .vs,.left .legend{width:100%;text-align:left}
 .grain::after{content:'';position:absolute;inset:0;z-index:1;pointer-events:none;mix-blend-mode:overlay;opacity:.45;
   background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='300' height='300'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 .35 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>")}
-
-/* ---------- Holo: a compact disc under light. Silver ground, five iridescent colours, thin black numerals, everything centred ---------- */
-[data-theme=holo]{--bg:#ECEDF2;--fg:#0B0B12;--muted:rgba(11,11,18,.66);--rule:rgba(11,11,18,.2);--accent:#0B0B12;
-  --latin:'Cormorant Garamond';--display:'Cormorant Garamond';--hero-w:300;--hero-size:380px;--hero-track:-.05em;--zh-w:400;--zh-head-w:500;
-  --cell-off:rgba(255,255,255,.55);--cell-on:#0B0B12;--cell-r:50%;--bar-h:8px;--bar-off:rgba(255,255,255,.6);--bar-r:4px}
-[data-theme=holo] .p{background:radial-gradient(55% 40% at 10% 6%,#FF8FD0,transparent 70%),radial-gradient(52% 40% at 94% 16%,#6FE3FF,transparent 70%),radial-gradient(60% 42% at 84% 80%,#B79BFF,transparent 70%),radial-gradient(56% 40% at 6% 90%,#C4FF7A,transparent 70%),radial-gradient(42% 30% at 50% 50%,#FFE38A,transparent 70%),#ECEDF2}
-[data-theme=holo] .p:nth-child(even){background:radial-gradient(55% 40% at 92% 4%,#C4FF7A,transparent 70%),radial-gradient(52% 40% at 6% 20%,#B79BFF,transparent 70%),radial-gradient(60% 42% at 12% 84%,#6FE3FF,transparent 70%),radial-gradient(56% 40% at 96% 88%,#FF8FD0,transparent 70%),radial-gradient(42% 30% at 50% 46%,#FFE38A,transparent 70%),#ECEDF2}
-[data-theme=holo] .run{letter-spacing:.04em;text-transform:none;font-size:30px;color:var(--fg)}
-[data-theme=holo] .body{align-items:center;text-align:center}
-[data-theme=holo] .hero .u{font-size:.24em}
-[data-theme=holo] .en{font-size:64px}
-[data-theme=holo] .foot{color:var(--fg)}
-[data-theme=holo] .disc{position:absolute;border-radius:50%;opacity:.92;
-  background:radial-gradient(circle,transparent 0 12%,rgba(255,255,255,.95) 12.4% 13.2%,transparent 13.6% 20%,rgba(255,255,255,.6) 20.3% 20.9%,transparent 21.2% 68%,rgba(255,255,255,.7) 68.4% 69.4%,transparent 69.8%),
-    conic-gradient(from var(--turn),#FF6FC2,#FFE066,#A8FF6A,#5CE6FF,#9A7BFF,#FF6FC2,#FFE066,#A8FF6A,#5CE6FF,#9A7BFF,#FF6FC2);
-  -webkit-mask:radial-gradient(circle,transparent 0 9.6%,#000 10% 70%,transparent 70.4%);mask:radial-gradient(circle,transparent 0 9.6%,#000 10% 70%,transparent 70.4%)}
-[data-theme=holo] .tags span{background:rgba(255,255,255,.5);border-color:transparent}
-[data-theme=holo] .tags span:first-child{background:var(--fg);color:#fff}
-[data-theme=holo] .tags,[data-theme=holo] .cardnums{justify-content:center}
-[data-theme=holo] .swatch{margin-left:auto;margin-right:auto;box-shadow:0 0 0 10px rgba(255,255,255,.6)}
-[data-theme=holo] .cardtop{flex-direction:column;gap:20px}
-[data-theme=holo] .card .swatch{width:190px;height:190px}
-[data-theme=holo] .card .sub{margin-top:24px}
-[data-theme=holo] .card .cardnums{margin-top:32px}
-[data-theme=holo] .card .foot{justify-content:center}
-
-/* ---------- Neon: a sign at night. Near-black violet, numerals bent out of pink tube, everything else in cyan ---------- */
-[data-theme=neon]{--bg:#08030F;--fg:#F7F2FF;--muted:rgba(247,242,255,.64);--rule:rgba(33,230,255,.3);--accent:#21E6FF;--pink:#FF2E97;--cyan:#21E6FF;
-  --latin:'Instrument Serif';--display:'Instrument Serif';--hero-w:400;--hero-size:340px;--hero-track:-.01em;--zh-w:400;--zh-head-w:500;
-  --cell-off:rgba(33,230,255,.1);--cell-on:#21E6FF;--cell-r:50%;--bar-h:10px;--bar-off:rgba(33,230,255,.12);--bar-r:5px}
-[data-theme=neon] .p{background:radial-gradient(80% 40% at 50% 104%,rgba(255,46,151,.34),transparent 70%),radial-gradient(60% 36% at 100% 0%,rgba(33,230,255,.2),transparent 70%),#08030F}
-[data-theme=neon] .run{color:var(--cyan);letter-spacing:.24em;font-size:22px}
-[data-theme=neon] .body{justify-content:flex-start;padding-top:72px}
-[data-theme=neon] .glance-page .body,[data-theme=neon] .colour-page .body,[data-theme=neon] .vs-page .body{padding-top:44px}
-[data-theme=neon] .card .body{justify-content:center;padding-top:0}
-[data-theme=neon] .label{color:var(--cyan);letter-spacing:.2em;font-size:30px}
-[data-theme=neon] .hero,[data-theme=neon] .gv{font-style:italic;color:transparent;-webkit-text-stroke:3px var(--pink);filter:drop-shadow(0 0 5px var(--pink)) drop-shadow(0 0 26px rgba(255,46,151,.85))}
-[data-theme=neon] .gv{-webkit-text-stroke-width:2px;filter:drop-shadow(0 0 4px var(--pink)) drop-shadow(0 0 16px rgba(255,46,151,.7))}
-[data-theme=neon] .hero .u,[data-theme=neon] .gv .u{font-style:normal;color:var(--fg);-webkit-text-stroke:0}
-[data-theme=neon] .en{color:var(--cyan)}
-[data-theme=neon] .m .bar i{background:linear-gradient(90deg,var(--pink),var(--cyan));box-shadow:0 0 18px rgba(255,46,151,.7)}
-[data-theme=neon] .tags span{border-color:var(--cyan);color:var(--cyan)}
-[data-theme=neon] .tags span:first-child{border-color:var(--pink);color:var(--pink);box-shadow:0 0 18px rgba(255,46,151,.5),inset 0 0 12px rgba(255,46,151,.3)}
-[data-theme=neon] .swatch{box-shadow:0 0 0 4px #08030F,0 0 0 7px var(--cyan),0 0 40px 6px rgba(33,230,255,.6)}
-[data-theme=neon] .legend i{border:0}
-[data-theme=neon] .cta{color:var(--cyan)}
-
-/* ---------- Klein: a drawing sheet. One saturated blue, white Didone numerals and hairlines, a single vermilion dot ---------- */
-[data-theme=klein]{--bg:#1230F0;--fg:#fff;--muted:rgba(255,255,255,.72);--rule:rgba(255,255,255,.34);--accent:#fff;
-  --latin:'Bodoni Moda';--display:'Bodoni Moda';--hero-w:400;--hero-size:310px;--hero-track:-.045em;--zh-w:300;--zh-head-w:400;
-  --cell-off:rgba(255,255,255,.14);--cell-on:#fff;--cell-r:0;--bar-h:3px;--bar-off:rgba(255,255,255,.22);--bar-r:0}
-[data-theme=klein] .p{background:linear-gradient(rgba(255,255,255,.07) 1px,transparent 1px) 0 -1px/60px 60px,linear-gradient(90deg,rgba(255,255,255,.07) 1px,transparent 1px) -1px 0/60px 60px,radial-gradient(90% 70% at 30% 20%,#2B4BFF,#0B22D0)}
-[data-theme=klein] .run{font-size:22px;color:#fff;border-bottom:1px solid #fff;padding-bottom:24px}
-[data-theme=klein] .body{justify-content:flex-start;padding-top:72px}
-[data-theme=klein] .glance-page .body,[data-theme=klein] .colour-page .body,[data-theme=klein] .vs-page .body{padding-top:44px}
-[data-theme=klein] .card .body{justify-content:center;padding-top:0}
-[data-theme=klein] .label{letter-spacing:.3em;font-size:30px}
-[data-theme=klein] .line{font-size:54px}
-[data-theme=klein] .tags span{border-width:1px;border-color:#fff;border-radius:0}
-[data-theme=klein] .tags span:first-child{background:#FF4B2B;border-color:#FF4B2B}
-[data-theme=klein] .swatch{box-shadow:0 0 0 1px #fff,0 0 0 14px #1230F0,0 0 0 15px rgba(255,255,255,.6)}
-[data-theme=klein] .colour-page .swatch{width:130px;height:130px;margin-left:15px;margin-top:15px}
-[data-theme=klein] .foot{color:#fff}
 
 /* ---------- Sunset: the year as one evening. Violet to orange sky, dunes cut from the four quarters, and a sun that sinks page by page ---------- */
 [data-theme=sunset]{--bg:#1B0B3A;--fg:#FFF6EC;--muted:rgba(255,246,236,.76);--rule:rgba(255,246,236,.3);--accent:#FFD36B;
@@ -171,23 +108,6 @@ body{background:var(--bg);color:var(--fg);font-family:var(--latin),'Noto Serif S
 [data-theme=sunset] .foot{color:var(--fg)}
 [data-theme=sunset] .card .cta{color:#2A0E45}
 
-/* ---------- Polar: northern lights. Deep teal night, green and violet curtains whose folds are the reader's weeks ---------- */
-[data-theme=polar]{--bg:#021018;--fg:#EFFFF8;--muted:rgba(239,255,248,.66);--rule:rgba(239,255,248,.2);--accent:#3CFFB0;
-  --latin:'Cormorant Garamond';--display:'Cormorant Garamond';--hero-w:400;--hero-size:340px;--hero-track:-.03em;--zh-w:300;--zh-head-w:400;
-  --cell-off:rgba(239,255,248,.1);--cell-on:#3CFFB0;--cell-r:50%;--bar-h:6px;--bar-off:rgba(239,255,248,.14);--bar-r:3px}
-[data-theme=polar] .p{background:linear-gradient(180deg,#020A14 0%,#03202B 55%,#05343A 100%)}
-[data-theme=polar] .run{letter-spacing:.3em;font-size:22px}
-[data-theme=polar] .body{justify-content:flex-start;padding-top:72px}
-[data-theme=polar] .glance-page .body,[data-theme=polar] .colour-page .body,[data-theme=polar] .vs-page .body{padding-top:44px}
-[data-theme=polar] .card .body{justify-content:center;padding-top:0}
-[data-theme=polar] .hero{font-style:italic}
-[data-theme=polar] .hero .u{font-style:normal;font-size:.24em}
-[data-theme=polar] .label{letter-spacing:.28em;font-size:30px;color:#9DFFD6}
-[data-theme=polar] .m .bar i{background:linear-gradient(90deg,#3CFFB0,#4BD9FF,#9B6BFF)}
-[data-theme=polar] .tags span:first-child{border-color:#3CFFB0;color:#3CFFB0}
-[data-theme=polar] .swatch{box-shadow:0 0 90px 10px rgba(60,255,176,.35)}
-[data-theme=polar] .legend i{border:0}
-
 /* ---------- Candy: a bowl of sweets. Lilac to peach, fat Didone numerals in indigo, glossy balls sized by the data ---------- */
 [data-theme=candy]{--bg:#EADFFF;--fg:#1D1147;--muted:rgba(29,17,71,.68);--rule:rgba(29,17,71,.2);--accent:#FF4B7D;
   --latin:'Bodoni Moda';--display:'Bodoni Moda';--hero-w:800;--hero-size:270px;--hero-track:-.045em;--zh-w:500;--zh-head-w:600;
@@ -205,6 +125,80 @@ body{background:var(--bg);color:var(--fg);font-family:var(--latin),'Noto Serif S
 [data-theme=candy] .tags span:first-child{background:var(--fg);color:#fff}
 [data-theme=candy] .swatch{box-shadow:inset -18px -22px 40px rgba(0,0,0,.2),inset 16px 18px 30px rgba(255,255,255,.55),0 26px 30px -14px rgba(58,30,122,.4)}
 [data-theme=candy] .foot{color:var(--fg)}
+
+/* ---------- Garden: the year as a flower bed. Cream to spring green, one flower per month, taller when it was a heavier month ---------- */
+[data-theme=garden]{--bg:#E3FBB5;--fg:#0F3D2E;--muted:rgba(15,61,46,.74);--rule:rgba(15,61,46,.22);--accent:#FF4F93;
+  --latin:'Cormorant Garamond';--display:'Cormorant Garamond';--hero-w:700;--hero-size:330px;--hero-track:-.045em;--zh-w:500;--zh-head-w:600;
+  --cell-off:rgba(15,61,46,.1);--cell-on:#FF4F93;--cell-r:50%;--bar-h:14px;--bar-off:rgba(255,255,255,.6);--bar-r:7px}
+[data-theme=garden] .p{background:linear-gradient(180deg,#FFFBD1 0%,#E6FBB8 50%,#BDF2A0 100%)}
+[data-theme=garden] .run{letter-spacing:.04em;text-transform:none;font-size:30px;font-weight:600;color:var(--fg)}
+[data-theme=garden] .body{justify-content:flex-start;padding-top:56px}
+[data-theme=garden] .glance-page .body,[data-theme=garden] .colour-page .body,[data-theme=garden] .vs-page .body{padding-top:36px}
+[data-theme=garden] .card .body{justify-content:center;padding-top:0}
+[data-theme=garden] .hero .u{font-size:.25em;font-weight:600}
+[data-theme=garden] .m{font-weight:600}
+[data-theme=garden] .m .bar i{background:linear-gradient(90deg,#FF4F93,#FFB52E)}
+[data-theme=garden] .tags span{background:#fff;border-color:transparent;font-weight:600}
+[data-theme=garden] .tags span:first-child{background:var(--fg);color:#fff}
+[data-theme=garden] .swatch{box-shadow:0 0 0 8px #fff,0 18px 30px -8px rgba(15,61,46,.35)}
+[data-theme=garden] .foot{color:#F6FFDC}
+[data-theme=garden] .card .foot{color:var(--fg)}
+
+/* ---------- Sky: a clear afternoon. Deep to light blue, white numerals, balloons that fly higher the more was used ---------- */
+[data-theme=sky]{--bg:#2A6BFF;--fg:#fff;--muted:rgba(255,255,255,.88);--rule:rgba(255,255,255,.4);--accent:#FFD84A;
+  --latin:'Bodoni Moda';--display:'Bodoni Moda';--hero-w:700;--hero-size:280px;--hero-track:-.04em;--zh-w:500;--zh-head-w:600;
+  --cell-off:rgba(255,255,255,.2);--cell-on:#fff;--cell-r:50%;--bar-h:14px;--bar-off:rgba(255,255,255,.25);--bar-r:7px}
+[data-theme=sky] .p{background:linear-gradient(180deg,#1238CF 0%,#2A6BFF 45%,#58A4FF 100%)}
+[data-theme=sky] .run{letter-spacing:.04em;text-transform:none;font-size:28px;font-weight:600;color:#fff}
+[data-theme=sky] .body{justify-content:flex-start;padding-top:60px}
+[data-theme=sky] .glance-page .body,[data-theme=sky] .colour-page .body,[data-theme=sky] .vs-page .body{padding-top:40px}
+[data-theme=sky] .card .body{justify-content:center;padding-top:0}
+[data-theme=sky] .hero{font-style:italic}
+[data-theme=sky] .hero .u{font-style:normal}
+[data-theme=sky] .gv{font-size:92px}
+[data-theme=sky] .m{font-weight:600}
+[data-theme=sky] .m .bar i{background:#FFD84A}
+[data-theme=sky] .tags span{border-color:#fff;font-weight:600}
+[data-theme=sky] .tags span:first-child{background:#FFD84A;border-color:#FFD84A;color:#0B2E7A}
+[data-theme=sky] .swatch{box-shadow:0 0 0 8px #fff,0 20px 34px -8px rgba(6,24,110,.5)}
+[data-theme=sky] .legend i{border-color:#fff}
+[data-theme=sky] .foot{color:#0B2E7A;font-weight:600}
+[data-theme=sky] .card .foot{color:#fff}
+
+/* ---------- Citrus: a cutting board in the sun. Lemon to tangerine, dark-rind numerals, fruit slices sized by the data ---------- */
+[data-theme=citrus]{--bg:#FFD23F;--fg:#2B1200;--muted:rgba(43,18,0,.74);--rule:rgba(43,18,0,.24);--accent:#E8430A;
+  --latin:'Instrument Serif';--display:'Gloock';--hero-w:400;--hero-size:250px;--hero-track:-.02em;--zh-w:500;--zh-head-w:600;
+  --cell-off:rgba(43,18,0,.1);--cell-on:#E8430A;--cell-r:50%;--bar-h:14px;--bar-off:rgba(255,255,255,.5);--bar-r:7px}
+[data-theme=citrus] .p{background:linear-gradient(160deg,#FFF27A 0%,#FFD23F 52%,#FFA42B 100%)}
+[data-theme=citrus] .run{letter-spacing:.04em;text-transform:none;font-size:30px;color:var(--fg)}
+[data-theme=citrus] .body{justify-content:flex-start;padding-top:60px}
+[data-theme=citrus] .glance-page .body,[data-theme=citrus] .colour-page .body,[data-theme=citrus] .vs-page .body{padding-top:40px}
+[data-theme=citrus] .card .body{justify-content:center;padding-top:0}
+[data-theme=citrus] .gv{font-size:92px}
+[data-theme=citrus] .m .bar i{background:linear-gradient(90deg,#E8430A,#59B82A)}
+[data-theme=citrus] .tags span{background:#FFF6D6;border-color:transparent;font-weight:600}
+[data-theme=citrus] .tags span:first-child{background:var(--fg);color:#FFF27A}
+[data-theme=citrus] .swatch{box-shadow:0 0 0 8px #FFF6D6,0 0 0 16px #FF8A00,0 22px 30px -6px rgba(120,50,0,.4)}
+[data-theme=citrus] .colour-page .swatch,[data-theme=citrus] .card .swatch{margin-left:16px;margin-top:16px}
+[data-theme=citrus] .foot{color:var(--fg)}
+
+/* ---------- Vinyl: the year pressed on a record. Coral to magenta sleeve, cream numerals, grooves cut from the twelve months ---------- */
+[data-theme=vinyl]{--bg:#FF4458;--fg:#FFF3E0;--muted:rgba(255,243,224,.88);--rule:rgba(255,243,224,.4);--accent:#FFD84A;
+  --latin:'Instrument Serif';--display:'Instrument Serif';--hero-w:400;--hero-size:380px;--hero-track:-.035em;--zh-w:500;--zh-head-w:600;
+  --cell-off:rgba(255,243,224,.2);--cell-on:#FFF3E0;--cell-r:50%;--bar-h:12px;--bar-off:rgba(255,243,224,.24);--bar-r:6px}
+[data-theme=vinyl] .p{background:linear-gradient(160deg,#FF8159 0%,#FF4458 52%,#D21C6B 100%)}
+[data-theme=vinyl] .run{letter-spacing:.04em;text-transform:none;font-size:30px;color:var(--fg)}
+[data-theme=vinyl] .body{justify-content:flex-start;padding-top:52px}
+[data-theme=vinyl] .glance-page .body,[data-theme=vinyl] .colour-page .body,[data-theme=vinyl] .vs-page .body{padding-top:40px}
+[data-theme=vinyl] .card .body{justify-content:center;padding-top:0}
+[data-theme=vinyl] .hero{margin-left:-8px}
+[data-theme=vinyl] .hero .u{font-size:.24em}
+[data-theme=vinyl] .m .bar i{background:#FFD84A}
+[data-theme=vinyl] .tags span{border-color:var(--fg);font-weight:600}
+[data-theme=vinyl] .tags span:first-child{background:#FFD84A;border-color:#FFD84A;color:#4A0A1E}
+[data-theme=vinyl] .swatch{box-shadow:0 0 0 8px #FFF3E0,0 22px 34px -8px rgba(90,0,40,.5)}
+[data-theme=vinyl] .legend i{border-color:var(--fg)}
+[data-theme=vinyl] .foot{color:var(--fg)}
 
 /* ---------- Aura: the site's own look. Black, light serif numerals, and the reader's year colour drawn as light:
    a disc, bars, a ring, all shaped by their data. Two people with different colours get different-looking pages. ---------- */
@@ -359,14 +353,6 @@ const ring = (cx, cy, r, share, paint, track, w) => {
   const len = 2 * Math.PI * r;
   return `<circle cx="${cx}" cy="${cy}" r="${r}" fill="none" stroke="${track}" stroke-width="1.5"/><circle cx="${cx}" cy="${cy}" r="${r}" fill="none" stroke="${paint}" stroke-width="${w}" stroke-linecap="round" stroke-dasharray="${len * share} ${len}" transform="rotate(-90 ${cx} ${cy})"/>`;
 };
-// A 24-hour dial: one tick per hour, longer when more was used then; the hour of the latest night is the coloured one.
-const dial = (cx, cy, R, ink, paint) => {
-  if (!D.hours || !D.latest) return '';
-  const max = Math.max(...D.hours) || 1, lh = +D.latest.time.slice(0, 2), at = (h, r) => { const a = h / 24 * 2 * Math.PI - Math.PI / 2; return [cx + r * Math.cos(a), cy + r * Math.sin(a)]; };
-  return D.hours.map((v, h) => { const [x1, y1] = at(h, R), [x2, y2] = at(h, R + 14 + 110 * Math.sqrt(v / max)), on = h === lh;
-    return `<line x1="${x1.toFixed(1)}" y1="${y1.toFixed(1)}" x2="${x2.toFixed(1)}" y2="${y2.toFixed(1)}" stroke="${on ? paint : ink}" stroke-width="${on ? 8 : 1.8}" stroke-linecap="round"/>`; }).join('')
-    + [0, 6, 12, 18].map(h => { const [x, y] = at(h, R - 34); return `<text x="${x}" y="${y + 9}" text-anchor="middle" style="font:400 28px var(--latin);fill:${ink};opacity:.6">${h}</text>`; }).join('');
-};
 
 // Aura: the year colour as light, one shape per page.
 function aura(q, i) {
@@ -397,40 +383,6 @@ function aura(q, i) {
 function rng(seed) { return () => (seed = (seed * 16807) % 2147483647) / 2147483647; }
 const plain = q => /glance|colour|vs/.test(q.cls);   // the pages that are already full: no drawing behind them
 
-// Holo: the disc itself. Centred on the cover like a CD with the year as its label, cut off by a corner elsewhere.
-function holo(q, i) {
-  if (plain(q) || q.title === 'Rhythm') return '';
-  const at = q.cls === 'cover' ? 'left:110px;top:245px;width:860px;height:860px' : ['right:-400px;bottom:-380px', 'left:-420px;bottom:-400px', 'right:-430px;bottom:-300px'][i % 3] + ';width:800px;height:800px';
-  return `<div class="deco"><div class="disc" style="${at};--turn:${i * 47}deg"></div></div>`;
-}
-
-// Neon: capsule tubes in cyan, one per week, month, day or hour; the one the page is about is the pink one.
-function neon(q, i) {
-  const P = '#FF2E97', Y = '#21E6FF';
-  const tubes = (vals, lit, hi = 300) => { const max = Math.max(...vals) || 1, step = 888 / vals.length, w = Math.max(7, step * .52);
-    return vals.map((v, k) => { const h = w + (hi - w) * Math.sqrt(v / max); return `<rect x="${(96 + k * step + (step - w) / 2).toFixed(1)}" y="${(1200 - h).toFixed(1)}" width="${w.toFixed(1)}" height="${h.toFixed(1)}" rx="${(w / 2).toFixed(1)}" fill="none" stroke="${lit(k) ? P : Y}" stroke-width="2.6"/>`; }).join(''); };
-  const s = q.title === 'Cover' ? tubes(weeks, () => false, 330)
-    : q.title === 'The Total' ? tubes(D.monthly, k => D.monthly[k] === Math.max(...D.monthly), 190)
-    : q.title === 'Memory' ? ring(820, 1010, 190, D.cache_share, P, Y, 9)
-    : q.title === 'Peak Day' ? tubes(monthVals(peakM), k => k === peakD - 1)
-    : q.title === 'Last Light' ? `<circle cx="800" cy="1000" r="112" fill="none" stroke="${Y}" stroke-width="2"/>` + dial(800, 1000, 112, Y, P) : '';
-  return s && frame(i, `<g filter="url(#n${i})">${s}</g>`, `<filter id="n${i}" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="9" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>`);
-}
-
-// Klein: one white hairline per page and a single vermilion dot where the page's number sits on it.
-function klein(q, i) {
-  const W = '#fff', dot = '#FF4B2B';
-  const line = (pts, mark) => { const [mx, my] = pts[mark];
-    return `<line x1="96" y1="1200" x2="984" y2="1200" stroke="rgba(255,255,255,.45)"/><path d="${curve(pts)}" fill="none" stroke="${W}" stroke-width="2" stroke-linejoin="round"/><line x1="${mx}" y1="${my}" x2="${mx}" y2="1200" stroke="${W}"/><circle cx="${mx}" cy="${my}" r="17" fill="${dot}"/>`; };
-  if (q.title === 'Cover') return frame(i, line(trace(smooth(yearVals, 4), 96, 984, 1200, 330), yearKeys.indexOf(D.last)));
-  if (q.title === 'The Total') { const max = Math.max(...D.monthly) || 1, top = D.monthly.indexOf(max);
-    return frame(i, D.monthly.map((v, m) => { const x = 110 + m * 78.2, y = 1176 - 150 * v / max; return `<line x1="${x}" y1="1200" x2="${x}" y2="${y}" stroke="${W}" stroke-width="1.6"/><circle cx="${x}" cy="${y}" r="${m === top ? 16 : 6}" fill="${m === top ? dot : W}"/>`; }).join('')); }
-  if (q.title === 'Memory') return frame(i, ring(820, 1010, 190, D.cache_share, dot, 'rgba(255,255,255,.7)', 14));
-  if (q.title === 'Peak Day') return frame(i, line(trace(monthVals(peakM), 96, 984, 1200, 300), peakD - 1));
-  if (q.title === 'Last Light') return frame(i, `<circle cx="800" cy="1000" r="112" fill="none" stroke="rgba(255,255,255,.6)"/>` + dial(800, 1000, 112, W, dot));
-  return '';
-}
-
 // Sunset: four dunes, one per quarter, their outline that quarter's days; the sun stands high on the cover and is nearly down by the last page.
 function sunset(q, i) {
   const tone = ['#7A1F6A', '#56155F', '#391052', '#210A3B'];
@@ -441,34 +393,96 @@ function sunset(q, i) {
   return frame(i, sun + dunes, `<linearGradient id="ss${i}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFF3B0"/><stop offset="1" stop-color="#FF9A3D"/></linearGradient><filter id="sb${i}" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="50"/></filter>`);
 }
 
-// Polar: curtains of light. Each fold is one week (or month, day, hour, depending on the page); a heavier one reaches higher.
-function polar(q, i) {
-  const r = rng(i * 131 + 7), stars = Array.from({ length: 90 }, () => `<circle cx="${(r() * 1080).toFixed(0)}" cy="${(r() * 900).toFixed(0)}" r="${(.6 + r() * 1.5).toFixed(1)}" fill="#fff" opacity="${(.25 + r() * .6).toFixed(2)}"/>`).join('');
-  const vals = q.title === 'The Total' ? D.monthly : q.title === 'Peak Day' ? monthVals(peakM) : q.title === 'Last Light' && D.hours ? D.hours : weeks;
-  const max = Math.max(...vals) || 1, w = 1080 / vals.length, top = plain(q) ? 330 : 620, low = plain(q) ? 120 : 220;
-  const folds = vals.map((v, k) => { const h = low + (top - low) * Math.sqrt(v / max); return `<rect x="${(k * w).toFixed(1)}" y="${(1230 - h).toFixed(1)}" width="${(w + 1).toFixed(1)}" height="${h.toFixed(1)}" fill="url(#pg${i})"/>`; }).join('');
-  return frame(i, `${stars}<g filter="url(#pw${i})" opacity=".55">${folds}</g><g filter="url(#pb${i})" opacity="${plain(q) ? .6 : .95}">${folds}</g><rect y="1100" width="1080" height="250" fill="url(#pf${i})"/>`,
-    `<linearGradient id="pg${i}" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#3CFFB0" stop-opacity="0"/><stop offset=".16" stop-color="#3CFFB0" stop-opacity=".95"/><stop offset=".5" stop-color="#4BD9FF" stop-opacity=".5"/><stop offset=".8" stop-color="#9B6BFF" stop-opacity=".28"/><stop offset="1" stop-color="#9B6BFF" stop-opacity="0"/></linearGradient>
-     <linearGradient id="pf${i}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#021018" stop-opacity="0"/><stop offset=".55" stop-color="#021018"/></linearGradient>
-     <filter id="pb${i}" x="-10%" y="-10%" width="120%" height="120%"><feGaussianBlur stdDeviation="12 4"/></filter><filter id="pw${i}" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="40 20"/></filter>`);
-}
+// Glossy balls, shared by Candy, Sky and Garden: COL is a list of [highlight, body, shade].
+const gloss = (i, COL) => ({
+  defs: COL.map((c, k) => `<radialGradient id="cb${i}_${k}" cx=".34" cy=".28" r=".82"><stop offset="0" stop-color="#fff"/><stop offset=".14" stop-color="${c[0]}"/><stop offset=".58" stop-color="${c[1]}"/><stop offset="1" stop-color="${c[2]}"/></radialGradient>`).join('') + `<filter id="cs${i}" x="-50%" y="-200%" width="200%" height="500%"><feGaussianBlur stdDeviation="14"/></filter>`,
+  ball: (x, y, r, k, floor = true) => (floor ? `<ellipse cx="${x.toFixed(1)}" cy="${(y + r * .96).toFixed(1)}" rx="${(r * .82).toFixed(1)}" ry="${(r * .15).toFixed(1)}" fill="#3A1E7A" opacity=".3" filter="url(#cs${i})"/>` : '') + `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${r.toFixed(1)}" fill="url(#cb${i}_${k % COL.length})"/>`,
+});
+// Things laid side by side on a floor, each as big as its value; shrunk together if they would not fit the page.
+const lineup = (vals, lo, hi, draw, lap = .84) => {
+  const max = Math.max(...vals) || 1, rr = vals.map(v => lo + (hi - lo) * Math.sqrt(v / max)), k = Math.min(1, 900 / (rr.reduce((a, b) => a + 2 * b, 0) * lap));
+  let x = 90; return rr.map((r, n) => { r *= k; const s = draw(x + r, 1216 - r, r, n); x += 2 * r * lap; return s; }).join('');
+};
+const spread = (vals, f) => { const max = Math.max(...vals) || 1; return vals.map((v, k) => v ? f(96 + 888 * (k + .5) / vals.length, Math.sqrt(v / max), k) : '').join(''); };
+const lastHour = D.latest ? +D.latest.time.slice(0, 2) : -1;
 
 // Candy: glossy balls. A bigger ball is a heavier month, day, hour, or the larger share.
 function candy(q, i) {
-  const COL = [['#FFB3A6', '#FF4B3E', '#A8172A'], ['#9DF5D8', '#1FC592', '#08755C'], ['#FFEFA8', '#FFB81F', '#B86E00'], ['#A9C4FF', '#3B6CFF', '#16309F'], ['#FFC2E6', '#FF5FB8', '#A81C74']];
-  const defs = COL.map((c, k) => `<radialGradient id="cb${i}_${k}" cx=".34" cy=".28" r=".82"><stop offset="0" stop-color="#fff"/><stop offset=".14" stop-color="${c[0]}"/><stop offset=".58" stop-color="${c[1]}"/><stop offset="1" stop-color="${c[2]}"/></radialGradient>`).join('') + `<filter id="cs${i}" x="-50%" y="-200%" width="200%" height="500%"><feGaussianBlur stdDeviation="14"/></filter>`;
-  const ball = (x, y, r, k) => `<ellipse cx="${x.toFixed(1)}" cy="${(y + r * .96).toFixed(1)}" rx="${(r * .82).toFixed(1)}" ry="${(r * .15).toFixed(1)}" fill="#3A1E7A" opacity=".3" filter="url(#cs${i})"/><circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${r.toFixed(1)}" fill="url(#cb${i}_${k % 5})"/>`;
-  const row = (vals, lo, hi) => { const max = Math.max(...vals) || 1, rr = vals.map(v => lo + (hi - lo) * Math.sqrt(v / max)), k = Math.min(1, 900 / (rr.reduce((a, b) => a + 2 * b, 0) * .84));
-    let x = 90; return rr.map((r, n) => { r *= k; const b = ball(x + r, 1216 - r, r, n * 3 + i); x += 2 * r * .84; return b; }).join(''); };
-  const s = q.title === 'Cover' ? ball(800, 960, 300, 4) + ball(400, 1060, 150, 2) + ball(190, 1132, 78, 1) + ball(590, 1156, 54, 3)
+  const G = gloss(i, [['#FFB3A6', '#FF4B3E', '#A8172A'], ['#9DF5D8', '#1FC592', '#08755C'], ['#FFEFA8', '#FFB81F', '#B86E00'], ['#A9C4FF', '#3B6CFF', '#16309F'], ['#FFC2E6', '#FF5FB8', '#A81C74']]);
+  const row = (vals, lo, hi) => lineup(vals, lo, hi, (x, y, r, n) => G.ball(x, y, r, n * 3 + i));
+  const small = 220 * Math.sqrt(1 / D.cache_share - 1);
+  const s = q.title === 'Cover' ? G.ball(800, 960, 300, 4) + G.ball(400, 1060, 150, 2) + G.ball(190, 1132, 78, 1) + G.ball(590, 1156, 54, 3)
     : q.title === 'The Total' ? row(D.monthly, 22, 105)
-    : q.title === 'Memory' ? ball(800, 1000, 220, 3) + ball(470, 1216 - 220 * Math.sqrt(1 / D.cache_share - 1), 220 * Math.sqrt(1 / D.cache_share - 1), 0)
+    : q.title === 'Memory' ? G.ball(800, 1000, 220, 3) + G.ball(470, 1216 - small, small, 0)
     : q.title === 'Peak Day' ? row(monthVals(peakM), 14, 130)
     : q.title === 'Last Light' && D.hours ? row(D.hours, 10, 80) : '';
-  return s && frame(i, s, defs);
+  return s && frame(i, s, G.defs);
 }
 
-const DRAW = { aura, holo, neon, klein, sunset, polar, candy };
+// Garden: a flower for every month (or day, or hour). The stem is as tall and the bloom as big as that one's share.
+function garden(q, i) {
+  const G = gloss(i, [['#FFC2DD', '#FF4F93', '#B01E5E'], ['#FFF3B0', '#FFC21F', '#C27A00'], ['#FFC9B8', '#FF6B4A', '#B8321A'], ['#DCCBFF', '#9A6BFF', '#5A2BC2'], ['#FFFFFF', '#FFF4DA', '#E3C98F']]);
+  const flower = (x, h, r, k) => { const top = 1170 - h, lean = (k % 2 ? 1 : -1) * h * .07, side = k % 2 ? 1 : -1;
+    const petals = Array.from({ length: 6 }, (_, p) => { const a = p / 6 * 2 * Math.PI + k; return G.ball(x + r * .62 * Math.cos(a), top + r * .62 * Math.sin(a), r * .46, k, false); }).join('');
+    return `<path d="M${x},1210 Q${x + lean},${1200 - h / 2} ${x},${top}" stroke="#1E8F58" stroke-width="${Math.max(3, r * .13).toFixed(1)}" fill="none" stroke-linecap="round"/><ellipse cx="${x + lean * .5 + side * r * .55}" cy="${1200 - h * .42}" rx="${r * .6}" ry="${r * .22}" fill="#35B36E" transform="rotate(${side * -28} ${x + lean * .5 + side * r * .55} ${1200 - h * .42})"/>${petals}${G.ball(x, top, r * .4, k % 5 === 1 ? 2 : 1, false)}`; };
+  const bed = (vals, amp, lo, hi) => spread(vals, (x, t, k) => flower(x, 70 + amp * t, lo + (hi - lo) * t, k));
+  const small = 150 * Math.sqrt(1 / D.cache_share - 1);
+  const s = q.title === 'Cover' ? bed(D.monthly, 380, 22, 62)
+    : q.title === 'The Total' ? bed(D.monthly, 130, 14, 34)
+    : q.title === 'Memory' ? flower(770, 330, 150, 0) + flower(470, 120, small, 3)
+    : q.title === 'Peak Day' ? bed(monthVals(peakM), 330, 7, 64)
+    : q.title === 'Last Light' && D.hours ? bed(D.hours, 250, 8, 40) : '';
+  return frame(i, `<path d="M-20,1140 Q270,1070 560,1130 T1100,1100 L1100,1350 L-20,1350Z" fill="#4CC77E"/>${s}<path d="M-20,1172 Q300,1130 620,1166 T1100,1152 L1100,1350 L-20,1350Z" fill="#1E8F58"/>`, G.defs);
+}
+
+// Sky: balloons over a bank of cloud. One per month (or day, or hour); a heavier one is bigger and flies higher.
+function sky(q, i) {
+  const G = gloss(i, [['#FFB3A6', '#FF4B3E', '#A8172A'], ['#FFF3B0', '#FFC21F', '#B86E00'], ['#FFC2E6', '#FF5FB8', '#A81C74'], ['#C9F7DE', '#2FCF8F', '#0B7F5A'], ['#FFFFFF', '#F4F9FF', '#BCD3F2']]);
+  const r = rng(i * 97 + 5), clouds = Array.from({ length: 17 }, (_, k) => G.ball(k * 68 + r() * 40 - 30, 1262 + r() * 46, 78 + r() * 62, 4, false)).join('');
+  const balloon = (x, y, rad, k) => `<path d="M${x},${y + rad} q${rad * .3},${(1250 - y - rad) / 2} 0,${1250 - y - rad}" stroke="rgba(255,255,255,.75)" stroke-width="1.6" fill="none"/><path d="M${x - rad * .16},${y + rad * 1.14} L${x + rad * .16},${y + rad * 1.14} L${x},${y + rad * .9}Z" fill="rgba(255,255,255,.9)"/>${G.ball(x, y, rad, k % 4, false)}`;
+  const flight = (vals, amp, lo, hi) => spread(vals, (x, t, k) => balloon(x, 1090 - amp * t, lo + (hi - lo) * t, k));
+  const small = 200 * Math.sqrt(1 / D.cache_share - 1);
+  const s = q.title === 'Cover' ? balloon(770, 830, 200, 0) + balloon(450, 980, 104, 1) + balloon(250, 1060, 58, 2)
+    : q.title === 'The Total' ? flight(D.monthly, 110, 16, 40)
+    : q.title === 'Memory' ? balloon(790, 900, 200, 2) + balloon(480, 1090, small, 1)
+    : q.title === 'Peak Day' ? flight(monthVals(peakM), 330, 9, 74)
+    : q.title === 'Last Light' && D.hours ? flight(D.hours, 250, 10, 44) : '';
+  return frame(i, s + clouds, G.defs);
+}
+
+// Citrus: slices seen from above. Orange, lime, grapefruit, lemon in turn; on the Memory page the flesh that is left is the share that was re-reading.
+function citrus(q, i) {
+  const KIND = [['#FF8A00', '#FFB52E'], ['#59B82A', '#CBEF5A'], ['#FF5A45', '#FF9C8A'], ['#F2B800', '#FFE95C']];
+  const slice = (x, y, r, k, share = 1) => { const [rind, flesh] = KIND[k % 4], R = r * .82, a = share * 2 * Math.PI - Math.PI / 2;
+    const meat = share >= 1 ? `<circle cx="${x}" cy="${y}" r="${R}" fill="${flesh}"/>` : `<path d="M${x},${y} L${x},${y - R} A${R},${R} 0 ${share > .5 ? 1 : 0} 1 ${x + R * Math.cos(a)},${y + R * Math.sin(a)}Z" fill="${flesh}"/>`;
+    const veins = r < 26 ? '' : Array.from({ length: 10 }, (_, p) => { const t = p / 10 * 2 * Math.PI; return `<line x1="${x}" y1="${y}" x2="${(x + R * Math.cos(t)).toFixed(1)}" y2="${(y + R * Math.sin(t)).toFixed(1)}" stroke="#FFF6D6" stroke-width="${(r * .05).toFixed(1)}" stroke-linecap="round"/>`; }).join('');
+    return `<circle cx="${x + r * .05}" cy="${y + r * .1}" r="${r}" fill="#7A3200" opacity=".28" filter="url(#zs${i})"/><circle cx="${x}" cy="${y}" r="${r}" fill="${rind}"/><circle cx="${x}" cy="${y}" r="${r * .91}" fill="#FFF6D6"/>${meat}${veins}<circle cx="${x}" cy="${y}" r="${r * .08}" fill="#FFF6D6"/><ellipse cx="${x - r * .32}" cy="${y - r * .4}" rx="${r * .3}" ry="${r * .13}" fill="#fff" opacity=".4" transform="rotate(-38 ${x - r * .32} ${y - r * .4})"/>`; };
+  const row = (vals, lo, hi) => lineup(vals, lo, hi, (x, y, r, n) => slice(x, y, r, n + i), 1.02);
+  const s = q.title === 'Cover' ? slice(800, 1010, 330, 0) + slice(360, 1130, 170, 1) + slice(150, 880, 96, 2) + slice(560, 1290, 80, 3)
+    : q.title === 'The Total' ? row(D.monthly, 20, 92)
+    : q.title === 'Memory' ? slice(790, 1000, 230, 2, D.cache_share)
+    : q.title === 'Peak Day' ? row(monthVals(peakM), 12, 120)
+    : q.title === 'Last Light' && D.hours ? row(D.hours, 10, 76) : '';
+  return s && frame(i, s, `<filter id="zs${i}" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="12"/></filter>`);
+}
+
+// Vinyl: one record. Each groove band is a month (or day, or hour), cut wider and brighter when it was heavier; the page's own one is the yellow groove.
+function vinyl(q, i) {
+  const disc = (cx, cy, R, vals, mark, word) => { const max = Math.max(...vals) || 1, r0 = R * .37, band = (R * .96 - r0) / vals.length;
+    const wedge = a => { const p = t => `${(cx + R * Math.cos(t)).toFixed(1)},${(cy + R * Math.sin(t)).toFixed(1)}`; return `<path d="M${cx},${cy} L${p(a - .22)} A${R},${R} 0 0 1 ${p(a + .22)}Z" fill="#fff" opacity=".09"/>`; };
+    return `<circle cx="${cx + R * .03}" cy="${cy + R * .05}" r="${R}" fill="#4A0020" opacity=".45" filter="url(#vs${i})"/><circle cx="${cx}" cy="${cy}" r="${R}" fill="#17111C"/>`
+      + vals.map((v, k) => { const t = Math.sqrt(v / max), on = k === mark; return `<circle cx="${cx}" cy="${cy}" r="${(r0 + band * (k + .5)).toFixed(1)}" fill="none" stroke="${on ? '#FFD84A' : '#fff'}" stroke-opacity="${on ? 1 : (.05 + .3 * t).toFixed(2)}" stroke-width="${(on ? Math.max(3, band * .7) : Math.max(1, band * .6 * t)).toFixed(1)}"/>`; }).join('')
+      + wedge(-.7) + wedge(Math.PI - .7)
+      + `<circle cx="${cx}" cy="${cy}" r="${R * .33}" fill="#FFF3E0"/><circle cx="${cx}" cy="${cy}" r="${R * .3}" fill="none" stroke="#E0284F" stroke-width="1.5"/><text x="${cx}" y="${cy - R * .07}" text-anchor="middle" style="font:400 ${(R * .17).toFixed(0)}px Gloock;fill:#E0284F">${word}</text><text x="${cx}" y="${cy + R * .2}" text-anchor="middle" style="font:400 ${(R * .055).toFixed(0)}px 'Instrument Serif';letter-spacing:.16em;fill:#E0284F">TOKEN ANNUAL</text><circle cx="${cx}" cy="${cy}" r="${R * .028}" fill="#17111C"/>`; };
+  const s = q.title === 'Cover' ? disc(730, 1160, 400, D.monthly, peakM, D.year)
+    : q.title === 'The Total' ? disc(900, 1230, 300, D.monthly, peakM, D.year)
+    : q.title === 'Memory' ? disc(830, 1050, 240, D.monthly, -1, pct(D.cache_share))
+    : q.title === 'Peak Day' ? disc(800, 1120, 310, monthVals(peakM), peakD - 1, dot(D.peak.date))
+    : q.title === 'Last Light' && D.hours ? disc(770, 1050, 310, D.hours, lastHour, clock(D.latest.time)) : '';
+  return s && frame(i, s, `<filter id="vs${i}" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="22"/></filter>`);
+}
+
+const DRAW = { aura, sunset, candy, garden, sky, citrus, vinyl };
 const ornament = (q, i) => DRAW[THEME] ? DRAW[THEME](q, i) : '';
 const header = (q, i, n) => `<header class="run"><span>Token Annual · ${D.year}</span><span><i>${q.title}</i>&nbsp;&nbsp;${two(i + 1)} / ${two(n)}</span></header>`;
 if (CARD) {

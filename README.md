@@ -28,7 +28,7 @@ python3 yearbook.py --vs 朋友的summary.json
 
 ## 样式
 
-七套，各有各的配色：Aura（黑底流光，跟着你的年度颜色变色）、Holo（镭射）、Neon（霓虹）、Klein（蓝图）、Sunset（落日）、Polar（极光）、Candy（糖果）。只要一套就加 `--themes neon`。
+七套，各有各的颜色和画面：Aura（黑底流光，跟着你的年度颜色变色）、Sunset（落日）、Candy（糖果）、Garden（花园）、Sky（气球）、Citrus（柑橘）、Vinyl（唱片）。只要一套就加 `--themes candy`。
 
 每套还有一张方形小卡 `card.jpg`，适合发 X 和即刻。
 
