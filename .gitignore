@@ -4,3 +4,6 @@ __pycache__/
 .claude/activeContext.md
 site/build/
 site/public/img/
+site/public/fonts/
+site/public/app/page.html
+site/public/app/demo.json

@@ -9,6 +9,7 @@ from pathlib import Path
 
 SITE = Path(__file__).parent
 sys.path.insert(0, str(SITE.parent / 'src'))
+import fonts  # noqa: E402
 import render  # noqa: E402
 
 build, img = SITE / 'build', SITE / 'public' / 'img'
@@ -21,3 +22,20 @@ for theme in render.THEMES:
     for f in (build / 'share' / theme).glob('*.jpg'):
         if f.name != 'long.jpg':
             shutil.copy(f, img / theme / f.name)
+
+# The page the website fills in the visitor's browser: the same template as the command line,
+# with fonts served from this site and the stats code inlined.
+fonts_dir = SITE / 'public' / 'fonts'
+shutil.rmtree(fonts_dir, ignore_errors=True)
+fonts_dir.mkdir()
+css = fonts.local_css()
+for f in fonts.CACHE.glob('*.woff2'):
+    if f.as_uri() in css:
+        shutil.copy(f, fonts_dir / f.name)
+        css = css.replace(f.as_uri(), f'/fonts/{f.name}')
+src = SITE.parent / 'src'
+page = (src / 'template.html').read_text(encoding='utf-8').replace('/*FONTS*/', css)
+page = page.replace('/*STATS*/', (src / 'stats.js').read_text(encoding='utf-8'))
+page = page.replace('</body>', '<script src="/vendor/html-to-image.js"></script><script src="/app/export.js"></script>\n</body>')
+(SITE / 'public' / 'app' / 'page.html').write_text(page, encoding='utf-8')
+shutil.copy(SITE / 'demo-summary.json', SITE / 'public' / 'app' / 'demo.json')
