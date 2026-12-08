@@ -1,5 +1,6 @@
 // Run the browser collector on this computer's logs and compare it with src/collect.py.
 //   node site/check_collect.mjs [year]
+//   HOME=site/fixtures/home node site/check_collect.mjs 2026   (made-up logs of the tools this computer lacks)
 // Prints only counts and the first differing record's date, never log content.
 import {execFileSync} from 'node:child_process';
 import {openAsBlob, readFileSync, readdirSync, statSync} from 'node:fs';
@@ -12,7 +13,8 @@ const here = new URL('.', import.meta.url).pathname;
 const walk = d => readdirSync(d, {withFileTypes: true}).flatMap(e =>
   e.isDirectory() ? walk(join(d, e.name)) : e.name.endsWith('.jsonl') ? [join(d, e.name)] : []);
 const files = [];
-for (const root of [join(homedir(), '.claude', 'projects'), join(homedir(), '.codex', 'sessions')]) {
+for (const root of [join(homedir(), '.claude', 'projects'), join(homedir(), '.codex', 'sessions'), join(homedir(), '.kimi-code', 'sessions'),
+  join(homedir(), 'Library', 'Application Support', 'Claude', 'local-agent-mode-sessions')]) {
   try { statSync(root); } catch { continue; }
   for (const f of walk(root)) {
     const blob = await openAsBlob(f), st = statSync(f);

@@ -40,12 +40,12 @@ def main():
         summary = collect.summary(a.year)
         (out / f'summary-{a.year}.json').write_text(json.dumps(summary, ensure_ascii=False), encoding='utf-8')
         for s in summary['missing_sources']:
-            print(f'  没找到 {s} 的记录，跳过')
+            print(f'  没找到 {collect.NAMES[s]} 的记录，跳过')
         for s, n in summary['skipped_lines'].items():
-            print(f'  {s} 有 {n} 行读不了，已跳过')
+            print(f'  {collect.NAMES[s]} 有 {n} 行读不了，已跳过')
     if not any(r['date'].startswith(str(a.year)) for r in summary['records']):
-        sys.exit(f'没找到 {a.year} 年的用量。现在能读 Claude Code（~/.claude/projects）和 Codex（~/.codex/sessions）的记录；'
-                 '这两个都没用过的话，暂时还画不出来。')
+        sys.exit(f'没找到 {a.year} 年的用量。现在能读 Claude Code、Claude Cowork、Codex、Kimi Code 的记录；'
+                 '这几个都没用过的话，暂时还画不出来。')
     friend = json.loads(Path(a.vs).read_text(encoding='utf-8')) if a.vs else None
     share = render.render(summary, a.year, a.themes.split(','), out, a.scale, friend)
     print(f'\n好了。九宫格和长图在 {share}')

@@ -2,8 +2,11 @@
 // files the visitor picked. Nothing leaves the page: no fetch, no storage. Only date, hour, tool,
 // model and token counts are kept; every other part of a log line is dropped as soon as it is read.
 //
-// Claude Code  any other *.jsonl      one assistant message per (message.id, requestId): most tokens, then earliest
-// Codex        rollout-*.jsonl       token_count events carry a running total; usage is the increase
+// Claude Cowork  local_*/.claude/projects/**.jsonl   Claude Code transcripts; other files under local_*/ are skipped
+// Codex          rollout-*.jsonl                      token_count events carry a running total; usage is the increase
+// Kimi Code      agents/*/wire.jsonl                  usage.record lines of scope "turn"; an exact repeat in a file counts once
+// Claude Code    any other *.jsonl                    one assistant message per (message.id, requestId): most tokens, then earliest
+// A model name drops a "[1m]" context marker and a "vendor/" prefix.
 
 const int = v => {
   if (!v) return 0;
@@ -17,9 +20,13 @@ const local = ts => {
   return t;
 };
 
+const modelId = m => typeof m === 'string' ? m.split('[')[0].split('/').pop() : m;
+
 function sourceOf(file) {
   const path = file.webkitRelativePath || file.relativePath || file.name;
   if (!path.endsWith('.jsonl')) return null;
+  if (/(^|\/)local_[^/]+\//.test(path)) return path.includes('/.claude/projects/') ? 'cowork' : null;
+  if (/(^|\/)agents\/[^/]+\/wire\.jsonl$/.test(path)) return 'kimi';
   return /(^|\/)rollout-[^/]*\.jsonl$/.test(path) ? 'codex' : 'claude';
 }
 
@@ -36,7 +43,8 @@ async function* lines(file) {
   if (rest) yield rest;
 }
 
-async function claude(files, year, tick) {
+// Claude Code transcript rules, shared by Claude Code and Claude Cowork.
+async function transcripts(files, year, tick) {
   const msgs = new Map();
   let bad = 0;
   const y = String(year);
@@ -52,7 +60,7 @@ async function claude(files, year, tick) {
           if (t.getFullYear() !== year) continue;
           const n = [int(u.input_tokens), int(u.output_tokens), int(u.cache_read_input_tokens), int(u.cache_creation_input_tokens)];
           const key = JSON.stringify([m.id ?? null, o.requestId ?? null]), have = msgs.get(key), sum = n[0] + n[1] + n[2] + n[3];
-          if (!have || sum > have[3] || (sum === have[3] && t < have[0])) msgs.set(key, [t, m.model, n, sum]);
+          if (!have || sum > have[3] || (sum === have[3] && t < have[0])) msgs.set(key, [t, modelId(m.model), n, sum]);
         } catch { bad++; }
       }
     } catch { bad++; }
@@ -71,7 +79,7 @@ async function codex(files, year, tick) {
         if (!line.includes('"turn_context"') && !line.includes('"token_count"')) continue;
         try {
           const o = JSON.parse(line), p = o.payload || {};
-          if (o.type === 'turn_context') { model = p.model || model; continue; }
+          if (o.type === 'turn_context') { model = modelId(p.model) || model; continue; }
           if (p.type !== 'token_count' || !p.info) continue;
           const tot = p.info.total_token_usage;
           const cur = [tot.input_tokens, tot.cached_input_tokens ?? 0, tot.output_tokens, tot.total_tokens];
@@ -90,12 +98,40 @@ async function codex(files, year, tick) {
   return {events, bad};
 }
 
+async function kimi(files, year, tick) {
+  const events = [];
+  let bad = 0;
+  for (const f of files) {
+    const seen = new Set();
+    try {
+      for await (const line of lines(f)) {
+        if (!line.includes('"usage.record"')) continue;
+        try {
+          const o = JSON.parse(line);
+          if (o.type !== 'usage.record' || o.usageScope !== 'turn') continue;
+          const u = o.usage;
+          if (u == null) throw new Error('no usage');
+          const n = [int(u.inputOther), int(u.output), int(u.inputCacheRead), int(u.inputCacheCreation)];
+          if (o.time === undefined) throw new Error('no time');
+          const key = JSON.stringify([o.time, o.model ?? null, n]), sum = n[0] + n[1] + n[2] + n[3];
+          if (sum <= 0 || seen.has(key)) continue;
+          seen.add(key);
+          const t = local(o.time);
+          if (t.getFullYear() === year) events.push([t, modelId(o.model) || 'kimi', ...n, sum]);
+        } catch { bad++; }
+      }
+    } catch { bad++; }
+    tick(f.size);
+  }
+  return {events, bad};
+}
+
 const pad = n => String(n).padStart(2, '0');
 // the latest moment of a day counts 00:00-05:59 as the night before running on
 const lateKey = hm => (+hm.slice(0, 2) < 6 ? 24 : 0) * 60 + +hm.slice(0, 2) * 60 + +hm.slice(3);
 
 self.onmessage = async ({data: {files, year}}) => {
-  const groups = {claude: [], codex: []}, seen = new Set();
+  const groups = {claude: [], cowork: [], codex: [], kimi: []}, seen = new Set();
   for (const f of files) {
     const s = sourceOf(f), key = `${f.name}|${f.size}|${f.lastModified}|${f.webkitRelativePath || f.relativePath || ''}`;
     if (s && !seen.has(key)) { seen.add(key); groups[s].push(f); }
@@ -107,7 +143,7 @@ self.onmessage = async ({data: {files, year}}) => {
     if (Date.now() - last > 120) { last = Date.now(); self.postMessage({progress: bytes ? done / bytes : 1}); }
   };
   const rows = new Map(), hours = Array(24).fill(0), missing = [], skipped = {};
-  for (const [name, read] of [['claude', claude], ['codex', codex]]) {
+  for (const [name, read] of [['claude', transcripts], ['cowork', transcripts], ['codex', codex], ['kimi', kimi]]) {
     if (!groups[name].length) { missing.push(name); continue; }
     const {events, bad} = await read(groups[name], year, tick);
     if (bad) skipped[name] = bad;

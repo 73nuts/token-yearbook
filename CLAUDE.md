@@ -10,7 +10,7 @@ Ledger: `~/.claude/GAME.md`. Line T-029, requirements and open decisions in `~/.
 - Build the site: `python3 site/build.py` (redraws the made-up reader in every theme into `site/public/img/`, writes `site/public/app/page.html` and `demo.json`; run it after any change to `src/template.html` or `src/stats.js`).
 - Deploy: `cd site && npx wrangler@4 deploy`. Needs the owner's go each time.
 - Local site: `cd site && npx wrangler@4 dev --local --port 8811` (once: `npx wrangler@4 d1 migrations apply token-yearbook --local`). Stop it when the work is done. This machine has a proxy: `curl --noproxy '*'` for localhost.
-- Checks: `node site/check_collect.mjs` (browser collector against `src/collect.py`, record by record, on this computer's logs); `node site/check_browsers.cjs` (the whole website flow in WebKit, Firefox and Chromium, on made-up logs; needs the local site and Playwright).
+- Checks: `node site/check_collect.mjs` (browser collector against `src/collect.py`, record by record, on this computer's logs; `HOME=$PWD/site/fixtures/home node site/check_collect.mjs 2026` runs it on made-up logs of tools this computer lacks); `node site/check_browsers.cjs` (the whole website flow in WebKit, Firefox and Chromium, on made-up logs; needs the local site and Playwright).
 
 ## File map
 
@@ -36,7 +36,7 @@ Not bound by `~/projects/design-language`; no reference to follow, the owner ask
 ## Pitfalls
 
 - Safari's engine, when a page is exported to a picture: the library's own last step waits ten seconds a page; copying `corner-*-shape` wipes `border-radius`; offset and inset `box-shadow` are drawn in the wrong place. All three are handled in `export.js` and `template.html` (see `docs/网页版.md`); a new theme must not use offset or inset box-shadows.
-- Headless Chrome stops painting past about 24000 px: the command line shoots nine pages at most in one picture and the comparison page on its own (`#last-page`).
+- Headless Chrome paints at most 16384 px in one shot (white below that): the command line shoots the pages in several shots from `#from-N` (six pages each at scale 2) and joins them with Pillow; the comparison page is its own shot.
 - The app's browser pane cannot read fonts from `~/.cache` and cannot open the long image: look at JPGs with Preview, look at the site through the local server.
 - `site/build.py` re-creates `site/public/img/` from scratch, so a deleted theme leaves no folder behind; links saved in a deleted theme fall back to aura.
 

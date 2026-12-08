@@ -37,7 +37,10 @@ function modelName(raw) {
     const [family, ...v] = raw.slice(7).split('-');
     return family[0].toUpperCase() + family.slice(1) + ' ' + v.join('.');
   }
-  return raw.startsWith('gpt-') ? 'GPT-' + raw.slice(4) : raw;
+  if (raw.startsWith('gpt-')) return 'GPT-' + raw.slice(4);
+  // Kimi Code writes kimi-code/k3; the collector keeps k3 (or 'kimi' when the line names no model)
+  if (/^k\d/.test(raw)) return 'Kimi ' + raw.toUpperCase();
+  return raw === 'kimi' ? 'Kimi' : raw;
 }
 
 function cost(r) {

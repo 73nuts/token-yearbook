@@ -1,0 +1,9 @@
+{"type":"turn.prompt","time":"2026-03-02T01:00:00.000Z","origin":{"kind":"user"},"input":"made-up prompt, never read"}
+{"type":"usage.record","usageScope":"turn","time":"2026-03-02T01:00:05.000Z","model":"kimi-code/k3","usage":{"inputOther":1200,"output":300,"inputCacheRead":8000,"inputCacheCreation":500}}
+{"type":"usage.record","usageScope":"turn","time":"2026-03-02T01:00:05.000Z","model":"kimi-code/k3","usage":{"inputOther":1200,"output":300,"inputCacheRead":8000,"inputCacheCreation":500}}
+{"type":"usage.record","usageScope":"session","time":"2026-03-02T01:01:00.000Z","model":"kimi-code/k3","usage":{"inputOther":9999,"output":9999}}
+{"type":"usage.record","usageScope":"turn","time":"2026-03-02T15:30:00.000Z","model":"kimi-code/k3","usage":{"inputOther":0,"output":0}}
+{"type":"usage.record","usageScope":"turn","time":"2026-03-02T15:40:00.000Z","model":"kimi-code/k3","usage":{"inputOther":"lots","output":10}}
+{"type":"usage.record","usageScope":"turn","time":"2026-03-02T15:50:00.000Z","usage":{"inputOther":400,"output":90}}
+{"type":"usage.record","usageScope":"turn","time":"2025-12-31T23:59:00.000Z","model":"kimi-code/k3","usage":{"inputOther":50,"output":5}}
+{not json "usage.record"
