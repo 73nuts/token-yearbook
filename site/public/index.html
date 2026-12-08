@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Token 时报 · 你和 AI 的一年，今天见报</title>
-<meta name="description" content="选一下电脑里的日志文件夹，三十秒，把你这一年用 Claude Code 和 Codex 的 Token 印成九个版面。只在你的浏览器里算，什么都不上传。">
+<meta name="description" content="选一下电脑里的日志文件夹，三十秒，把你这一年用 Claude Code 和 Codex 的 Token 印成九个版面。只在你的浏览器里算，不点分享就什么都不上传。">
 <meta property="og:title" content="Token 时报 · 你和 AI 的一年，今天见报">
 <meta property="og:description" content="九个版面，一种年度颜色。你是什么颜色？">
 <meta property="og:image" content="https://tokens.fatecandle.com/img/press/card.jpg">
@@ -61,9 +61,6 @@
   .phone { display: none; font-size: 15px; line-height: 1.7; }
   .phone button { text-decoration: underline; margin-top: 8px; }
 
-  /* result */
-  #result { display: none; padding: 46px 0 56px; border-bottom: 1px solid var(--rule); }
-  #result.show { display: block; }
   .sec { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; border-bottom: 3px double var(--rule); padding-bottom: 8px; margin-bottom: 22px; flex-wrap: wrap; }
   .sec h3 { font-size: 30px; font-weight: 900; line-height: 1.3; }
   .sec span { font-size: 14px; color: var(--mute); }
@@ -72,12 +69,7 @@
   .tabs button small { font: 13px 'Noto Serif SC', serif; margin-left: 5px; }
   .tabs button[aria-selected=true] { color: var(--ink); border-color: var(--ink); }
   .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; transition: opacity .2s; }
-  .grid.busy { opacity: .35; }
   .grid img { width: 100%; height: auto; aspect-ratio: 1080 / 1350; display: block; background: #e4dccb; cursor: zoom-in; }
-  .acts { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 22px; }
-  .acts button { border: 1.5px solid var(--ink); padding: 10px 20px; font-size: 16px; }
-  .acts button.main { background: var(--ink); color: var(--paper); }
-  .note { margin-top: 14px; font-size: 14px; color: var(--mute); }
 
   /* inside pages */
   section.part { padding: 50px 0 56px; border-bottom: 1px solid var(--rule); }
@@ -133,7 +125,7 @@
         <div class="desk">
           <div class="row">
             <button class="go" id="go">领取我的号外</button>
-            <div class="hint">选一下电脑里的日志文件夹，三十秒出报。只在你的浏览器里算，什么都不上传。也可以把文件夹直接拖进这个框。</div>
+            <div class="hint">选一下电脑里的日志文件夹，三十秒出报，一版一版翻着看。只在你的浏览器里算，不点分享，什么都不上传。也可以把文件夹直接拖进这个框。</div>
           </div>
           <div id="progress" hidden><div class="bar"><i id="barfill"></i></div><div class="status" id="status"></div></div>
           <div class="links">
@@ -144,7 +136,7 @@
           <div class="how" id="how">
             Claude Code 的记录在你的用户文件夹下的 <code>.claude/projects</code>；Codex 的在 <code>.codex/sessions</code>。两个都用的话，选完一个再点「再加上 Codex 的记录」。<br>
             这两个文件夹名字以点开头，默认是隐藏的。<b>Mac</b>：在选择窗口里按 <kbd>⌘</kbd> <kbd>⇧</kbd> <kbd>.</kbd> 就能看到。<b>Windows</b>：在地址栏输入 <code>%USERPROFILE%\.claude\projects</code>。<br>
-            浏览器会问「要不要把文件上传到这个网站」，那是浏览器的固定说法：文件只在这个标签页里读，不会发到任何地方，关掉页面就没了。
+            浏览器会问「要不要把文件上传到这个网站」，那是浏览器的固定说法：文件只在这个标签页里读，不会发到任何地方，关掉页面就没了。只有你自己点「生成我的专属链接」，才会上传日期、钟点、模型、Token 数这些数字和一张小卡。
           </div>
         </div>
         <div class="phone">记录在你的电脑上，手机读不到。<b>在电脑上打开 tokens.fatecandle.com</b> 就能生成。<br><button class="demo">先看一份示例 →</button></div>
@@ -153,21 +145,6 @@
     </div>
     <div class="fan" aria-hidden="true"><img src="/img/press/01.jpg" alt=""><img src="/img/press/05.jpg" alt=""><img src="/img/press/09.jpg" alt=""></div>
   </div>
-
-  <section id="result">
-    <div class="sec"><h3 id="rtitle">你的号外</h3><span id="rsub"></span></div>
-    <div class="tabs" role="tablist" id="rtabs"></div>
-    <div class="grid" id="rgrid"></div>
-    <div class="acts">
-      <button class="main" id="dlzip">下载全部图片</button>
-      <button id="dllong">只要长图</button>
-      <button id="dlcard">方形小卡</button>
-      <button id="dljson">存下我的数字（和朋友比用）</button>
-      <button id="vs">导入朋友的数字</button>
-      <input type="file" id="vsfile" accept=".json,application/json" hidden>
-    </div>
-    <p class="note" id="rnote"></p>
-  </section>
 
   <section class="part">
     <div class="sec"><h3>第二版 · 六种版式</h3><span>样张用的是一位虚构读者的数据</span></div>
@@ -190,7 +167,7 @@
     <div class="sec"><h3>第四版 · 本报承诺</h3><span>只在你的电脑上</span></div>
     <div class="cols">
       <div><b>只看数字</b><p>只读日志里的日期、时刻、模型和 Token 数。聊天内容、代码和文件路径一个字都不留。</p></div>
-      <div><b>什么都不上传</b><p>读文件、算数字、画图，全在你这个浏览器标签页里完成。不登录，不存档，关掉页面就什么都没了。</p></div>
+      <div><b>不点分享，什么都不上传</b><p>读文件、算数字、排版，全在你这个浏览器标签页里完成，不登录。想发给别人看时点「生成我的专属链接」，才会存下那份只有数字的小文件和一张小卡；生成的那台电脑上随时能删。</p></div>
       <div><b>拉朋友比一比</b><p>存下一份只有数字的小文件发给朋友，互相导入，多出一个版面：谁更能聊，谁更能熬，谁更坚持。</p></div>
     </div>
   </section>
@@ -208,6 +185,7 @@
 <dialog id="zoom"><img alt=""></dialog>
 
 <script src="/app/app.js"></script>
+<script src="/app/reader.js"></script>
 <script>
 (() => {
   const $ = id => document.getElementById(id);
@@ -240,43 +218,16 @@
   cmd.onclick = () => navigator.clipboard.writeText(cmdText).then(() => { cmd.textContent = '已复制'; setTimeout(() => cmd.textContent = cmdText, 1200); });
   $('howbtn').onclick = () => $('how').classList.toggle('open');
 
-  // the maker
-  let files = [], summary = null, friend = null, theme = 'press', result = null, run = 0;
+  // the maker: read the logs here, then open the full-screen reader
+  let files = [];
   const say = t => { $('progress').hidden = false; $('status').textContent = t; };
   const fill = p => $('barfill').style.width = `${Math.round(p * 100)}%`;
   const size = n => n >= 1e9 ? `${(n / 1e9).toFixed(1)} GB` : `${Math.max(1, Math.round(n / 1e6))} MB`;
-
-  async function draw() {
-    const me = ++run;
-    $('rgrid').classList.add('busy');
-    select($('rtabs'), theme);
-    const r = await Yearbook.draw(summary, theme, friend);
-    if (me !== run) return;
-    result = r;
-    $('rgrid').innerHTML = r.pages.map((s, i) => `<img src="${s}" alt="第 ${i + 1} 版">`).join('');
-    $('rgrid').classList.remove('busy');
-  }
-
-  async function show(s, demo) {
-    summary = s; friend = null;
-    if (!s.records.some(r => r.date.startsWith(String(YEAR)))) {
-      say(`没在这些文件里找到 ${YEAR} 年的记录。请确认选的是 .claude/projects（或 .codex/sessions）这个文件夹。`);
-      return false;
-    }
-    $('rtitle').textContent = demo ? '示例号外（虚构读者）' : `你的 ${YEAR} 年度号外`;
-    $('rsub').textContent = demo ? '这份是虚构的，选你自己的文件夹就能出你的' : '点图放大；电脑上右键可以单独存一张';
-    const names = {claude: 'Claude Code', codex: 'Codex'}, notes = [];
-    if (!demo) {
-      if (s.missing_sources.length) notes.push(`没有读到 ${s.missing_sources.map(n => names[n]).join('、')} 的记录${s.missing_sources.includes('codex') ? '；用 Codex 的话，点上面「再加上 Codex 的记录」' : ''}。`);
-      for (const [n, k] of Object.entries(s.skipped_lines)) notes.push(`${names[n]} 有 ${k} 行读不了，已跳过，没有估算。`);
-    }
-    $('rnote').textContent = notes.join(' ');
-    $('dljson').hidden = $('vs').hidden = demo;
-    $('result').classList.add('show');
-    $('result').scrollIntoView({behavior: 'smooth'});
-    await draw();
-    return true;
-  }
+  const open = (summary, mode) => {
+    history.pushState({reader: 1}, '', '#report');
+    Reader.open({summary, mode, onClose: () => { if (history.state && history.state.reader) history.back(); }});
+  };
+  addEventListener('popstate', () => { const r = document.querySelector('.rd'); if (r && !r.hidden) r.querySelector('[data-a="close"]').click(); });
 
   async function read(more) {
     files = files.concat(more);
@@ -288,9 +239,16 @@
     const s = await Yearbook.collect(files, YEAR, p => { fill(p); say(`正在读 ${size(bytes)} 的记录…… ${Math.round(p * 100)}%`); });
     const secs = Math.max(1, Math.round((performance.now() - t0) / 1000));
     fill(1);
-    say(`读完了：${size(bytes)}，用了 ${secs} 秒。正在排版……`);
+    if (!s.records.some(r => r.date.startsWith(String(YEAR)))) {
+      say(`没在这些文件里找到 ${YEAR} 年的记录。请确认选的是 .claude/projects（或 .codex/sessions）这个文件夹。`);
+      return;
+    }
+    const names = {claude: 'Claude Code', codex: 'Codex'}, notes = [];
+    if (s.missing_sources.length) notes.push(`没有读到 ${s.missing_sources.map(n => names[n]).join('、')} 的记录。`);
+    for (const [n, k] of Object.entries(s.skipped_lines)) notes.push(`${names[n]} 有 ${k} 行读不了，已跳过，没有估算。`);
     $('codex').hidden = !s.missing_sources.includes('codex') || s.missing_sources.includes('claude');
-    if (await show(s, false)) say(`读完了：${size(bytes)}，用了 ${secs} 秒。号外印好了，在下面。`);
+    say(`读完了：${size(bytes)}，用了 ${secs} 秒。${notes.join('')}${$('codex').hidden ? '' : '用 Codex 的话，点下面「再加上 Codex 的记录」。'}`);
+    open(s, 'own');
   }
 
   $('go').onclick = () => { files = []; $('pick').click(); };
@@ -300,30 +258,7 @@
   box.ondragover = e => { e.preventDefault(); box.classList.add('over'); };
   box.ondragleave = () => box.classList.remove('over');
   box.ondrop = async e => { e.preventDefault(); box.classList.remove('over'); say('正在清点文件……'); read(await Yearbook.filesFromDrop(e.dataTransfer.items)); };
-  document.querySelectorAll('.demo').forEach(b => b.onclick = async () => show(await (await fetch('/app/demo.json')).json(), true));
-  tabs($('rtabs'), t => { theme = t; draw(); });
-
-  const name = ext => `token-${YEAR}-${theme}${ext}`;
-  $('dlzip').onclick = async () => {
-    const long = await Yearbook.long(result.pages);
-    const list = result.pages.map((p, i) => [i < 9 ? `0${i + 1}.jpg` : 'vs.jpg', p]).concat([['card.jpg', result.card], ['long.jpg', long]]);
-    Yearbook.save(await Yearbook.zip(list), name('.zip'));
-  };
-  $('dllong').onclick = async () => Yearbook.save(await Yearbook.long(result.pages), name('-long.jpg'));
-  $('dlcard').onclick = () => Yearbook.save(result.card, name('-card.jpg'));
-  $('dljson').onclick = () => Yearbook.save(new Blob([JSON.stringify(summary)], {type: 'application/json'}), `my-tokens-${YEAR}.json`);
-  $('vs').onclick = () => $('vsfile').click();
-  $('vsfile').onchange = async () => {
-    const f = $('vsfile').files[0];
-    $('vsfile').value = '';
-    try {
-      const s = JSON.parse(await f.text());
-      if (!s.records.some(r => r.date.startsWith(String(YEAR)))) throw new Error();
-      friend = s;
-      $('rnote').textContent = '多了第十个版面：你和 TA 的对比（不进九宫格，单独存为 vs.jpg）。';
-      await draw();
-    } catch { $('rnote').textContent = `这个文件不是 ${YEAR} 年的 Token 时报数字文件。`; }
-  };
+  document.querySelectorAll('.demo').forEach(b => b.onclick = async () => open(await (await fetch('/app/demo.json')).json(), 'demo'));
 })();
 </script>
 </body>

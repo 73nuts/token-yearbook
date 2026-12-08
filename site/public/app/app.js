@@ -104,5 +104,5 @@ const Yearbook = (() => {
     a.click();
   }
 
-  return {filesFromDrop, collect, draw, long, zip, save};
+  return {filesFromDrop, collect, draw, long, zip, save, page, json};
 })();

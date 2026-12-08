@@ -1,6 +1,8 @@
 {
   "name": "token-yearbook",
+  "main": "worker.js",
   "compatibility_date": "2026-12-01",
-  "assets": { "directory": "./public" },
+  "assets": { "directory": "./public", "binding": "ASSETS", "run_worker_first": ["/api/*", "/r/*"] },
+  "d1_databases": [{ "binding": "DB", "database_name": "token-yearbook", "database_id": "b894498d-d089-44c4-a48b-6ca4f7369c99", "migrations_dir": "migrations" }],
   "routes": [{ "pattern": "tokens.fatecandle.com", "custom_domain": true }]
 }

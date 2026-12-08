@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Token 时报 · 一位读者的年度号外</title>
+<meta name="description" content="一位读者和 AI 的这一年，印成九个版面。你是什么颜色？">
+<meta property="og:title" content="Token 时报 · 我的年度号外">
+<meta property="og:description" content="我和 AI 的这一年，印成了九个版面。你是什么颜色？">
+<meta property="og:image" content="https://tokens.fatecandle.com/img/press/card.jpg">
+<meta property="og:url" content="https://tokens.fatecandle.com/">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://tokens.fatecandle.com/img/press/card.jpg">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' fill='%23efe9dc'/><text x='16' y='25' text-anchor='middle' font-family='Georgia,serif' font-weight='900' font-size='24' fill='%2316130f'>T</text></svg>">
+<link rel="stylesheet" href="/fonts.css">
+<style>
+  html, body { margin: 0; background: #efe9dc; color: #16130f; font-family: 'Noto Serif SC', 'Songti SC', serif; }
+  .gone { min-height: 100vh; display: grid; place-items: center; text-align: center; padding: 24px; }
+  .gone h1 { font: 900 40px/1.2 'Gloock', 'Noto Serif SC', serif; margin: 0 0 12px; }
+  .gone a { color: inherit; }
+</style>
+</head>
+<body>
+<div class="gone" id="gone" hidden><div><h1>Token 时报</h1><p>找不到这份号外：链接可能写错了，或者已经被生成它的人删除。</p><p><a href="/">生成我自己的号外 →</a></p></div></div>
+<script src="/app/app.js"></script>
+<script src="/app/reader.js"></script>
+<script>
+(async () => {
+  const id = location.pathname.split('/')[2];
+  const res = await fetch(`/api/reports/${encodeURIComponent(id || '')}`);
+  if (!res.ok) { document.getElementById('gone').hidden = false; return; }
+  const {summary, theme} = await res.json();
+  Reader.open({summary, theme, mode: 'shared', id});
+})();
+</script>
+</body>
+</html>
