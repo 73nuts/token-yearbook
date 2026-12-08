@@ -20,12 +20,15 @@ async function fonts() {
   }));
   return css.join('\n');
 }
+// Newer Safari lists corner-*-shape among the computed properties, and copying those onto an
+// element wipes its border-radius (circles come out square). Nothing here uses them: leave them out.
+const props = [...getComputedStyle(document.documentElement)].filter(n => !/^corner-/.test(n));
 window.exportPages = async () => {
   await document.fonts.ready;
   fontCSS ??= await fonts();
   const out = [];
   for (const el of document.querySelectorAll('section.p')) {
-    out.push(await htmlToImage.toJpeg(el, {pixelRatio: 1, quality: .92, fontEmbedCSS: fontCSS, width: 1080, height: el.offsetHeight}));
+    out.push(await htmlToImage.toJpeg(el, {pixelRatio: 1, quality: .92, fontEmbedCSS: fontCSS, includeStyleProperties: props, width: 1080, height: el.offsetHeight}));
   }
   return out;
 };
